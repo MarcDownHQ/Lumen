@@ -44,7 +44,9 @@ brake and dim below `RAY_FADE` so they never hang in the air.
 `onDraw` updates, then draws `Cosmos.drawBack`, the reflection (quality 2), the horizon line,
 lights, glow quads and the voxel core. `buildMeshes` fills the vertex arrays: voxels as faces turned
 to the camera, a glow halo on one cell in three (one in two while entering), sparks as segments.
-`adapt` drops the reflection, then the glow, after 90 slow frames, for the rest of the session.
+`adapt` drops the reflection, then the glow, then draws the voxels as flat squares (a third of the
+quads), each after 90 slow frames, for the rest of the session. Every quad mesh goes through `Quads`
+(see [gpu-budget.md](gpu-budget.md) for Android 8 and 9).
 
 ## Sources
 

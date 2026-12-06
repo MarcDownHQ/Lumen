@@ -9,7 +9,7 @@ picture, then jump to the layer you need. Back to the root map: [../BRAIN.md](..
 | [stage.md](stage.md) | Mosaics, the enter/hold/exit cycle, sparks, rings, ghosts, the floor, meshes | Stage, Mosaic, adopt, ghost, emit, RAY, buildMeshes, floorY, art |
 | [cosmos.md](cosmos.md) | Baked field, live stars, nebula with airglow, meteors, satellites, parallax, rotation | Cosmos, Sky, Theme, nebula, airglow, setParallax, turned, margin |
 | [themes.md](themes.md) | The Theme, Backdrop and Palette interfaces, the registry, the plan to community themes | Theme, Backdrop, Palette, Themes, SpaceTheme, setTheme |
-| [gpu-budget.md](gpu-budget.md) | Frame costs per layer on the TV, the measuring method, the rules | gfxinfo, framestats, GpuCompleted, CLIENT composition, perf.py |
+| [gpu-budget.md](gpu-budget.md) | Frame costs per layer on the TV, the measuring method, the rules | gfxinfo, framestats, GpuCompleted, CLIENT composition, perf.py, Quads, drawBitmapMesh, Android 8 |
 | [menus.md](menus.md) | The glass dropdown: pages, rows, questions, navigation, in-place refresh | Menu, Page, Row, swap, showing, LumenSettings |
 | [tv-scripts.md](tv-scripts.md) | backup, disable, install, restore; the Home guard; what must never be disabled | install.sh, restore.sh, disable.sh, launcherx, setupwraith |
 | [distribution.md](distribution.md) | Gradle, signing, CI, the release workflow, the updater | build.gradle.kts, keystore.properties, release.yml, Updater |

@@ -12,6 +12,7 @@ twice in a row; switching apps tears the logo down with a quick exit and brings 
 - Exits: detonate, vortex (supernova), dust, melt, glitch, hyperspace, zoom, shatter (fireworks
   style: launch).
 - Settings: Animations (lively, calm, off) and Logo (3D voxels or flat). Calm uses a gentler subset.
+  A TV too slow for lit cubes falls back to flat squares on its own (`adapt` in `Stage`).
 - Explosion rays keep flying as they fade; the leftover cubes of an interrupted exit fade on their own.
 - Hyperspace jumps to light speed: the bright stars streak and fly out past the edges, then the sky
   fades back in.

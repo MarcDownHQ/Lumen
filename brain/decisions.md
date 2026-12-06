@@ -86,6 +86,19 @@ download) and code plugins (separate APKs, behind an explicit switch).
 **Why.** Packs make a store safe for anyone; plugins keep room for what an engine cannot express.
 Moving Space onto the interfaces first, unchanged, proves the seam before anything new depends on it.
 
+## 0010 Bitmap meshes before Android 10
+
+**Decision.** `Quads` draws every quad mesh. From Android 10 it calls `drawVertices`; before, it
+lays the quads out as one-row `drawBitmapMesh` meshes, each quad its own cell and the cells between
+them collapsed to lines, over a strip that holds the sprite in every quad's cell (colour-only quads
+use a white pixel and one mesh of up to 2048 quads).
+
+**Why.** Android 8 and 9 do not accelerate `drawVertices`, and their JNI aborts the app unless the
+colours array is as long as the coordinates. The stage was a software layer there: about 400 ms a
+frame on a TCL MT5891, and the clock's sparkles crashed Lumen. Rejected: a GL surface (a rewrite of
+every layer). The mesh path costs four cells per quad, so lit cubes (three faces a voxel) still miss
+the frame there; `adapt` steps down to flat squares.
+
 ## Smaller decisions
 
 - Logos stand on a common floor (bottom-aligned in their box) so the line under them stays put;

@@ -18,6 +18,21 @@ Total about 8.6 ms in a hold (14.3 ms before the airglow was baked). Any blended
 costs about 5 ms; half the screen about 2.7 ms, however it is drawn. Android composites Lumen's
 1920x1080 window up to the 4K panel with the GPU (`CLIENT` composition), which is normal on this TV.
 
+## Android 8 and 9
+
+Before Android 10, `Quads` draws meshes with `drawBitmapMesh` (decision 0010 in
+[decisions.md](../decisions.md)). Measured on a TCL Percee TV (MediaTek MT5891, Mali-T860, Android
+8.0, 50 Hz), Home at rest:
+
+| Stage | Frame (vsync to done) |
+|---|---|
+| Software stage layer (before `Quads`) | about 400 ms |
+| Lit cubes, 7,600 quads | 78 ms |
+| Flat squares, 2,544 quads | 28 ms, keeps 50 fps |
+| No logo | 13 ms |
+
+Pressing the D-pad: 32 ms median with the flat logo, 14 ms without it.
+
 ## Measuring
 
 - Per-frame data: `adb shell dumpsys gfxinfo com.arzaroth.lumen framestats`, polled every second.
@@ -38,5 +53,5 @@ costs about 5 ms; half the screen about 2.7 ms, however it is drawn. Android com
 
 ## Sources
 
-- `lumen/src/com/arzaroth/lumen/Cosmos.java`, `Stage.java`
+- `lumen/src/com/arzaroth/lumen/Cosmos.java`, `Stage.java`, `Quads.java`
 - `scripts/frames.sh`

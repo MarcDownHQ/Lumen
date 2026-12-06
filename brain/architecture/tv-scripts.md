@@ -14,7 +14,8 @@ packages; guard the Home swap.
   keys service and the screensaver, makes Lumen Home and only then disables the stock launcher,
   re-enabling it if Lumen does not take Home.
 - `restore.sh`: re-enables everything, gives Home back, restores the screensaver, removes Lumen.
-- `measure.sh`, `frames.sh`: RAM after a reboot, frame times on D-pad presses.
+- `measure.sh`: reboots, then prints RAM and fails if Lumen lost Home or a disabled package came back on.
+- `frames.sh`: frame times on D-pad presses.
 
 ## Never disable
 

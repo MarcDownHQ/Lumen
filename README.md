@@ -72,7 +72,7 @@ the open-source [CleanYourTV](https://github.com/Gathin23/cleanyourtv) project, 
 | `scripts/disable.sh` | Disables a list, one `pm disable-user` per package, refuses protected core packages |
 | `scripts/install.sh` | Builds Lumen, installs it, makes it Home, disables the stock launcher only behind a guard that re-enables it if Lumen does not take Home; grants `DUMP`, which doot's receiver requires of whoever sends it a doot |
 | `scripts/restore.sh` | Re-enables everything, gives Home back, restores the screensaver, uninstalls Lumen (`--keep-lumen` to keep it) |
-| `scripts/measure.sh`, `scripts/frames.sh` | Reboot + RAM measurement, D-pad frame-time measurement |
+| `scripts/measure.sh`, `scripts/frames.sh` | Reboot + RAM measurement and the post-reboot check (Lumen still Home, nothing re-enabled), D-pad frame-time measurement |
 | `lumen/` | Launcher source (`src/`), tests (`test/`), built with Gradle |
 | `brain/` | The knowledge base: how everything works, start at `brain/BRAIN.md` |
 | `assets/` | The screenshots in this README |

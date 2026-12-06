@@ -13,6 +13,7 @@ All notable changes to Lumen are recorded here. The format follows
 
 ### Changed
 
+- `measure.sh` checks after the reboot that Lumen is still Home and that no disabled package came back on, and exits 1 if either fails.
 - `scripts/disable.sh` refuses MediaTek TV middleware and TCL's TV, input, remote and keyboard apps.
 
 ### Fixed

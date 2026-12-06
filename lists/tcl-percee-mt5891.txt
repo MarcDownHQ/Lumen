@@ -16,6 +16,10 @@
 # com.tcl.update, .versionUpdateApp, .rc.ota (firmware and remote updates, by choice); katniss,
 # speech.pumpkin, tv.remote.service, tts (voice, by choice); mediashell (Chromecast, by choice).
 # Factory package, never launched: com.tcl.factory.view.
+#
+# Not on this TV, but reported on other TCLs: SmartConnect
+# (com.google.android.apps.nbu.smartconnect.tv) runs a local VPN that can break name resolution.
+# If websites and app stores stop loading, disable it.
 
 # Batch 1: telemetry, ads, demo, error reporting
 com.tcl.bi                                   # usage analytics (Firebase, Crashlytics), always running

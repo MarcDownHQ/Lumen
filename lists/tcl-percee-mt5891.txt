@@ -58,6 +58,7 @@ com.example.tvcapture                        # vendor screenshot tool
 # Handover, only after scripts/install.sh made Lumen Home (it disables tvlauncher and setupwraith itself)
 com.google.android.tvrecommendations         # stock launcher rows; crashes at every dream start once tvlauncher is off
 com.google.android.leanbacklauncher          # older stock launcher, no HOME filter left
+com.android.boot.fallbackhome                # MTK boot splash; the system turns it on at each boot as a second Home, which loses the "Always" choice
 com.google.android.leanbacklauncher.recommendations
 com.tcl.partnercustomizer                    # feeds the stock launcher's rows and the T key page
 com.tcl.cyberui                              # TCL content browser

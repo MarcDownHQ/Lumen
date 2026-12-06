@@ -2,6 +2,8 @@ package com.arzaroth.lumen;
 
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
@@ -226,6 +228,8 @@ final class Stage extends View {
     private long last;
     private float slowFrames;
     private int quality = 2;
+    private final SharedPreferences prefs;
+    private final long build;
     private float wait;
 
     Stage(Context c, float scale) {
@@ -233,6 +237,9 @@ final class Stage extends View {
         s = scale;
         backdrop = theme.backdrop(c, scale);
         motion = ValueAnimator.areAnimatorsEnabled();
+        prefs = c.getSharedPreferences("lumen", Context.MODE_PRIVATE);
+        build = installed(c);
+        if (prefs.getLong(Prefs.QUALITY_BUILD, -1) == build) quality = prefs.getInt(Prefs.QUALITY, quality);
         synchronized (Stage.class) {
             if (worker == null) {
                 worker = new HandlerThread("lumen-stage", android.os.Process.THREAD_PRIORITY_BACKGROUND);
@@ -1909,13 +1916,23 @@ final class Stage extends View {
         if (running && motion && (pace != STILL || wait > 0 || backdrop.moving())) postInvalidateOnAnimation();
     }
 
-    // Drop the reflection, then the glow, if the TV cannot keep up; never come back mid-session.
+    // Drop the reflection, then the glow, then the cubes, if the TV cannot keep up; never come back
+    // until the next update.
     private void adapt(float dt) {
         slowFrames = dt > 0.024f ? slowFrames + 1 : Math.max(0, slowFrames - 0.5f);
         if (slowFrames > 90 && quality > -1) {
             quality--;
             slowFrames = 0;
+            prefs.edit().putInt(Prefs.QUALITY, quality).putLong(Prefs.QUALITY_BUILD, build).apply();
             Log.i(TAG, "stage quality " + quality);
+        }
+    }
+
+    private static long installed(Context c) {
+        try {
+            return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).lastUpdateTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            return 0;
         }
     }
 }

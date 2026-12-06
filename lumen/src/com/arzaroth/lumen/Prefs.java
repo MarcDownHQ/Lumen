@@ -9,6 +9,8 @@ final class Prefs {
     static final String STILL = "still";
     /** When Lumen handed itself to Android to be replaced: the next Lumen comes back to the front. */
     static final String RELAUNCH = "relaunch_at";
+    /** The stage quality this TV fell to, valid for the install whose update time is QUALITY_BUILD. */
+    static final String QUALITY = "stage_quality", QUALITY_BUILD = "stage_quality_build";
     static final int METEORS_DEFAULT = 2;
 
     private Prefs() {

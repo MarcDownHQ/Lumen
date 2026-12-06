@@ -95,6 +95,12 @@ public class ActivityTest {
         Robo.idle(60);
     }
 
+    static void startMoving(LumenActivity a) {
+        longPress(a);
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        key(a, KeyEvent.KEYCODE_DPAD_CENTER);
+    }
+
     private Intent started() {
         return shadowOf(app).getNextStartedActivity();
     }
@@ -262,7 +268,7 @@ public class ActivityTest {
         assertEquals(used, tiles.get((int) Robo.<Integer>get(a, "index")).app.key());
         a.onPause();
         a.onResume();
-        longPress(a);
+        startMoving(a);
         assertEquals(0, a.getSharedPreferences("lumen", android.content.Context.MODE_PRIVATE).getInt(Prefs.ORDER, 1));
     }
 
@@ -333,7 +339,7 @@ public class ActivityTest {
         shadowOf(app).checkActivities(true);
         key(a, KeyEvent.KEYCODE_DPAD_CENTER);
         shadowOf(app).checkActivities(false);
-        longPress(a);
+        startMoving(a);
         assertTrue(Robo.<Boolean>get(a, "moving"));
         key(a, KeyEvent.KEYCODE_DPAD_RIGHT);
         key(a, KeyEvent.KEYCODE_DPAD_DOWN);

@@ -3,6 +3,7 @@ package com.arzaroth.lumen;
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.app.ActivityOptions;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
@@ -16,6 +17,7 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.TransportInfo;
+import android.net.Uri;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -719,7 +721,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
                     } else if (!longFired && !moving && zone == ZONE_TILES && !menu.isOpen()
                             && (e.isLongPress() || e.getEventTime() - e.getDownTime() >= LONG_PRESS_MS)) {
                         longFired = true;
-                        startMoving();
+                        openTileMenu();
                     }
                 } else if (e.getAction() == KeyEvent.ACTION_UP) {
                     if (longFired) {
@@ -877,6 +879,25 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
             index = Math.min(lastDockIndex, tiles.size() - 1);
             applyFocus(true);
         }
+    }
+
+    private void openTileMenu() {
+        if (index >= tiles.size()) return;
+        AppEntry app = tiles.get(index).app;
+        String pkg = app.component.getPackageName();
+        menu.open(new Menu.Page(app.label, 440)
+                .add(Menu.Row.action("Force close", () -> {
+                    menu.close();
+                    ((ActivityManager) getSystemService(ACTIVITY_SERVICE)).killBackgroundProcesses(pkg);
+                    Toast.makeText(this, app.label + " closed", Toast.LENGTH_SHORT).show();
+                }))
+                .add(Menu.Row.action("Move", () -> {
+                    menu.close();
+                    startMoving();
+                }))
+                .add(Menu.Row.action("App info", () -> {
+                    if (start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null)))) menu.close();
+                })));
     }
 
     private void startMoving() {

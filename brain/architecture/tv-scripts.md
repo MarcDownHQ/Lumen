@@ -19,7 +19,9 @@ packages; guard the Home swap.
 ## Never disable
 
 TV and input apps, HDMI and tuners, the input menu, the remote and Bluetooth pairing, the keyboard,
-Play Store and Services, core Android. Never launch factory or test packages.
+Play Store and Services, core Android. Never launch factory or test packages. `disable.sh` refuses
+the core ones by name, plus every `com.mediatek.*` and `mtktvapi.*` package, `com.cltv.mal` and
+TCL's TV, input, input menu, settings, key, remote pairing, keyboard and device authentication apps.
 
 ## Google TV traps
 
@@ -34,4 +36,4 @@ Play Store and Services, core Android. Never launch factory or test packages.
 
 ## Sources
 
-- `scripts/*.sh`, `lists/thomson-4k-ratv3.txt`, `debloat.txt`
+- `scripts/*.sh`, `lists/thomson-4k-ratv3.txt`, `lists/tcl-percee-mt5891.txt`, `debloat.txt`

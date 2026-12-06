@@ -9,6 +9,11 @@ All notable changes to Lumen are recorded here. The format follows
 ### Added
 
 - Lumen settings › Theme › Volcano (drawn): the volcano painted entirely in code, its ash billowing up from the vent, lava running down the ravines, sparks flying and the stars twinkling.
+- `lists/tcl-percee-mt5891.txt`: a debloat list for TCL Android 8 TVs on the MediaTek MT5891.
+
+### Changed
+
+- `scripts/disable.sh` refuses MediaTek TV middleware and TCL's TV, input, remote and keyboard apps.
 
 ### Fixed
 

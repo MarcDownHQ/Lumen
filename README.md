@@ -65,7 +65,8 @@ the open-source [CleanYourTV](https://github.com/Gathin23/cleanyourtv) project, 
 | Path | What |
 |---|---|
 | `debloat.txt` | Packages disabled on the emulator image (Google TV ads, recommendations, telemetry, preloads) |
-| `lists/thomson-4k-ratv3.txt` | The real TV's list, in batches, with what was kept and why |
+| `lists/thomson-4k-ratv3.txt` | The Thomson Google TV's list, in batches, with what was kept and why |
+| `lists/tcl-percee-mt5891.txt` | The same for a TCL Android 8 TV (MediaTek MT5891) |
 | `mise.toml` | Pinned JDK 17 and Android SDK command-line tools |
 | `scripts/backup.sh` | Captures packages, settings, getprop, Home and screensaver before any change |
 | `scripts/disable.sh` | Disables a list, one `pm disable-user` per package, refuses protected core packages |

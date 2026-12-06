@@ -28,6 +28,8 @@ Play Store and Services, core Android. Never launch factory or test packages.
 - setupwraith's `RecoveryActivity` claims HOME and may own the saved Wi-Fi networks: disabling it
   deletes them and drops adb. `install.sh` refuses to disable a Home rival that owns networks.
 - Package state is written lazily: wait about 30 s before rebooting after `pm disable-user`.
+- Android 8.0 names the front activity `mResumedActivity` in `dumpsys activity activities`; newer
+  releases use `topResumedActivity`. `install.sh` checks Home against both.
 - Network debugging does not survive a reboot on the Thomson; switch it back on in Developer options.
 
 ## Sources

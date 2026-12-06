@@ -10,6 +10,10 @@ All notable changes to Lumen are recorded here. The format follows
 
 - Lumen settings › Theme › Volcano (drawn): the volcano painted entirely in code, its ash billowing up from the vent, lava running down the ravines, sparks flying and the stars twinkling.
 
+### Fixed
+
+- `scripts/install.sh` now works on Android 8.0 TVs: it recognised Lumen as Home only on newer Android, so it rolled the launcher swap back and gave up.
+
 ## [1.7.1] - 2026-10-25
 
 ### Fixed

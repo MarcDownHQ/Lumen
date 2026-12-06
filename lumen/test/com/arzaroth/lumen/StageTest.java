@@ -409,7 +409,9 @@ public class StageTest {
             Robo.idle(45);
             s.draw(canvas);
         }
-        assertEquals(0, (int) Robo.get(s, "quality"));
+        assertEquals(-1, (int) Robo.get(s, "quality"));
+        assertEquals(0, ((int[]) Robo.get(s, "faceQ"))[0]);
+        assertEquals(0, ((int[]) Robo.get(s, "faceQ"))[1]);
     }
 
     @Test

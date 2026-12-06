@@ -1756,7 +1756,7 @@ final class Stage extends View {
      * camera, each shaded by a light from the upper left, into the side, top/bottom and front runs.
      */
     private void voxel(float x, float y, float z, float h, int color, int alpha) {
-        if (flat) {
+        if (flat || quality < 0) {
             square(coreV[2], faceQ[2], x, y, h);
             tint(coreC[2], faceQ[2]++, Apps.withAlpha(color, alpha));
             return;
@@ -1912,7 +1912,7 @@ final class Stage extends View {
     // Drop the reflection, then the glow, if the TV cannot keep up; never come back mid-session.
     private void adapt(float dt) {
         slowFrames = dt > 0.024f ? slowFrames + 1 : Math.max(0, slowFrames - 0.5f);
-        if (slowFrames > 90 && quality > 0) {
+        if (slowFrames > 90 && quality > -1) {
             quality--;
             slowFrames = 0;
             Log.i(TAG, "stage quality " + quality);

@@ -8,6 +8,7 @@ All notable changes to Lumen are recorded here. The format follows
 
 ### Added
 
+- A long press on OK opens a menu for that app: Force close, Move and App info. Move used to be the long press itself; the Menu button still goes straight to it.
 - Lumen settings › Theme › Volcano (drawn): the volcano painted entirely in code, its ash billowing up from the vent, lava running down the ravines, sparks flying and the stars twinkling.
 - `lists/tcl-percee-mt5891.txt`: a debloat list for TCL Android 8 TVs on the MediaTek MT5891.
 

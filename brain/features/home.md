@@ -14,11 +14,14 @@
   `Habits`, a score per package that gains a point at each launch from Lumen (tiles, the Inputs
   menu, the remote's app buttons) and halves every week. The dock is re-sorted when you come back
   Home, the focus staying on its app. Rearranging switches back to Manual, keeping the order shown.
-- **Rearranging**: long-press OK (or Menu), arrows move the tile, OK saves the order (`order`);
-  Settings › Lumen settings › Home screen › Reset tile order undoes it.
+- **Tile menu** (`openTileMenu`): long-press OK on a tile for Force close, Move and App info.
+  Force close is `killBackgroundProcesses`: it ends the app's processes now that Home is in front,
+  but spares one holding a foreground service (music playing); App info has the real Force stop.
+- **Rearranging**: Move in the tile menu (or Menu), arrows move the tile, OK saves the order
+  (`order`); Settings › Lumen settings › Home screen › Reset tile order undoes it.
 - Each focus change sets the stage's scene, the clock and date accent and the sky's parallax.
 
 ## Sources
 
-- `lumen/src/com/arzaroth/lumen/LumenActivity.java` (`applyFocus`, `navigate`, `hintMore`, `startMoving`)
+- `lumen/src/com/arzaroth/lumen/LumenActivity.java` (`applyFocus`, `navigate`, `hintMore`, `openTileMenu`, `startMoving`)
 - `Tile.java`, `Highlight.java`, `Chevron.java`, `Apps.java`

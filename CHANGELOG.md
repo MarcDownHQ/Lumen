@@ -14,6 +14,7 @@ All notable changes to Lumen are recorded here. The format follows
 
 ### Changed
 
+- A TV too slow for the lit 3D logo switches to the flat one by itself, after the reflection and the glow, and remembers it: the next start is smooth from the first frame, and each update tries the full look again.
 - `measure.sh` checks after the reboot that Lumen is still Home and that no disabled package came back on, and exits 1 if either fails.
 - `scripts/disable.sh` refuses MediaTek TV middleware and TCL's TV, input, remote and keyboard apps.
 
@@ -21,10 +22,6 @@ All notable changes to Lumen are recorded here. The format follows
 
 - `scripts/install.sh` now works on Android 8.0 TVs: it recognised Lumen as Home only on newer Android, so it rolled the launcher swap back and gave up.
 - Android 8 and 9 TVs draw the sky and the logo on the GPU instead of the processor: Home went from a slideshow to smooth on a TCL Android 8 TV, and the clock no longer crashes Lumen there.
-
-### Changed
-
-- A TV too slow for the lit 3D logo switches to the flat one by itself, after the reflection and the glow, and remembers it: the next start is smooth from the first frame, and each update tries the full look again.
 
 ## [1.7.1] - 2026-10-25
 

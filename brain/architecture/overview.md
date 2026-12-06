@@ -25,7 +25,7 @@ Lumen is one Android app (`lumen/`, package `com.arzaroth.lumen`) and a set of s
 
 `LumenActivity.dispatchKeyEvent` handles everything. While the update screen is up it swallows
 keys (volume passes, Back dismisses it once Android has the install). Otherwise D-pad goes to
-`navigate` (menu first if open), OK to `activate` (long press starts rearranging), Back to `back`,
+`navigate` (menu first if open), OK to `activate` (a held OK opens the tile menu), Back to `back`,
 Menu to rearranging. Focus moves are applied by `applyFocus`, which also updates the highlight, the
 title, the clock and date accent, the stage's scene and the parallax.
 

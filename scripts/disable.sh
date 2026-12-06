@@ -5,7 +5,7 @@ LIST="${1:?usage: disable.sh <debloat list>}"
 STATE="$(dirname "$0")/../backup"
 mkdir -p "$STATE"
 
-PROTECTED='^(android|com\.android\.(systemui|shell|phone|settings|tv\.settings|permissioncontroller|packageinstaller|providers\.(settings|media|downloads|tv|telephony))|com\.google\.android\.(permissioncontroller|packageinstaller|ext\.services|ext\.shared|modulemetadata|overlay\.modules.*|gms|gsf|inputmethod\.latin|tv\.remote\.service|bluetooth)|com\.android\.vending)$'
+PROTECTED='^(android|com\.android\.(systemui|shell|phone|settings|tv\.settings|permissioncontroller|packageinstaller|providers\.(settings|media|downloads|tv|telephony))|com\.google\.android\.(permissioncontroller|packageinstaller|ext\.services|ext\.shared|modulemetadata|overlay\.modules.*|gms|gsf|inputmethod\.latin|tv\.remote\.service|bluetooth)|com\.android\.vending|com\.mediatek\..*|mtktvapi\..*|com\.cltv\.mal|com\.tcl\.(tv|tvinput|tvpassthrough|sourcemananger|settings|virtualkey|autopair|inputmethod\.international|xian\.StartandroidService))$'
 
 PKGS=$(sed -e 's/#.*//' -e 's/[[:space:]]//g' "$LIST" | grep -v '^$' || true)
 if bad=$(printf '%s\n' "$PKGS" | grep -E "$PROTECTED"); then

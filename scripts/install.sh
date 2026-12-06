@@ -33,7 +33,7 @@ sh appops set "$PKG" REQUEST_INSTALL_PACKAGES allow 2>/dev/null || true
 focused_home() {
   sh input keyevent HOME
   sleep 3
-  focused=$(sh dumpsys activity activities | grep -E 'mFocusedApp|topResumedActivity' | sed -n 1p || true)
+  focused=$(sh dumpsys activity activities | grep -E 'mFocusedApp|topResumedActivity|mResumedActivity' | sed -n 1p || true)
   grep -q "$PKG" <<<"$focused"
 }
 

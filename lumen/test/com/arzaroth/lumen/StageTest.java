@@ -415,6 +415,21 @@ public class StageTest {
     }
 
     @Test
+    public void theLoweredQualityHoldsUntilTheNextUpdate() {
+        Stage s = ready(logo("org.example.e", 0xFF3949AB));
+        for (int i = 0; i < 400; i++) {
+            Robo.idle(45);
+            s.draw(canvas);
+        }
+        assertEquals(-1, (int) Robo.get(stage(), "quality"));
+
+        android.content.SharedPreferences prefs = org.robolectric.RuntimeEnvironment.getApplication()
+                .getSharedPreferences("lumen", android.content.Context.MODE_PRIVATE);
+        prefs.edit().putLong(Prefs.QUALITY_BUILD, prefs.getLong(Prefs.QUALITY_BUILD, 0) + 1).commit();
+        assertEquals(2, (int) Robo.get(stage(), "quality"));
+    }
+
+    @Test
     public void withoutAnimationsTheLogoJustStands() throws Exception {
         java.lang.reflect.Method scale = ValueAnimator.class.getDeclaredMethod("setDurationScale", float.class);
         scale.setAccessible(true);

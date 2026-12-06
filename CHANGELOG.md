@@ -17,7 +17,7 @@ All notable changes to Lumen are recorded here. The format follows
 
 ### Changed
 
-- A TV too slow for the lit 3D logo switches to the flat one by itself, after the reflection and the glow.
+- A TV too slow for the lit 3D logo switches to the flat one by itself, after the reflection and the glow, and remembers it: the next start is smooth from the first frame, and each update tries the full look again.
 
 ## [1.7.1] - 2026-10-25
 

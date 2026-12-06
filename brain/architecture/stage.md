@@ -45,7 +45,8 @@ brake and dim below `RAY_FADE` so they never hang in the air.
 lights, glow quads and the voxel core. `buildMeshes` fills the vertex arrays: voxels as faces turned
 to the camera, a glow halo on one cell in three (one in two while entering), sparks as segments.
 `adapt` drops the reflection, then the glow, then draws the voxels as flat squares (a third of the
-quads), each after 90 slow frames, for the rest of the session. Every quad mesh goes through `Quads`
+quads), each after 90 slow frames. The level it reaches is saved (`Prefs.QUALITY`) with the APK's
+install time, so the next start begins there and only an update tries the full look again. Every quad mesh goes through `Quads`
 (see [gpu-budget.md](gpu-budget.md) for Android 8 and 9).
 
 ## Sources

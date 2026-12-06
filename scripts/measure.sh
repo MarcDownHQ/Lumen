@@ -16,5 +16,5 @@ m=$(adb shell dumpsys meminfo | tr -d '\r')
 echo "== $LABEL"
 grep -E '^ *(Used RAM|Free RAM|Total RAM):' <<<"$m"
 pss=$(sed -n '/^Total PSS by process:/,/^$/p' <<<"$m")
-grep -E 'K: (com\.google\.android\.(tvlauncher|apps\.tv\.(launcherx|dreamx)|tungsten\.setupwraith|tvrecommendations|backdrop|play\.games|syncadapters\.calendar|federatedcompute|adservices\.api|tv\.bugreportsender)|dev\.arzaroth\.lumen|tv\.anoki\.acr\.anokiacroptin|com\.android\.printspooler)(:[a-z]+)? ' <<<"$pss" || true
+grep -E 'K: (com\.google\.android\.(tvlauncher|apps\.tv\.(launcherx|dreamx)|tungsten\.setupwraith|tvrecommendations|backdrop|play\.games|syncadapters\.calendar|federatedcompute|adservices\.api|tv\.bugreportsender)|com\.arzaroth\.lumen|tv\.anoki\.acr\.anokiacroptin|com\.android\.printspooler)(:[a-z]+)? ' <<<"$pss" || true
 echo "processes: $(adb shell ps -A | wc -l)"

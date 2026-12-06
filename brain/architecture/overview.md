@@ -16,7 +16,8 @@ Lumen is one Android app (`lumen/`, package `com.arzaroth.lumen`) and a set of s
   `Cosmos`, the sky. See [stage.md](stage.md) and [cosmos.md](cosmos.md).
 - `Menu` is the dropdown; `LumenSettings` and `Inputs` build its pages. See [menus.md](menus.md).
 - `Updater` checks GitHub and installs updates; `Ascent` is its screen; `Relaunch` brings Home back
-  after. See [../features/updates.md](../features/updates.md).
+  after. See [../features/updates.md](../features/updates.md). `Boot` shows Lumen once the TV
+  has booted, if it is Home.
 - `LumenKeys` is an accessibility service for the remote's app buttons; `LumenDream` is the
   screensaver. `Wall` is the wall clock seam, `Glyphs` samples text into points, `Fonts` loads the
   Outfit variable font, `Prefs` names the preference keys.

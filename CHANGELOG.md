@@ -6,6 +6,11 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Lumen comes up once the TV has booted, where TCL TVs used to open the last input (HDMI2 with no signal).
+- `lists/tcl-percee-mt5891.txt` disables TCL's boot-time fallback Home, which the TV turns back on at each boot as a second Home and which made it ask which Home to use again.
+
 ## [1.8.0] - 2026-12-06
 
 ### Added

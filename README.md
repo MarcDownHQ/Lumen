@@ -150,6 +150,10 @@ work; Live TV opens the Realtek tuner (no channels scanned yet, so it opens the 
   have deleted them and dropped ADB. Forgetting and re-joining the network in Settings moved it to
   `android.uid.system`; `install.sh` now refuses to disable a Home rival that owns Wi-Fi networks.
   The shell cannot disable a single component there ("Shell cannot change component state").
+- On the TCL Percee TV the system server turns `com.android.boot.fallbackhome` back on at every
+  boot, a second Home of the same priority: the "Always" choice was gone after each reboot. Only
+  disabling the whole package sticks. The same system server then opens the last input, so
+  `Boot` brings Lumen up on `BOOT_COMPLETED`.
 - Forgetting the network also switched Network debugging off; it had to be re-enabled on the TV.
 - A reboot a few seconds after `pm disable-user` lost two of the changes: package state is written
   to disk lazily. Wait ~30 s before rebooting.

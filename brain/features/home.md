@@ -22,8 +22,10 @@
 - **Rearranging**: Move in the tile menu (or Menu), arrows move the tile, OK saves the order
   (`order`); Settings › Lumen settings › Home screen › Reset tile order undoes it.
 - Each focus change sets the stage's scene, the clock and date accent and the sky's parallax.
+- **Boot** (`Boot`, `BOOT_COMPLETED`): starts Lumen once the TV has booted, if Home resolves to it.
+  TCL's system server opens `com.tcl.tv` on the last input right after the boot, whatever Home is.
 
 ## Sources
 
 - `lumen/src/com/arzaroth/lumen/LumenActivity.java` (`applyFocus`, `navigate`, `hintMore`, `openTileMenu`, `startMoving`)
-- `Tile.java`, `Highlight.java`, `Chevron.java`, `Apps.java`
+- `Tile.java`, `Highlight.java`, `Chevron.java`, `Apps.java`, `Boot.java`

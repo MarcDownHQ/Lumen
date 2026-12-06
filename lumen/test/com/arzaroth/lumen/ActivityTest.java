@@ -369,6 +369,38 @@ public class ActivityTest {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
+    public void aLongPressForceClosesTheAppOrShowsItsInfo() {
+        apps(3);
+        LumenActivity a = launch(null).get();
+        Menu menu = Robo.get(a, "menu");
+        AppEntry first = ((ArrayList<Tile>) Robo.get(a, "tiles")).get(0).app;
+        longPress(a);
+        assertTrue(menu.isOpen());
+        key(a, KeyEvent.KEYCODE_DPAD_CENTER);
+        assertFalse(menu.isOpen());
+        assertEquals(first.label + " closed", org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
+        assertNull(started());
+
+        longPress(a);
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        key(a, KeyEvent.KEYCODE_DPAD_CENTER);
+        Intent info = started();
+        assertEquals(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, info.getAction());
+        assertEquals("package:" + first.component.getPackageName(), info.getDataString());
+        assertFalse(menu.isOpen());
+
+        shadowOf(app).checkActivities(true);
+        longPress(a);
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        key(a, KeyEvent.KEYCODE_DPAD_CENTER);
+        assertTrue(menu.isOpen());
+        shadowOf(app).checkActivities(false);
+    }
+
+    @Test
     public void noAppsStillNavigates() {
         LumenActivity a = launch(null).get();
         key(a, KeyEvent.KEYCODE_DPAD_DOWN);

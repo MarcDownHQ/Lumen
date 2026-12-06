@@ -401,6 +401,26 @@ public class ActivityTest {
     }
 
     @Test
+    public void aHeldOkOpensTheTileMenuWithoutRepeats() {
+        apps(3);
+        LumenActivity a = launch(null).get();
+        Menu menu = Robo.get(a, "menu");
+        a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_CENTER));
+        Robo.idle(600);
+        assertTrue(menu.isOpen());
+        a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DPAD_CENTER));
+        Robo.idle(60);
+        assertTrue(menu.isOpen());
+        assertNull(started());
+
+        key(a, KeyEvent.KEYCODE_BACK);
+        a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_CENTER));
+        a.onPause();
+        Robo.idle(600);
+        assertFalse(menu.isOpen());
+    }
+
+    @Test
     public void noAppsStillNavigates() {
         LumenActivity a = launch(null).get();
         key(a, KeyEvent.KEYCODE_DPAD_DOWN);

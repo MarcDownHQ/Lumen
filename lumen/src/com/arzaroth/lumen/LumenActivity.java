@@ -189,6 +189,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
     @Override
     protected void onPause() {
         resumed = false;
+        main.removeCallbacks(hold);
         LumenKeys.setHomeInFront(false);
         clock.setRunning(false);
         date.setRunning(false);
@@ -718,16 +719,16 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
                 if (down) {
                     if (e.getRepeatCount() == 0) {
                         longFired = false;
-                    } else if (!longFired && !moving && zone == ZONE_TILES && !menu.isOpen()
-                            && (e.isLongPress() || e.getEventTime() - e.getDownTime() >= LONG_PRESS_MS)) {
-                        longFired = true;
-                        openTileMenu();
+                        main.removeCallbacks(hold);
+                        if (canHold()) main.postDelayed(hold, LONG_PRESS_MS);
                     }
                 } else if (e.getAction() == KeyEvent.ACTION_UP) {
+                    main.removeCallbacks(hold);
                     if (longFired) {
                         longFired = false;
                     } else if (!e.isCanceled()) {
-                        activate();
+                        if (canHold() && e.getEventTime() - e.getDownTime() >= LONG_PRESS_MS) openTileMenu();
+                        else activate();
                     }
                 }
                 return true;
@@ -879,6 +880,16 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
             index = Math.min(lastDockIndex, tiles.size() - 1);
             applyFocus(true);
         }
+    }
+
+    private final Runnable hold = () -> {
+        if (!canHold()) return;
+        longFired = true;
+        openTileMenu();
+    };
+
+    private boolean canHold() {
+        return !moving && zone == ZONE_TILES && !menu.isOpen();
     }
 
     private void openTileMenu() {

@@ -16,7 +16,6 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.SystemClock;
@@ -234,7 +233,6 @@ final class Stage extends View {
         s = scale;
         backdrop = theme.backdrop(c, scale);
         motion = ValueAnimator.areAnimatorsEnabled();
-        if (Build.VERSION.SDK_INT < 29) setLayerType(LAYER_TYPE_SOFTWARE, null);
         synchronized (Stage.class) {
             if (worker == null) {
                 worker = new HandlerThread("lumen-stage", android.os.Process.THREAD_PRIORITY_BACKGROUND);

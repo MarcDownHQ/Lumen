@@ -16,6 +16,8 @@ import java.util.Random;
  * is strong. It eases into a change over a few seconds.
  */
 final class Precipitation {
+    private final Quads flakeQuads;
+    private final Quads streakQuads = new Quads(null);
     private static final int DROPS = 240, SPRITE = 32;
 
     private final float s;
@@ -37,6 +39,7 @@ final class Precipitation {
         p.setShader(new RadialGradient(SPRITE / 2f, SPRITE / 2f, SPRITE / 2f,
                 new int[] {0xFFFFFFFF, 0xB0FFFFFF, 0x20FFFFFF, 0x00FFFFFF}, new float[] {0f, 0.12f, 0.4f, 1f}, Shader.TileMode.CLAMP));
         new Canvas(dot).drawCircle(SPRITE / 2f, SPRITE / 2f, SPRITE / 2f, p);
+        flakeQuads = new Quads(dot);
         flake.setShader(new BitmapShader(dot, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
         flake.setXfermode(add);
         for (int q = 0; q < DROPS; q++) {
@@ -109,9 +112,9 @@ final class Precipitation {
             }
         }
         if (raining) {
-            c.drawVertices(Canvas.VertexMode.TRIANGLES, n * 8, verts, 0, null, 0, colors, 0, indices, 0, n * 6, streak);
+            streakQuads.draw(c, n, verts, null, colors, indices, streak);
         } else {
-            c.drawVertices(Canvas.VertexMode.TRIANGLES, n * 8, verts, 0, texs, 0, colors, 0, indices, 0, n * 6, flake);
+            flakeQuads.draw(c, n, verts, texs, colors, indices, flake);
         }
     }
 

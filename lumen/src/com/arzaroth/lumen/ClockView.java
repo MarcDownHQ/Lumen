@@ -31,6 +31,7 @@ import java.util.Random;
  * other, dust lifting off and settling back, or a comet crossing that lights each digit it passes.
  */
 final class ClockView extends View {
+    private final Quads spriteQuads;
     private static final int SLOTS = 5, POINTS = 200, SPARKS = 48, SPRITE = 48;
     private static final int TWINKLES = 26, EVAP = 36, TRAIL = 18, ORBIT_TRAIL = 14;
     private static final int QUADS = SLOTS * POINTS + SLOTS + SPARKS + 2 + TWINKLES * 3 + SLOTS * EVAP + TRAIL + 2 * ORBIT_TRAIL + SLOTS;
@@ -114,7 +115,9 @@ final class ClockView extends View {
         sheen.set(base);
         sheen.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
         dot.setColor(0xFFFFFFFF);
-        sprites.setShader(new BitmapShader(sprite(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+        Bitmap spriteSprite = sprite();
+        spriteQuads = new Quads(spriteSprite);
+        sprites.setShader(new BitmapShader(spriteSprite, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
         sprites.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
         line.setStrokeCap(Paint.Cap.ROUND);
         flashPaint.setShader(flashShader);
@@ -737,7 +740,7 @@ final class ClockView extends View {
             sy[i] += svy[i] * dt;
             quad(q++, sx[i], sy[i], size * 0.016f, Apps.withAlpha(tint, Math.round(200 * Math.min(1f, sLife[i]))));
         }
-        if (q > 0) c.drawVertices(Canvas.VertexMode.TRIANGLES, q * 8, verts, 0, texs, 0, colors, 0, indices, 0, q * 6, sprites);
+        if (q > 0) spriteQuads.draw(c, q, verts, texs, colors, indices, sprites);
 
         if (running) postInvalidateOnAnimation();
     }

@@ -21,6 +21,7 @@ import java.util.Random;
  * drifts back out into the sky.
  */
 final class Ascent extends View {
+    private final Quads dustQuads;
     enum Phase { OFF, GATHER, RISE, FADE }
 
     private static final int MAX = 1600, DIGIT = 220, DOT = 40, SPRITE = 32;
@@ -50,7 +51,9 @@ final class Ascent extends View {
     Ascent(Context c, float s) {
         super(c);
         this.s = s;
-        dust.setShader(new BitmapShader(sprite(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+        Bitmap dustSprite = sprite();
+        dustQuads = new Quads(dustSprite);
+        dust.setShader(new BitmapShader(dustSprite, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
         dust.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
         for (int q = 0; q <= MAX; q++) {
             int t = q * 8, i = q * 6, v = q * 4;
@@ -270,7 +273,7 @@ final class Ascent extends View {
             quad(q, x, y, r);
             tint(q++, Apps.withAlpha(tint[i], Math.round(255 * a * shown * melt)));
         }
-        c.drawVertices(Canvas.VertexMode.TRIANGLES, q * 8, verts, 0, texs, 0, colors, 0, indices, 0, q * 6, dust);
+        dustQuads.draw(c, q, verts, texs, colors, indices, dust);
 
         if (lit > 0f) {
             number.setAlpha(Math.round(255 * solid * shown));

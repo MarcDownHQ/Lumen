@@ -26,6 +26,7 @@ import java.util.Random;
  * as the new ones condense, left to right.
  */
 final class DateView extends View {
+    private final Quads spriteQuads;
     private static final int MAX = 48, POINTS = 40, TWINKLES = 8, DUST = MAX * 6, SPRITE = 32, STARS = 5;
     private static final int TRACE = 0, LIFT = 1, CONSTELLATION = 2, MOMENTS = 3;
     private static final float[] MOMENT_T = {1.8f, 1.4f, 2.6f};
@@ -87,7 +88,9 @@ final class DateView extends View {
         glow.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
         sheen.set(text);
         sheen.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
-        sprites.setShader(new BitmapShader(sprite(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+        Bitmap spriteSprite = sprite();
+        spriteQuads = new Quads(spriteSprite);
+        sprites.setShader(new BitmapShader(spriteSprite, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
         sprites.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
         line.setStrokeCap(Paint.Cap.ROUND);
         line.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.ADD));
@@ -363,7 +366,7 @@ final class DateView extends View {
             dy[d] += dvy[d] * dt;
             quad(q++, dx[d], dy[d], size * 0.06f, Apps.withAlpha(tint, Math.round(220 * Math.min(1f, dLife[d] * 2f))));
         }
-        if (q > 0) c.drawVertices(Canvas.VertexMode.TRIANGLES, q * 8, verts, 0, texs, 0, colors, 0, indices, 0, q * 6, sprites);
+        if (q > 0) spriteQuads.draw(c, q, verts, texs, colors, indices, sprites);
 
         if (change >= 0) {
             change += dt;

@@ -28,6 +28,7 @@ import java.util.Random;
  * glow over the part that burns, and one mesh of quads.
  */
 final class PictureBackdrop implements Backdrop {
+    private final Quads dotQuads;
     static final class Look implements Backdrop.Look {
         final float vigor;
 
@@ -105,6 +106,7 @@ final class PictureBackdrop implements Backdrop {
         p.setShader(new RadialGradient(SPRITE / 2f, SPRITE / 2f, SPRITE / 2f,
                 new int[] {0xFFFFFFFF, 0xB0FFFFFF, 0x20FFFFFF, 0x00FFFFFF}, new float[] {0f, 0.15f, 0.45f, 1f}, Shader.TileMode.CLAMP));
         new Canvas(sprite).drawCircle(SPRITE / 2f, SPRITE / 2f, SPRITE / 2f, p);
+        dotQuads = new Quads(sprite);
         dot.setShader(new BitmapShader(sprite, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
         dot.setXfermode(add);
         for (int q = 0; q < QUADS; q++) {
@@ -465,7 +467,7 @@ final class PictureBackdrop implements Backdrop {
             quad(q, x - vx[i] * 0.05f, y - vy[i] * 0.05f, x, y, r * (1f - 0.5f * u));
             tint(q++, Apps.withAlpha(ramp(u), Math.round(255 * (1f - u * u) * fade)));
         }
-        if (q > 0) c.drawVertices(Canvas.VertexMode.TRIANGLES, q * 8, verts, 0, texs, 0, colors, 0, indices, 0, q * 6, dot);
+        if (q > 0) dotQuads.draw(c, q, verts, texs, colors, indices, dot);
         precipitation.draw(c, shown);
     }
 

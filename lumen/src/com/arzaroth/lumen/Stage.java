@@ -38,6 +38,8 @@ import java.util.function.Supplier;
  * one path each on the GPU renderer, which a TV's GPU cannot afford by the thousand.
  */
 final class Stage extends View {
+    private final Quads glowQuads;
+    private final Quads coreQuads = new Quads(null);
     private static final String TAG = "lumen";
     static final int COSMOS = 0, FIREWORKS = 1;
     static final int LIVELY = 0, CALM = 1, STILL = 2;
@@ -242,7 +244,9 @@ final class Stage extends View {
         builder = new Handler(worker.getLooper());
 
         PorterDuffXfermode add = new PorterDuffXfermode(PorterDuff.Mode.ADD);
-        glowPaint.setShader(new BitmapShader(sprite(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+        Bitmap glowSprite = sprite();
+        glowQuads = new Quads(glowSprite);
+        glowPaint.setShader(new BitmapShader(glowSprite, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
         glowPaint.setXfermode(add);
         tintPaint.setXfermode(add);
         ring.setStyle(Paint.Style.STROKE);
@@ -1802,7 +1806,7 @@ final class Stage extends View {
     private void drawCore(Canvas c, Paint paint) {
         for (int k = 0; k < 3; k++) {
             if (faceQ[k] == 0) continue;
-            c.drawVertices(Canvas.VertexMode.TRIANGLES, faceQ[k] * 8, coreV[k], 0, null, 0, coreC[k], 0, quads, 0, faceQ[k] * 6, paint);
+            coreQuads.draw(c, faceQ[k], coreV[k], null, coreC[k], quads, paint);
         }
     }
 
@@ -1878,7 +1882,7 @@ final class Stage extends View {
                 drawLight(c, coreShader, null, art.centerX(), art.centerY(), r, r, p);
             }
             if (glowQ > 0) {
-                c.drawVertices(Canvas.VertexMode.TRIANGLES, glowQ * 8, glowV, 0, glowT, 0, glowC, 0, quads, 0, glowQ * 6, glowPaint);
+                glowQuads.draw(c, glowQ, glowV, glowT, glowC, quads, glowPaint);
             }
             drawCore(c, corePaint);
             if (chroma > 0) {

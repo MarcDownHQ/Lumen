@@ -23,6 +23,8 @@ import java.util.Random;
  * nebula, radiant, meteor colour and airglow, chosen to stand apart from the logo.
  */
 final class Cosmos implements Backdrop {
+    private final Quads spriteQuads;
+    private final Quads colourQuads = new Quads(null);
     private static final int LIVE = 800, TWINKLERS = 120, SPIKED = 10, METEORS = 48, TRAIN = 14, SPRITE = 64;
     private static final int QUADS = 2 * TWINKLERS + 2 * SPIKED + METEORS + TRAIN + 3, INDEXED = Math.max(QUADS, LIVE);
     private static final float TRAVEL_T = 1.2f, NOVA_T = 9f;
@@ -156,7 +158,9 @@ final class Cosmos implements Backdrop {
         app = context != null ? context.getApplicationContext() : null;
         precipitation = new Precipitation(scale);
         PorterDuffXfermode add = new PorterDuffXfermode(PorterDuff.Mode.ADD);
-        spritePaint.setShader(new BitmapShader(sprite(), Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+        Bitmap spriteSprite = sprite();
+        spriteQuads = new Quads(spriteSprite);
+        spritePaint.setShader(new BitmapShader(spriteSprite, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
         spritePaint.setXfermode(add);
         addPaint.setXfermode(add);
 
@@ -513,7 +517,7 @@ final class Cosmos implements Backdrop {
         float x = moonX - sk.marginX - par * width * NEAR, y = moonY + liveTop, r = width / REAL_FOV * 0.65f;
         quad(spriteV, 0, x - r * 3, y, x + r * 3, y, r * 3, r * 3, 0);
         tint(spriteC, 0, Apps.withAlpha(0xFFE8E4D8, Math.round(70 * fade * (0.3f + 0.7f * moonLit))));
-        c.drawVertices(Canvas.VertexMode.TRIANGLES, 8, spriteV, 0, spriteT, 0, spriteC, 0, quads, 0, 6, spritePaint);
+        spriteQuads.draw(c, 1, spriteV, spriteT, spriteC, quads, spritePaint);
         moonShade.setColor(Apps.withAlpha(0xFF8A8F9C, Math.round(40 * fade)));
         c.drawCircle(x, y, r, moonShade);
         moonPath.reset();
@@ -1069,7 +1073,7 @@ final class Cosmos implements Backdrop {
             quad(liveV, q, x - r, y, x + r, y, r, r, 0);
             tint(liveC, q++, Apps.withAlpha(sk.color[i], alpha));
         }
-        if (q > 0) c.drawVertices(Canvas.VertexMode.TRIANGLES, q * 8, liveV, 0, null, 0, liveC, 0, quads, 0, q * 6, addPaint);
+        if (q > 0) colourQuads.draw(c, q, liveV, null, liveC, quads, addPaint);
     }
 
     /** A nova's light curve: a fast rise, then a slow fade. */
@@ -1150,7 +1154,7 @@ final class Cosmos implements Backdrop {
                 tint(spriteC, q++, Apps.withAlpha(0xFFF4F1E8, 70 + (k * 37) % 50));
             }
         }
-        if (q > 0) c.drawVertices(Canvas.VertexMode.TRIANGLES, q * 8, spriteV, 0, spriteT, 0, spriteC, 0, quads, 0, q * 6, spritePaint);
+        if (q > 0) spriteQuads.draw(c, q, spriteV, spriteT, spriteC, quads, spritePaint);
     }
 
     /** Brightens fast as the meteor hits the air, then burns out. */
@@ -1178,7 +1182,7 @@ final class Cosmos implements Backdrop {
             q++;
         }
         if (q > 0) {
-            c.drawVertices(Canvas.VertexMode.TRIANGLES, q * 8, trailV, 0, null, 0, trailC, 0, quads, 0, q * 6, addPaint);
+            colourQuads.draw(c, q, trailV, null, trailC, quads, addPaint);
         }
     }
 }

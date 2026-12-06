@@ -6,6 +6,8 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-07
+
 ### Fixed
 
 - Lumen comes up once the TV has booted, where TCL TVs used to open the last input (HDMI2 with no signal).
@@ -229,7 +231,8 @@ All notable changes to Lumen are recorded here. The format follows
 - `scripts/install.sh` builds and installs Lumen and makes it Home behind a guard; `scripts/restore.sh` undoes everything.
 - Per-TV debloat lists, backups, and measurement scripts.
 
-[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.1...HEAD
+[1.8.1]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/MarcDownHQ/Lumen/compare/v1.7.0...v1.7.1
 [1.7.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.6.0...v1.7.0

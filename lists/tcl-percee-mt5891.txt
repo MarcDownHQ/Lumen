@@ -1,0 +1,60 @@
+# TCL Android TV (product tcl_eu, model "Percee TV"), MediaTek MT5891, Mali-T860, 32-bit ARM, 1.9 GB
+# RAM. Android 8.0 (SDK 26), build OTT1.180130.001, firmware V8-T658T01-LF1V543, patch 2018-05-05.
+# Apply in batches: scripts/disable.sh <batch>    Undo: scripts/restore.sh
+#
+# Stock Home: com.google.android.tvlauncher (priority 0). setupwraith's PostUpgradeActivity also claims
+# HOME (priority 3); the saved Wi-Fi networks belong to android.uid.system, so install.sh disables both.
+# Live TV, CEC and channel scan: com.tcl.tv; tuners from com.tcl.tvinput (TDTVInputService) and
+# com.mediatek.tunerservice; HDMI from com.tcl.tvpassthrough; input menu: com.tcl.sourcemananger.
+# Keyboard in use: com.tcl.inputmethod.international (the only enabled IME).
+#
+# Kept on purpose (disable.sh refuses the first two lines): com.tcl.tv, .tvinput, .tvpassthrough,
+# .sourcemananger, .settings (picture, sound, shortcut menu), .virtualkey, .autopair (remote pairing),
+# .inputmethod.international, .xian.StartandroidService (device authentication); every com.mediatek.*
+# and mtktvapi.agent (TV middleware); com.tcl.initsetup (owns the channel-scan and shop-reset
+# receivers), com.tcl.m (menu help), com.android.ListenNetStateService, com.example.copydatatotv;
+# com.tcl.update, .versionUpdateApp, .rc.ota (firmware and remote updates, by choice); katniss,
+# speech.pumpkin, tv.remote.service, tts (voice, by choice); mediashell (Chromecast, by choice).
+# Factory package, never launched: com.tcl.factory.view.
+
+# Batch 1: telemetry, ads, demo, error reporting
+com.tcl.bi                                   # usage analytics (Firebase, Crashlytics), always running
+com.tcl.common.tvfaultdiagnosis              # remote fault reporting ("TerminalManager_Remote")
+com.tcl.esticker                             # store energy-label sticker
+com.tcl.eletronicpolicy                      # e-warranty registration
+com.google.android.feedback
+com.google.android.tv.bugreportsender
+android.autoinstalls.config.tcl.device       # Play auto-installs of partner apps
+
+# Batch 2: background services and preloads a home TV does not use
+com.tcl.appmarket2                           # TCL app store; Play Store stays
+com.google.android.inputmethod.pinyin        # Chinese keyboard, not enabled
+com.iqt.iqqijni.tv.gp.pro                    # IQQI keyboard, not enabled
+com.google.android.music                     # Google Play Music, discontinued
+com.google.android.play.games
+com.google.android.videos                    # Google Play Movies
+com.google.android.tvtutorials
+com.google.android.sss                       # set up the TV from a phone, done once
+com.google.android.sss.authbridge
+com.google.android.marvin.talkback
+com.google.android.syncadapters.calendar
+com.android.dreams.basic
+
+# Batch 3: off by choice
+com.tcl.smartalexa                           # Alexa
+com.tcl.MultiScreenInteraction_TV            # TCL nScreen casting from the TCL phone app
+com.tcl.tvweishi                             # "TV Guard": app cleaner, child lock, its own updater
+com.tcl.ui_mediaCenter                       # USB media centre, with the players below
+com.tcl.videoplayer
+com.tcl.audioplayer
+com.tcl.imageplayer
+com.tcl.pvr.pvrplayer                        # plays recordings made from the tuner
+com.example.tvcapture                        # vendor screenshot tool
+
+# Handover, only after scripts/install.sh made Lumen Home (it disables tvlauncher and setupwraith itself)
+com.google.android.tvrecommendations         # stock launcher rows; crashes at every dream start once tvlauncher is off
+com.google.android.leanbacklauncher          # older stock launcher, no HOME filter left
+com.google.android.leanbacklauncher.recommendations
+com.tcl.partnercustomizer                    # feeds the stock launcher's rows and the T key page
+com.tcl.cyberui                              # TCL content browser
+com.google.android.backdrop                  # Google screensaver, replaced by Lumen Clock

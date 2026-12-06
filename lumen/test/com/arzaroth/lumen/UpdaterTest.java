@@ -155,7 +155,7 @@ public class UpdaterTest {
         settle(Updater.State.INSTALLING);
         assertEquals(100, updater.progress());
         android.content.SharedPreferences prefs = Robo.context().getSharedPreferences("lumen", Context.MODE_PRIVATE);
-        assertTrue(prefs.contains(Prefs.RELAUNCH));
+        until(() -> prefs.contains(Prefs.RELAUNCH));
         PackageInstaller installer = Robo.context().getPackageManager().getPackageInstaller();
         assertEquals(1, installer.getAllSessions().size());
         assertEquals(Robo.context().getPackageName(), installer.getAllSessions().get(0).getAppPackageName());

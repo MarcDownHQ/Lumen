@@ -62,7 +62,7 @@ public class PackTest {
             return new ByteArrayInputStream(FULL.getBytes(StandardCharsets.UTF_8));
         });
         assertEquals("lava", new PackTheme(p).id());
-        assertEquals("Lava", new PackTheme(p).name());
+        assertEquals("Lava", new PackTheme(p).name(Robo.context()));
         assertSame(p.palette, new PackTheme(p).palette());
         assertTrue(new PackTheme(p).backdrop(Robo.context(), 0.5f) instanceof PictureBackdrop);
     }

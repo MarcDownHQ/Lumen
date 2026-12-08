@@ -380,7 +380,7 @@ final class Menu extends View {
     private void drawRows(Canvas canvas, Page p, float w, int alpha) {
         if (p.rows.isEmpty()) {
             text.setColor(withAlpha(0x80FFFFFF, alpha));
-            canvas.drawText("Nothing here", pad + inset, baseline(text, headerH + pad, rowH), text);
+            canvas.drawText(getContext().getString(R.string.nothing_here), pad + inset, baseline(text, headerH + pad, rowH), text);
             return;
         }
         for (int i = 0; i < p.rows.size(); i++) {

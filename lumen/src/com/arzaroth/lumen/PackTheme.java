@@ -14,7 +14,7 @@ final class PackTheme implements Theme {
     }
 
     @Override
-    public String name() {
+    public String name(android.content.Context context) {
         return pack.name;
     }
 

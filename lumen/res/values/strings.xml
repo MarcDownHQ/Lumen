@@ -1,6 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="keys_description">Lets the remote\'s Input, YouTube, Netflix and Disney+ buttons work with Lumen as Home.</string>
+    <string name="keys_name">Lumen remote keys</string>
+    <string name="dream_name">Lumen Clock</string>
     <string name="all_apps">ALL APPS</string>
     <string name="rearrange_hint">Move with the arrows  ·  press OK when done</string>
+
+    <!-- Home screen -->
+    <string name="good_night">Good night</string>
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="inputs">Inputs</string>
+    <string name="wifi" translatable="false">Wi-Fi</string>
+    <string name="ethernet" translatable="false">Ethernet</string>
+    <string name="online">Online</string>
+    <string name="offline">Offline</string>
+    <string name="live_tv">Live TV</string>
+    <string name="no_inputs">No inputs found</string>
+    <string name="nothing_here">Nothing here</string>
+
+    <!-- Tile menu -->
+    <string name="force_close">Force close</string>
+    <string name="move">Move</string>
+    <string name="app_info">App info</string>
+    <string name="closed">%1$s closed</string>
+    <string name="cannot_open">%1$s can\'t be opened</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="system_settings">System settings</string>
+    <string name="lumen_settings">Lumen settings</string>
+    <string name="theme">Theme</string>
+    <string name="backdrop">Backdrop</string>
+    <string name="home_screen">Home screen</string>
+    <string name="remote">Remote</string>
+    <string name="boot_intro">Boot intro</string>
+    <string name="advanced_settings">Advanced settings</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="animations">Animations</string>
+    <string name="animations_lively">Lively</string>
+    <string name="animations_calm">Calm</string>
+    <string name="animations_off">Off</string>
+    <string name="motion">Motion</string>
+    <string name="motion_moving">Moving</string>
+    <string name="motion_still">Still</string>
+    <string name="parallax">Parallax</string>
+    <string name="weather">Weather</string>
+    <string name="logo">Logo</string>
+    <string name="logo_voxels">3D voxels</string>
+    <string name="logo_flat">Flat</string>
+    <string name="greeting">Greeting</string>
+    <string name="clock">Clock</string>
+    <string name="clock_system">System</string>
+    <string name="clock_24">24-hour</string>
+    <string name="clock_12">12-hour</string>
+    <string name="order">Order</string>
+    <string name="order_manual">Manual</string>
+    <string name="order_most_used">Most used</string>
+    <string name="reset_tile_order">Reset tile order</string>
+    <string name="reset_ask">Put the apps back in their default order? Your arrangement will be lost.</string>
+    <string name="reset">Reset</string>
+    <string name="cancel">Cancel</string>
+    <string name="remote_buttons">Remote buttons</string>
+    <string name="youtube_button">YouTube button</string>
+    <string name="youtube" translatable="false">YouTube</string>
+    <string name="smarttube" translatable="false">SmartTube</string>
+    <string name="play_intro">Play the intro</string>
+    <string name="seasonal_events">Seasonal events</string>
+
+    <!-- Updates -->
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_current">Lumen is up to date</string>
+    <string name="update_available">Update to %1$s</string>
+    <string name="update_blocked">Run scripts/install.sh to allow updates</string>
+    <string name="update_downloading">Downloading %1$s… %2$d%%</string>
+    <string name="update_installing">Installing %1$s…</string>
+    <string name="update_failed">Couldn\'t update, try again</string>
+    <string name="ascent_updating">UPDATING LUMEN</string>
+    <string name="ascent_installing">INSTALLING LUMEN %1$s</string>
+    <string name="ascent_confirm">Confirm on screen to finish</string>
+    <string name="ascent_restarts">Lumen restarts on its own</string>
+    <string name="ascent_failed">THE UPDATE DIDN\'T FINISH</string>
+    <string name="ascent_cancelled">UPDATE CANCELLED</string>
+    <string name="ascent_retry">Try again from Advanced settings</string>
+
+    <!-- Seasonal events -->
+    <string name="spooky_doot">Spooky doot</string>
+    <string name="doot_missing">doot is not installed</string>
+    <string name="doot_blocked">Run scripts/install.sh to reach doot</string>
+    <string name="doots_enable">Enable doots</string>
+    <string name="doots_disable">Disable doots</string>
+    <string name="doots_ask">Disable doots? The skeleton will stop dooting on this TV.</string>
+    <string name="doots_sure_title">Are you sure?</string>
+    <string name="doots_sure">ARE YOU SURE? The crypt goes silent. No more doots, not even on Halloween.</string>
+    <string name="disable">Disable</string>
+
+    <!-- Themes -->
+    <string name="theme_space">Space</string>
+    <string name="theme_fireworks">Fireworks</string>
+    <string name="meteors">Meteors</string>
+    <string name="meteors_off">Off</string>
+    <string name="meteors_few">Few</string>
+    <string name="meteors_shower">Shower</string>
+    <string name="meteors_storm">Storm</string>
+    <string name="sky_rotation">Sky rotation</string>
+    <string name="nebula">Nebula</string>
+    <string name="real_sky">Real sky</string>
 </resources>

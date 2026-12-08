@@ -14,8 +14,8 @@ interface Theme {
     /** A stable id, kept in the preferences. */
     String id();
 
-    /** The name shown in settings. */
-    String name();
+    /** The name shown in settings, in the language `context` speaks. */
+    String name(Context context);
 
     /** A new backdrop for a screen drawn at `scale` (1 at 1920 wide). */
     Backdrop backdrop(Context context, float scale);

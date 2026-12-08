@@ -273,7 +273,7 @@ public class StageTest {
         }
 
         @Override
-        public String name() {
+        public String name(android.content.Context context) {
             return "Plain";
         }
 

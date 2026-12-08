@@ -9,18 +9,18 @@ import java.util.List;
 /** The night sky: stars, the Milky Way, nebulae and meteors, with the logo dancing among them or under fireworks. */
 final class SpaceTheme implements Theme {
     private static final List<Option> OPTIONS = Collections.unmodifiableList(Arrays.asList(
-            new Option(Prefs.METEORS, "Meteors", Prefs.METEORS_DEFAULT, "Off", "Few", "Shower", "Storm"),
-            new Option(Prefs.TURN, "Sky rotation", 0, "Off", "On"),
-            new Option(Prefs.NEBULA, "Nebula", 0, "On", "Off"),
-            new Option(Prefs.REAL_SKY, "Real sky", 0, "Off", "On")));
+            new Option(Prefs.METEORS, R.string.meteors, Prefs.METEORS_DEFAULT, R.string.meteors_off, R.string.meteors_few, R.string.meteors_shower, R.string.meteors_storm),
+            new Option(Prefs.TURN, R.string.sky_rotation, 0, R.string.off, R.string.on),
+            new Option(Prefs.NEBULA, R.string.nebula, 0, R.string.on, R.string.off),
+            new Option(Prefs.REAL_SKY, R.string.real_sky, 0, R.string.off, R.string.on)));
 
-    static final SpaceTheme SPACE = new SpaceTheme("space", "Space", Stage.COSMOS);
-    static final SpaceTheme FIREWORKS = new SpaceTheme("fireworks", "Fireworks", Stage.FIREWORKS);
+    static final SpaceTheme SPACE = new SpaceTheme("space", R.string.theme_space, Stage.COSMOS);
+    static final SpaceTheme FIREWORKS = new SpaceTheme("fireworks", R.string.theme_fireworks, Stage.FIREWORKS);
 
-    private final String id, name;
-    private final int choreography;
+    private final String id;
+    private final int name, choreography;
 
-    private SpaceTheme(String id, String name, int choreography) {
+    private SpaceTheme(String id, int name, int choreography) {
         this.id = id;
         this.name = name;
         this.choreography = choreography;
@@ -32,8 +32,8 @@ final class SpaceTheme implements Theme {
     }
 
     @Override
-    public String name() {
-        return name;
+    public String name(Context context) {
+        return context.getString(name);
     }
 
     @Override

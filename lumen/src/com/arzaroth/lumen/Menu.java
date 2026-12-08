@@ -198,7 +198,7 @@ final class Menu extends View {
     private void pageChanged(int direction) {
         Page p = top();
         if (p.isQuestion()) {
-            int w = Math.round(p.width * s - 2 * (pad + inset));
+            int w = Math.round(widthOf(p) - 2 * (pad + inset));
             messageLayout = StaticLayout.Builder.obtain(p.message, 0, p.message.length(), body, w)
                     .setAlignment(Layout.Alignment.ALIGN_NORMAL).setLineSpacing(4 * s, 1f).build();
         } else {
@@ -336,7 +336,8 @@ final class Menu extends View {
     @Override
     protected void onMeasure(int wSpec, int hSpec) {
         Page p = stack.isEmpty() ? null : top();
-        int w = Math.round((p == null ? 360 : p.width) * s);
+        int w = Math.round(p == null ? 360 * s : widthOf(p));
+        if (MeasureSpec.getMode(wSpec) != MeasureSpec.UNSPECIFIED) w = Math.min(w, MeasureSpec.getSize(wSpec));
         float h;
         if (p == null) {
             h = headerH + pad + rowH + pad;
@@ -347,6 +348,28 @@ final class Menu extends View {
         }
         setMeasuredDimension(w, Math.round(h));
         setPivotX(w);
+    }
+
+    /**
+     * The page's width on screen: the width it asks for, or more when its title, a row or a
+     * question's buttons need it, as a longer translation does.
+     */
+    private float widthOf(Page p) {
+        float side = 2 * (pad + inset), w = Math.max(p.width * s, header.measureText(p.title.toUpperCase(Locale.getDefault())) + side);
+        if (p.isQuestion()) {
+            for (String b : p.buttons) w = Math.max(w, 2 * (text.measureText(b) + side) + 12 * s);
+            return w;
+        }
+        for (Row r : p.rows) {
+            float right = 0;
+            if (r.values != null) {
+                for (String v : r.values) right = Math.max(right, value.measureText("‹  " + v + "  ›"));
+            } else if (r.sub != null) {
+                right = value.measureText("›");
+            }
+            w = Math.max(w, text.measureText(r.label) + (right > 0 ? right + 2 * inset : 0) + side);
+        }
+        return w;
     }
 
     private float baseline(TextPaint t, float top, float h) {
@@ -380,7 +403,7 @@ final class Menu extends View {
     private void drawRows(Canvas canvas, Page p, float w, int alpha) {
         if (p.rows.isEmpty()) {
             text.setColor(withAlpha(0x80FFFFFF, alpha));
-            canvas.drawText("Nothing here", pad + inset, baseline(text, headerH + pad, rowH), text);
+            canvas.drawText(getContext().getString(R.string.nothing_here), pad + inset, baseline(text, headerH + pad, rowH), text);
             return;
         }
         for (int i = 0; i < p.rows.size(); i++) {

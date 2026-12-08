@@ -11,6 +11,13 @@
 - Right acts as OK (`right`), Left as Back (`left`); on a choice or a question they change the value
   or move between the buttons.
 
+## Width
+
+A page asks for a width (`Page(title, width)`, a question 560), and `widthOf` widens it when its
+title, a row (label plus the widest of its values) or a question's buttons need more, as a longer
+translation does ([../features/languages.md](../features/languages.md)). The panel grows to the
+left, since it hangs from the top right corner, and never past the width its parent offers.
+
 ## Refreshing a page in place
 
 `showing(page)` tells whether a page is on screen; `swap(page)` redraws it in place keeping the

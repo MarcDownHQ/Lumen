@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keys_description">Fait marcher les boutons Entrée, YouTube, Netflix et Disney+ de la télécommande avec Lumen comme écran d\'accueil.</string>
+    <string name="keys_name">Touches de télécommande Lumen</string>
+    <string name="dream_name">Horloge Lumen</string>
+    <string name="all_apps">TOUTES LES APPLIS</string>
+    <string name="rearrange_hint">Déplacez avec les flèches  ·  OK pour terminer</string>
+
+    <!-- Home screen -->
+    <string name="good_night">Bonne nuit</string>
+    <string name="good_morning">Bonjour</string>
+    <string name="good_afternoon">Bon après-midi</string>
+    <string name="good_evening">Bonsoir</string>
+    <string name="inputs">Entrées</string>
+    <string name="online">En ligne</string>
+    <string name="offline">Hors ligne</string>
+    <string name="live_tv">TV en direct</string>
+    <string name="no_inputs">Aucune entrée trouvée</string>
+    <string name="nothing_here">Rien ici</string>
+
+    <!-- Tile menu -->
+    <string name="force_close">Forcer l\'arrêt</string>
+    <string name="move">Déplacer</string>
+    <string name="app_info">Infos sur l\'appli</string>
+    <string name="closed">Arrêt forcé de %1$s</string>
+    <string name="cannot_open">Impossible d\'ouvrir %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings">Paramètres</string>
+    <string name="system_settings">Paramètres système</string>
+    <string name="lumen_settings">Paramètres de Lumen</string>
+    <string name="theme">Thème</string>
+    <string name="backdrop">Arrière-plan</string>
+    <string name="home_screen">Écran d\'accueil</string>
+    <string name="remote">Télécommande</string>
+    <string name="boot_intro">Intro au démarrage</string>
+    <string name="advanced_settings">Paramètres avancés</string>
+    <string name="on">Activé</string>
+    <string name="off">Désactivé</string>
+    <string name="animations">Animations</string>
+    <string name="animations_lively">Vives</string>
+    <string name="animations_calm">Douces</string>
+    <string name="animations_off">Aucune</string>
+    <string name="motion">Mouvement</string>
+    <string name="motion_moving">Animé</string>
+    <string name="motion_still">Immobile</string>
+    <string name="parallax">Parallaxe</string>
+    <string name="weather">Météo</string>
+    <string name="logo">Logo</string>
+    <string name="logo_voxels">Voxels 3D</string>
+    <string name="logo_flat">Plat</string>
+    <string name="greeting">Message d\'accueil</string>
+    <string name="clock">Horloge</string>
+    <string name="clock_system">Système</string>
+    <string name="clock_24">24 h</string>
+    <string name="clock_12">12 h</string>
+    <string name="order">Ordre</string>
+    <string name="order_manual">Manuel</string>
+    <string name="order_most_used">Plus utilisées</string>
+    <string name="reset_tile_order">Réinitialiser l\'ordre des tuiles</string>
+    <string name="reset_ask">Remettre les applis dans leur ordre par défaut ? Votre disposition sera perdue.</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="cancel">Annuler</string>
+    <string name="remote_buttons">Boutons de la télécommande</string>
+    <string name="youtube_button">Bouton YouTube</string>
+    <string name="play_intro">Lancer l\'intro</string>
+    <string name="seasonal_events">Événements saisonniers</string>
+
+    <!-- Updates -->
+    <string name="update_checking">Recherche de mises à jour…</string>
+    <string name="update_current">Lumen est à jour</string>
+    <string name="update_available">Mettre à jour vers %1$s</string>
+    <string name="update_blocked">Lancez scripts/install.sh pour autoriser les mises à jour</string>
+    <string name="update_downloading">Téléchargement de %1$s… %2$d %%</string>
+    <string name="update_installing">Installation de %1$s…</string>
+    <string name="update_failed">Échec de la mise à jour, réessayer</string>
+    <string name="ascent_updating">MISE À JOUR DE LUMEN</string>
+    <string name="ascent_installing">INSTALLATION DE LUMEN %1$s</string>
+    <string name="ascent_confirm">Confirmez à l\'écran pour terminer</string>
+    <string name="ascent_restarts">Lumen redémarre tout seul</string>
+    <string name="ascent_failed">LA MISE À JOUR N\'A PAS ABOUTI</string>
+    <string name="ascent_cancelled">MISE À JOUR ANNULÉE</string>
+    <string name="ascent_retry">Réessayez depuis les paramètres avancés</string>
+
+    <!-- Seasonal events -->
+    <string name="spooky_doot">Spooky doot</string>
+    <string name="doot_missing">doot n\'est pas installé</string>
+    <string name="doot_blocked">Lancez scripts/install.sh pour joindre doot</string>
+    <string name="doots_enable">Activer les doots</string>
+    <string name="doots_disable">Désactiver les doots</string>
+    <string name="doots_ask">Désactiver les doots ? Le squelette ne dootera plus sur cette télé.</string>
+    <string name="doots_sure_title">Vraiment ?</string>
+    <string name="doots_sure">VRAIMENT ? La crypte se tait. Plus aucun doot, même à Halloween.</string>
+    <string name="disable">Désactiver</string>
+
+    <!-- Themes -->
+    <string name="theme_space">Espace</string>
+    <string name="theme_fireworks">Feux d\'artifice</string>
+    <string name="meteors">Étoiles filantes</string>
+    <string name="meteors_off">Aucune</string>
+    <string name="meteors_few">Quelques-unes</string>
+    <string name="meteors_shower">Pluie</string>
+    <string name="meteors_storm">Tempête</string>
+    <string name="sky_rotation">Rotation du ciel</string>
+    <string name="nebula">Nébuleuse</string>
+    <string name="real_sky">Ciel réel</string>
+</resources>

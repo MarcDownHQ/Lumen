@@ -56,6 +56,15 @@ public class PackTest {
     }
 
     @Test
+    public void aPackNamesItselfInTheLanguagesItKnows() throws Exception {
+        Pack p = Pack.parse("{\"id\":\"x\",\"name\":\"Lava\",\"names\":{\"fr\":\"Lave\"},\"image\":\"y\"}", name -> null);
+        assertEquals("Lave", p.name(java.util.Locale.FRENCH));
+        assertEquals("Lave", p.name(java.util.Locale.CANADA_FRENCH));
+        assertEquals("Lava", p.name(java.util.Locale.GERMAN));
+        assertEquals("Lava", Pack.parse("{\"id\":\"x\",\"name\":\"Lava\",\"image\":\"y\"}", name -> null).name(java.util.Locale.FRENCH));
+    }
+
+    @Test
     public void readsThemeJsonThroughItsFiles() throws Exception {
         Pack p = Pack.read(name -> {
             if (!name.equals("theme.json")) throw new FileNotFoundException(name);

@@ -44,6 +44,33 @@ public class MenuTest {
     }
 
     @Test
+    public void aPageWidensToFitItsLongestRow() {
+        menu.open(new Menu.Page("Short", 300).add(Menu.Row.action("Act", () -> { })));
+        Robo.wrap(menu);
+        assertEquals(300, menu.getMeasuredWidth());
+        menu.open(new Menu.Page("Short", 300).add(Menu.Row.choice("A label long enough to need more room",
+                new String[] {"One", "A much longer value"}, 0, v -> { })));
+        Robo.wrap(menu);
+        int wide = menu.getMeasuredWidth();
+        assertTrue(wide > 300);
+        menu.measure(View.MeasureSpec.makeMeasureSpec(320, View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        assertEquals(320, menu.getMeasuredWidth());
+        menu.open(new Menu.Page("A title far too long for the width this page asks for", 300).add(Menu.Row.sub("Deeper", () -> null)));
+        Robo.wrap(menu);
+        assertTrue(menu.getMeasuredWidth() > 300);
+    }
+
+    @Test
+    public void aQuestionWidensToFitItsButtons() {
+        menu.open(new Menu.Page("Root", 300));
+        menu.push(Menu.Page.ask("Sure?", "Really.", "A button label much longer than the panel allows", () -> { }, "Yes", () -> { }, 0));
+        Robo.idle(300);
+        draw();
+        assertTrue(menu.getMeasuredWidth() > 560);
+    }
+
+    @Test
     public void measuresBeforeAnythingIsOpen() {
         draw();
         assertFalse(menu.isOpen());

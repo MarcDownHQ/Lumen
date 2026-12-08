@@ -64,6 +64,12 @@ public class LanguagesTest implements LumenSettings.Host {
     }
 
     @Test
+    public void lateAtNightTheGreetingIsBonsoir() {
+        assertEquals("Bonsoir", c.getString(R.string.good_night));
+        assertEquals("Bonsoir", c.getString(R.string.good_evening));
+    }
+
+    @Test
     public void themeNamesSpeakFrench() {
         assertEquals("Espace", SpaceTheme.SPACE.name(c));
         assertEquals("Feux d'artifice", SpaceTheme.FIREWORKS.name(c));

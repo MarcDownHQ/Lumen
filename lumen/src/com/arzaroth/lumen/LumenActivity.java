@@ -601,10 +601,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         }
         if (onTiles) {
             Tile t = tiles.get(index);
-            float halfW = tileW * Tile.FOCUS_SCALE / 2 + px(13);
-            float halfH = tileH * Tile.FOCUS_SCALE / 2 + px(13);
-            float cx = tileX(index) + tileW / 2f, cy = tileY(index) + tileH / 2f;
-            highlight.moveTo(new RectF(cx - halfW, cy - halfH, cx + halfW, cy + halfH), t.app.accent, animate);
+            highlight.moveTo(frame(index), t.app.accent, animate);
             setTitle(t.app, animate);
             clock.setAccent(t.app.accent);
             date.setAccent(t.app.accent);
@@ -615,6 +612,14 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
             highlight.show(false, animate);
         }
         scroll(animate);
+    }
+
+    /** The highlight's frame around tile `i` once focused, in the content's coordinates. */
+    private RectF frame(int i) {
+        float halfW = tileW * Tile.FOCUS_SCALE / 2 + px(13);
+        float halfH = tileH * Tile.FOCUS_SCALE / 2 + px(13);
+        float cx = tileX(i) + tileW / 2f, cy = tileY(i) + tileH / 2f;
+        return new RectF(cx - halfW, cy - halfH, cx + halfW, cy + halfH);
     }
 
     /** Where a tile's banner is drawn now, in the stage's coordinates; null once the tile has left the window. */

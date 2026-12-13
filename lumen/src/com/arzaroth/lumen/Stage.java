@@ -22,8 +22,10 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.Choreographer;
 import android.view.View;
 
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Random;
 import java.util.WeakHashMap;
@@ -228,6 +230,14 @@ final class Stage extends View {
     private boolean flat;
     private long last;
     private float slowFrames;
+    private float period = 1 / 60f;
+    private final float[] gaps = new float[31];
+    private long vsyncAt;
+    private int vsyncs;
+    private int clean;
+    private boolean prompt;
+    private boolean chained;
+    private final Choreographer.FrameCallback vsync = this::vsync;
     private int quality = 2;
     private final SharedPreferences prefs;
     private final long build;
@@ -375,7 +385,15 @@ final class Stage extends View {
         if (running == run) return;
         running = run;
         last = SystemClock.uptimeMillis();
-        if (run) postInvalidateOnAnimation();
+        chained = false;
+        Choreographer.getInstance().removeFrameCallback(vsync);
+        if (run) {
+            vsyncs = 0;
+            clean = 0;
+            prompt = false;
+            Choreographer.getInstance().postFrameCallback(vsync);
+            postInvalidateOnAnimation();
+        }
     }
 
     void setDim(float target) {
@@ -1874,7 +1892,7 @@ final class Stage extends View {
             if (wait <= 0 && count > 0) startEnter();
         } else if (running && laidOut && count > 0) {
             update(dt);
-            adapt(dt);
+            if (chained) adapt(dt);
         }
 
         if (laidOut) {
@@ -1939,14 +1957,31 @@ final class Stage extends View {
         }
         if (dim < 0.999f) c.drawColor(Apps.withAlpha(0xFF000000, Math.round(255 * (1 - dim))));
 
-        if (running && motion && (pace != STILL || wait > 0 || backdrop.moving())) postInvalidateOnAnimation();
+        chained = running && motion && (pace != STILL || wait > 0 || backdrop.moving());
+        if (chained) postInvalidateOnAnimation();
+    }
+
+    // A TV may declare a refresh rate it does not run at, and a frame that starts late is handed a
+    // made-up time: the period is the usual gap between two vsyncs that both came on time.
+    private void vsync(long at) {
+        boolean onTime = SystemClock.uptimeMillis() - at / 1_000_000L < 4;
+        if (onTime && prompt) gaps[clean++] = (at - vsyncAt) / 1e9f;
+        prompt = onTime;
+        vsyncAt = at;
+        if (clean < gaps.length) {
+            if (++vsyncs < 1200) Choreographer.getInstance().postFrameCallback(vsync);
+            return;
+        }
+        Arrays.sort(gaps);
+        float gap = gaps[gaps.length / 2];
+        if (gap > 0.004f && gap < 0.042f) period = gap;
     }
 
     // Drop the reflection, then the glow, then the cubes, if the TV cannot keep up; never come back
     // until the next update.
     private void adapt(float dt) {
-        slowFrames = dt > 0.024f ? slowFrames + 1 : Math.max(0, slowFrames - 0.5f);
-        if (slowFrames > 90 && quality > -1) {
+        slowFrames = Math.max(0, slowFrames + Math.min(1f, dt / period - 1) - (Quads.meshed() ? 0.1f : 1 / 3f));
+        if (slowFrames > 60 && quality > -1) {
             quality--;
             slowFrames = 0;
             prefs.edit().putInt(Prefs.QUALITY, quality).putLong(Prefs.QUALITY_BUILD, build).apply();

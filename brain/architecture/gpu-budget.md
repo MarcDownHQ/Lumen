@@ -32,7 +32,7 @@ the render thread is the bottleneck there, before the GPU. Home at rest, medians
 |---|---|---|---|
 | Software stage layer (before `Quads`) | | | about 400 ms |
 | Lit cubes as meshes, stars as points | 26-35% | 18.0 ms | 58 ms |
-| Flat squares and stars as meshes (1.8.1) | 13% | 12.4 ms | 48 ms |
+| Flat squares and stars as meshes (1.8.0) | 13% | 12.4 ms | 48 ms |
 | Flat squares as points, stars as meshes | 1-4% | 9.0 ms | 40 ms |
 | Flat squares and stars as points | 3% | 6.4 ms | 23 ms |
 | No logo, no bright stars | | 5.4 ms | 12 ms |
@@ -41,7 +41,7 @@ The frame time falls by more than the render thread's share because a render thr
 its vsync keeps two frames queued: every frame then starts about 11 ms after its vsync, and so does
 the answer to a key. At 9 ms the queue is still there; at 7 ms it is gone.
 
-The same, moving (1.8.1, then squares and stars as points):
+The same, moving (1.8.0, then squares and stars as points):
 
 | Scenario | Dropped frames | Frame (vsync to done) |
 |---|---|---|

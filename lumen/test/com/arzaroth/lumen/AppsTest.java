@@ -46,6 +46,11 @@ public class AppsTest {
         }
     }
 
+    static void uninstall(String pkg) {
+        Intent query = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
+        shadowOf(Robo.context().getPackageManager()).removeResolveInfosForIntent(query, pkg);
+    }
+
     @Test
     public void loadsLeanbackAppsOnceEachSkippingItselfAndSettings() {
         install("org.example.kodi", "org.example.jellyfin");

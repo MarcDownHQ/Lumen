@@ -97,7 +97,24 @@ use a white pixel and one mesh of up to 2048 quads).
 colours array is as long as the coordinates. The stage was a software layer there: about 400 ms a
 frame on a TCL MT5891, and the clock's sparkles crashed Lumen. Rejected: a GL surface (a rewrite of
 every layer). The mesh path costs four cells per quad, so lit cubes (three faces a voxel) still miss
-the frame there; `adapt` steps down to flat squares.
+the frame there; `adapt` steps down to flat squares, which 0011 draws as points before Android 9.
+
+## 0011 Points for plain squares before Android 9
+
+**Decision.** Where the renderer is the old OpenGL one (before Android 9), `Squares` draws plain
+squares, the flat logo's cells and ghosts and the bright stars, as `drawPoints` batches: one call
+per colour and size, the batches sorted by that key so squares that overlap keep their order from
+one frame to the next.
+
+**Why.** That renderer rebuilds a `drawBitmapMesh` on the render thread at every frame, six
+textured vertices a cell, so 24 a quad; a point is six bare ones and a batch has one colour. On the
+TCL MT5891 the render thread went from 12.4 to 6.4 ms a frame at rest and dropped frames from 13%
+to 3% ([gpu-budget.md](architecture/gpu-budget.md)). A point has one colour, so only the flat
+look can use it; colours and sizes are rounded so the squares fall into a few dozen batches.
+Android 9 replaced the renderer with Skia, where a wide point is a rectangle drawn on its own (on
+the Thomson a few thousand of them ran at 9 fps): unmeasured there, so Android 9 keeps the meshes.
+Rejected: `drawRect` per square (an operation each), starting Android 8 TVs on the flat look (a
+strong one deserves the cubes; `adapt` gets a weak one there in seconds).
 
 ## Smaller decisions
 

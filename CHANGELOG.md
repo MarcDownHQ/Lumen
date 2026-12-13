@@ -9,10 +9,13 @@ All notable changes to Lumen are recorded here. The format follows
 ### Changed
 
 - The menu of a long press opens out of its app, just above the tile, instead of dropping from the top right corner.
+- On Android 8 TVs the flat logo and the bright stars are drawn as points instead of meshes, which that Android's renderer rebuilt at every frame. On a TCL MT5891, Home drops 3% of its frames at rest instead of 13%, 4% moving along the dock instead of 21%, 8% scrolling to the grid instead of 24%, and a frame is done 23 ms after its vsync instead of 48.
+- A TV that cannot keep up with the logo's full look settles on a lighter one within seconds of an update, instead of minutes or never: frames are timed against the vsyncs the TV really gives, whatever refresh rate it declares.
 
 ### Fixed
 
 - Uninstalling the focused app leaves the focus where it was, on the app that takes its place, instead of sending it back to the first app.
+- A logo set to stand still no longer loses its glow and reflection after a few hundred moves between apps: only frames drawn back to back are timed.
 
 ## [1.8.1] - 2026-12-07
 

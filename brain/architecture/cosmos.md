@@ -12,7 +12,9 @@ The night sky behind the logo.
    baked into its lower rows: drawn as its own layer it cost a third of the GPU's frame. On an app
    switch the previous nebula cross-fades out (`travel`).
 3. **Live stars**: the brightest stars, kept out of the field, drawn each frame so they scintillate
-   (harder near the horizon); one may flare as a nova. Plus sprite glints.
+   (harder near the horizon); one may flare as a nova. Plus sprite glints. Before Android 9 the
+   stars go out as points (`Squares`), eight levels a colour channel and sizes in half pixels, so
+   they fall into a few batches; the glints stay meshes.
 4. **Meteors** from the theme's radiant, satellites and the odd satellite train.
 
 With the nebula turned off (the Nebula option, `setNebula`), each theme's `glow` bitmap (the airglow alone, same size)

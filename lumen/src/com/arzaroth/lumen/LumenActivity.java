@@ -480,7 +480,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
 
     private void applyApps(ArrayList<AppEntry> loaded) {
         String focusKey = restoreKey;
-        if (focusKey == null && zone == ZONE_TILES && index < tiles.size()) focusKey = tiles.get(index).app.key();
+        if (focusKey == null && index < tiles.size()) focusKey = tiles.get(index).app.key();
         restoreKey = null;
 
         order(loaded);
@@ -502,7 +502,6 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         appsHeader.setVisibility(rows > 1 ? View.VISIBLE : View.INVISIBLE);
         layoutTiles(false);
 
-        index = 0;
         if (focusKey != null) {
             for (int i = 0; i < tiles.size(); i++) {
                 if (tiles.get(i).app.key().equals(focusKey)) index = i;

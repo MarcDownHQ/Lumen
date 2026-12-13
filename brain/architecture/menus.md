@@ -1,7 +1,18 @@
 # Menus
 
-`Menu` is the glass dropdown under the top bar: a stack of `Page`s. A page is either a list of
-`Row`s or a question with two buttons.
+`Menu` is the glass menu: a stack of `Page`s. A page is either a list of `Row`s or a question with
+two buttons.
+
+## Where it opens
+
+One `Menu` view, placed by `LumenActivity` before each opening:
+
+- `dropMenu` puts it under the top bar's pills, right-aligned, and `Menu.open` drops it down from
+  its top edge (Settings, Inputs).
+- `openTileMenu` puts its bottom edge just above the focused tile's highlight (`frame`), centred on
+  the tile and kept inside the dock's band, and `Menu.rise` grows it upwards out of the tile's
+  centre. There is always room above: the dock sits at the bottom of the screen and the grid keeps
+  its focused row 36% down the screen or lower.
 
 ## Rows
 

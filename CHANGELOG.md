@@ -6,6 +6,14 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The menu of a long press opens out of its app, just above the tile, instead of dropping from the top right corner.
+
+### Fixed
+
+- Uninstalling the focused app leaves the focus where it was, on the app that takes its place, instead of sending it back to the first app.
+
 ## [1.8.1] - 2026-12-07
 
 ### Fixed

@@ -6,6 +6,8 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-13
+
 ### Changed
 
 - The menu of a long press opens out of its app, just above the tile, instead of dropping from the top right corner.
@@ -242,7 +244,8 @@ All notable changes to Lumen are recorded here. The format follows
 - `scripts/install.sh` builds and installs Lumen and makes it Home behind a guard; `scripts/restore.sh` undoes everything.
 - Per-TV debloat lists, backups, and measurement scripts.
 
-[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.1...HEAD
+[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/MarcDownHQ/Lumen/compare/v1.7.0...v1.7.1

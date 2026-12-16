@@ -15,3 +15,4 @@ What Lumen does, one doc per feature. Back to the root map: [../BRAIN.md](../BRA
 | [screensaver.md](screensaver.md) | Lumen Clock | LumenDream, ClockFace |
 | [updates.md](updates.md) | Update check, the update screen, prompt-free install, relaunch | Updater, Ascent, Relaunch, RELAUNCH |
 | [seasonal.md](seasonal.md) | Spooky doot | doot, DOOTS_OFF, DUMP |
+| [languages.md](languages.md) | English and French, string resources, translated theme names | strings.xml, values-fr, names, widthOf |

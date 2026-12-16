@@ -390,8 +390,8 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         LinearLayout pillRow = new LinearLayout(this);
         pillRow.setOrientation(LinearLayout.HORIZONTAL);
         pillRow.setClipChildren(false);
-        pills[Pill.INPUTS] = new Pill(this, Pill.INPUTS, "Inputs", s);
-        pills[Pill.WIFI] = new Pill(this, Pill.WIFI, "Wi-Fi", s);
+        pills[Pill.INPUTS] = new Pill(this, Pill.INPUTS, getString(R.string.inputs), s);
+        pills[Pill.WIFI] = new Pill(this, Pill.WIFI, getString(R.string.wifi), s);
         pills[Pill.SETTINGS] = new Pill(this, Pill.SETTINGS, "", s);
         for (int i = 0; i < pills.length; i++) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -853,7 +853,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
             startActivity(intent, ActivityOptions.makeScaleUpAnimation(t, 0, 0, t.imgW, t.imgH).toBundle());
             Habits.record(prefs, t.app.component.getPackageName());
         } catch (ActivityNotFoundException | SecurityException ex) {
-            Toast.makeText(this, t.app.label + " can't be opened", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.cannot_open, t.app.label), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -898,22 +898,22 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         AppEntry app = tiles.get(index).app;
         String pkg = app.component.getPackageName();
         Menu.Page page = new Menu.Page(app.label, 440)
-                .add(Menu.Row.action("Force close", () -> {
+                .add(Menu.Row.action(getString(R.string.force_close), () -> {
                     menu.close();
                     ((ActivityManager) getSystemService(ACTIVITY_SERVICE)).killBackgroundProcesses(pkg);
-                    Toast.makeText(this, app.label + " closed", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.closed, app.label), Toast.LENGTH_SHORT).show();
                 }))
-                .add(Menu.Row.action("Move", () -> {
+                .add(Menu.Row.action(getString(R.string.move), () -> {
                     menu.close();
                     startMoving();
                 }))
-                .add(Menu.Row.action("App info", () -> {
+                .add(Menu.Row.action(getString(R.string.app_info), () -> {
                     if (start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null)))) menu.close();
                 }));
         RectF frame = frame(index);
-        float w = page.width * s, edge = side - px(46);
-        float left = Math.max(edge, Math.min(frame.centerX() - w / 2, width - edge - w));
-        placeMenu(Gravity.BOTTOM | Gravity.START, Math.round(left), 0, 0, Math.round(height - frame.top - scrollTarget()) + px(12));
+        int w = Math.round(menu.widthOf(page)), edge = side - px(46);
+        float left = Math.max(edge, Math.min(frame.centerX() - w / 2f, width - edge - w));
+        placeMenu(Gravity.BOTTOM | Gravity.START, Math.round(left), 0, edge, Math.round(height - frame.top - scrollTarget()) + px(12));
         menu.rise(page, frame.centerX() - left);
     }
 
@@ -952,7 +952,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         Calendar now = Calendar.getInstance();
         now.setTimeInMillis(Wall.millis());
         int hour = now.get(Calendar.HOUR_OF_DAY);
-        greeting.setText(hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening");
+        greeting.setText(hour < 5 ? R.string.good_night : hour < 12 ? R.string.good_morning : hour < 18 ? R.string.good_afternoon : R.string.good_evening);
         int format = prefs.getInt(Prefs.CLOCK, 0);
         boolean h24 = format == 0 ? DateFormat.is24HourFormat(this) : format == 1;
         clock.setFormat(h24);
@@ -993,10 +993,10 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
 
     private void showNetwork(NetworkCapabilities nc) {
         String label;
-        if (nc == null) label = "Offline";
-        else if (nc.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) label = "Ethernet";
+        if (nc == null) label = getString(R.string.offline);
+        else if (nc.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)) label = getString(R.string.ethernet);
         else if (nc.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) label = ssid(nc);
-        else label = "Online";
+        else label = getString(R.string.online);
         pills[Pill.WIFI].setLabel(label);
         pills[Pill.WIFI].setWired(nc != null && nc.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET));
     }
@@ -1015,7 +1015,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
             }
         }
         name = usable(name);
-        return name != null ? name : "Wi-Fi";
+        return name != null ? name : getString(R.string.wifi);
     }
 
     private static String usable(String ssid) {

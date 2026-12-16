@@ -16,7 +16,7 @@ public class ThemesTest {
     public void spaceIsTheFirstAndTheDefault() {
         assertFalse(Themes.all().isEmpty());
         assertEquals("space", Themes.all().get(0).id());
-        assertEquals("Space", Themes.byId("space").name());
+        assertEquals("Space", Themes.byId("space").name(Robo.context()));
         assertEquals("space", Themes.byId("no such theme").id());
         assertEquals("space", Themes.byId(null).id());
         assertTrue(Themes.byId("space").backdrop(Robo.context(), 0.5f) instanceof Cosmos);
@@ -27,7 +27,7 @@ public class ThemesTest {
     public void theVolcanoPackIsFoundInTheAssetsOnce() {
         Themes.discover(Robo.context().getAssets());
         Theme volcano = Themes.byId("volcano");
-        assertEquals("Volcano", volcano.name());
+        assertEquals("Volcano", volcano.name(Robo.context()));
         assertTrue(volcano instanceof PackTheme);
         assertTrue(volcano.backdrop(Robo.context(), 0.5f) instanceof PictureBackdrop);
         int count = Themes.all().size();

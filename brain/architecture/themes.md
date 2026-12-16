@@ -6,10 +6,12 @@ kept by id (`theme` in the preferences).
 
 ## The interfaces
 
-- `Theme`: an id, a name, `backdrop(context, scale)`, and three defaults: `palette()` (Space's),
+- `Theme`: an id, a name in the TV's language (`name(context)`), `backdrop(context, scale)`, and three defaults: `palette()` (Space's),
   `choreography()` (`Stage.COSMOS`, meteors and starbursts, or `Stage.FIREWORKS`, rockets and
   shells, which picks the logo's holds and exits) and `options()` (none).
-- `Option`: one of a theme's own settings, a row of choices kept as an int under its own key.
+- `Option`: one of a theme's own settings, a row of choices kept as an int under its own key; its
+  label and values are string resources, so they are translated
+  ([../features/languages.md](../features/languages.md)).
   Lumen settings › Backdrop lists what every theme shares (Animations, Motion, Parallax, Weather),
   then the current theme's options; `applySettings` sends each to the backdrop.
 - `Backdrop`: what the stage draws behind the logo. Required: `look` (one app's look from its logo's
@@ -54,6 +56,7 @@ layers bring it to life.
 {
   "id": "volcano",
   "name": "Volcano",
+  "names": {"fr": "Volcan"},
   "image": "night.jpg",
   "anchor": {"image": [0.296, 0.693], "screen": [0.30, 0.52]},
   "palette": {"hot": "#FFF1C2", "warm": "#FF9A3C", "dust": ["#FFE6C0", "#FF8A3D"],
@@ -68,6 +71,8 @@ layers bring it to life.
 }
 ```
 
+- `name` is shown in Lumen settings; `names` gives it in other languages, by language code, and a
+  language it does not list falls back to `name`.
 - Positions are fractions of the picture's width and height (`anchor.image`, `from`) or of the
   screen's (`anchor.screen`). Speeds and gravity are fractions of the picture's height per second.
 - `glow`: whatever burns in the picture (warm, bright pixels, found automatically) flickers; `depth`

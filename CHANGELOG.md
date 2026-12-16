@@ -6,6 +6,14 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- On TVs set to French, Lumen now shows the home screen, menus, theme names and update screen in French.
+
+### Changed
+
+- Menus widen to fit longer labels, values and buttons. Even with a long app name, the menu stays above its tile and within the dock margins.
+
 ## [1.9.0] - 2026-12-13
 
 ### Changed

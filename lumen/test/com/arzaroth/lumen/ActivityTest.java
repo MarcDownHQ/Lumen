@@ -476,6 +476,22 @@ public class ActivityTest {
         assertEquals(1f, menu.getScaleX(), 0f);
     }
 
+    @Test
+    @Config(qualifiers = "fr-w960dp-h540dp-land-mdpi")
+    public void aWideFrenchTileMenuStaysInsideTheDock() {
+        AppsTest.install("org.example.a", "org.example.b", "org.example.c", "org.example.d",
+                "org.example.WatchTheWorldChampionshipsAndHighlightsOnDemand");
+        LumenActivity a = launch(null).get();
+        for (int i = 0; i < 4; i++) key(a, KeyEvent.KEYCODE_DPAD_RIGHT);
+        longPress(a);
+        Robo.idle(400);
+        Menu menu = a.menu();
+        Menu.Page page = Robo.call(menu, "top");
+        assertEquals("Forcer l'arrêt", page.rows.get(0).label);
+        assertTrue(menu.getWidth() > 220);
+        assertEquals(960 - 32, menu.getRight());
+    }
+
     private void uninstall(LumenActivity a, String pkg) {
         AppsTest.uninstall(pkg);
         app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_REMOVED, android.net.Uri.parse("package:" + pkg)));

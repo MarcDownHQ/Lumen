@@ -43,7 +43,8 @@ final class Ascent extends View {
     private final Paint track = new Paint(Paint.ANTI_ALIAS_FLAG), bar = new Paint(Paint.ANTI_ALIAS_FLAG);
     private Phase phase = Phase.OFF;
     private boolean failed, confirming;
-    private String version = "";
+    private String version = "", installing = "", percentage = "";
+    private final String updating, confirm, restarts, failedHead, cancelled, retry;
     private int count, calledCount;
     private float target, shown, lit, phaseT, ringT = -1f, clock, baseline;
     private long last;
@@ -51,6 +52,12 @@ final class Ascent extends View {
     Ascent(Context c, float s) {
         super(c);
         this.s = s;
+        updating = c.getString(R.string.ascent_updating);
+        confirm = c.getString(R.string.ascent_confirm);
+        restarts = c.getString(R.string.ascent_restarts);
+        failedHead = c.getString(R.string.ascent_failed);
+        cancelled = c.getString(R.string.ascent_cancelled);
+        retry = c.getString(R.string.ascent_retry);
         Bitmap dustSprite = sprite();
         dustQuads = new Quads(dustSprite);
         dust.setShader(new BitmapShader(dustSprite, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
@@ -117,6 +124,7 @@ final class Ascent extends View {
         if (state == Updater.State.DOWNLOADING) {
             if (phase != Phase.GATHER) start(Phase.GATHER, latest);
             target = progress / 100f;
+            percentage = getContext().getString(R.string.ascent_progress, progress);
         } else if (state == Updater.State.INSTALLING || state == Updater.State.CONFIRMING) {
             confirming = state == Updater.State.CONFIRMING;
             if (phase == Phase.OFF) start(Phase.GATHER, latest);
@@ -145,6 +153,7 @@ final class Ascent extends View {
         phase = p;
         phaseT = 0f;
         version = latest == null ? "" : latest;
+        installing = getContext().getString(R.string.ascent_installing, version);
         target = 0f;
         lit = 0f;
         calledCount = 0;
@@ -289,14 +298,14 @@ final class Ascent extends View {
         float y = baseline + 90 * s, half = 180 * s, thick = 3f * s;
         String head, line;
         if (phase == Phase.GATHER) {
-            head = "UPDATING LUMEN";
-            line = Math.round(target * 100) + "%";
+            head = updating;
+            line = percentage;
         } else if (phase == Phase.RISE) {
-            head = "INSTALLING LUMEN " + version;
-            line = confirming ? "Confirm on screen to finish" : "Lumen restarts on its own";
+            head = installing;
+            line = confirming ? confirm : restarts;
         } else {
-            head = failed ? "THE UPDATE DIDN'T FINISH" : "UPDATE CANCELLED";
-            line = failed ? "Try again from Advanced settings" : "";
+            head = failed ? failedHead : cancelled;
+            line = failed ? retry : "";
         }
         header.setColor(Apps.withAlpha(0xFFFFFFFF, Math.round(0x80 * shown)));
         c.drawText(head, cx, y, header);

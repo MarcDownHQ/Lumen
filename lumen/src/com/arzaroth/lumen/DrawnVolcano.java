@@ -4,7 +4,7 @@ import org.json.JSONException;
 
 /** The volcano painted in code by `VolcanoPainter`, brought to life by the same layers as the Volcano pack. */
 final class DrawnVolcano {
-    private static final String JSON = "{\"id\":\"volcano-drawn\",\"name\":\"Volcano (drawn)\",\"image\":\"painted\","
+    private static final String JSON = "{\"id\":\"volcano-drawn\",\"name\":\"Volcano (drawn)\",\"names\":{\"fr\":\"Volcan (dessin\u00e9)\"},\"image\":\"painted\","
             + "\"anchor\":{\"image\":[" + VolcanoPainter.VENT_X + "," + VolcanoPainter.VENT_Y + "],\"screen\":[" + VolcanoPainter.VENT_X + "," + VolcanoPainter.VENT_Y + "]},"
             + "\"palette\":{\"hot\":\"#FFF1C2\",\"warm\":\"#FF9A3C\",\"dust\":[\"#FFE6C0\",\"#FF8A3D\"],"
             + "\"motes\":[\"#FFF1C2\",\"#FFC27A\",\"#FF8A3D\",\"#FF5A1F\"],\"glow\":\"#FF7A2A\",\"scrim\":\"#0C0504\",\"calm\":\"#FFB27A\"},"

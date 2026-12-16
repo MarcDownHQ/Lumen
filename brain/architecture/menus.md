@@ -22,6 +22,15 @@ One `Menu` view, placed by `LumenActivity` before each opening:
 - Right acts as OK (`right`), Left as Back (`left`); on a choice or a question they change the value
   or move between the buttons.
 
+## Width
+
+A page asks for a width (`Page(title, width)`, a question 560), and `widthOf` widens it when its
+title, a row (label plus the widest of its values) or a question's buttons need more, as a longer
+translation does ([../features/languages.md](../features/languages.md)). A dropdown grows to the
+left from the top right corner. A tile menu uses the wider size to centre itself over its tile
+and stays inside the dock margins. The parent caps the width, and a question wraps its message
+to fit the space left inside the panel.
+
 ## Refreshing a page in place
 
 `showing(page)` tells whether a page is on screen; `swap(page)` redraws it in place keeping the
@@ -34,5 +43,5 @@ cursor. The update row uses this to follow the updater's state.
 
 ## Sources
 
-- `lumen/src/com/arzaroth/lumen/Menu.java`, `LumenSettings.java`, `Inputs.java`
-- `lumen/test/com/arzaroth/lumen/MenuTest.java`, `SettingsTest.java`
+- `lumen/src/com/arzaroth/lumen/Menu.java`, `LumenActivity.java`, `LumenSettings.java`, `Inputs.java`
+- `lumen/test/com/arzaroth/lumen/MenuTest.java`, `ActivityTest.java`, `SettingsTest.java`

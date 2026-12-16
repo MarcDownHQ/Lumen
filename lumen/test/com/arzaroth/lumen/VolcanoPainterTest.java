@@ -53,7 +53,7 @@ public class VolcanoPainterTest {
     public void theDrawnVolcanoIsATheme() {
         Theme t = DrawnVolcano.THEME;
         assertEquals("volcano-drawn", t.id());
-        assertEquals("Volcano (drawn)", t.name());
+        assertEquals("Volcano (drawn)", t.name(Robo.context()));
         assertTrue(t.backdrop(Robo.context(), 0.5f) instanceof PictureBackdrop);
         assertEquals(t, Themes.byId("volcano-drawn"));
     }

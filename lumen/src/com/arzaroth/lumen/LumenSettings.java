@@ -44,19 +44,19 @@ final class LumenSettings {
     }
 
     Menu.Page root() {
-        return new Menu.Page("Settings", 400)
-                .add(Menu.Row.action("System settings", host::openSystemSettings))
-                .add(Menu.Row.sub("Lumen settings", this::lumen));
+        return new Menu.Page(s(R.string.settings), 400)
+                .add(Menu.Row.action(s(R.string.system_settings), host::openSystemSettings))
+                .add(Menu.Row.sub(s(R.string.lumen_settings), this::lumen));
     }
 
     private Menu.Page lumen() {
-        return new Menu.Page("Lumen settings", 520)
+        return new Menu.Page(s(R.string.lumen_settings), 520)
                 .add(themeChoice())
-                .add(Menu.Row.sub("Backdrop", this::backdrop))
-                .add(Menu.Row.sub("Home screen", this::home))
-                .add(Menu.Row.sub("Remote", this::remote))
-                .add(Menu.Row.sub("Boot intro", this::intro))
-                .add(Menu.Row.sub("Advanced settings", this::openAdvanced));
+                .add(Menu.Row.sub(s(R.string.backdrop), this::backdrop))
+                .add(Menu.Row.sub(s(R.string.home_screen), this::home))
+                .add(Menu.Row.sub(s(R.string.remote), this::remote))
+                .add(Menu.Row.sub(s(R.string.boot_intro), this::intro))
+                .add(Menu.Row.sub(s(R.string.advanced_settings), this::openAdvanced));
     }
 
     /** The theme Lumen wears, kept by id so themes added later never shift the choice. */
@@ -66,10 +66,10 @@ final class LumenSettings {
         int current = 0;
         String chosen = Themes.byId(prefs.getString(Prefs.THEME, "")).id();
         for (int i = 0; i < names.length; i++) {
-            names[i] = themes.get(i).name();
+            names[i] = themes.get(i).name(context);
             if (themes.get(i).id().equals(chosen)) current = i;
         }
-        return Menu.Row.choice("Theme", names, current, v -> {
+        return Menu.Row.choice(s(R.string.theme), names, current, v -> {
             prefs.edit().putString(Prefs.THEME, themes.get(v).id()).apply();
             host.applySettings();
         });
@@ -77,34 +77,34 @@ final class LumenSettings {
 
     /** What every theme shares, then the current theme's own settings. */
     private Menu.Page backdrop() {
-        Menu.Page page = new Menu.Page("Backdrop", 640)
-                .add(choice("Animations", Prefs.PACE, 0, "Lively", "Calm", "Off"))
-                .add(choice("Motion", Prefs.STILL, 0, "Moving", "Still"))
-                .add(choice("Parallax", Prefs.PARALLAX, 0, "On", "Off"))
-                .add(choice("Weather", Prefs.WEATHER, 0, "Off", "On"));
+        Menu.Page page = new Menu.Page(s(R.string.backdrop), 640)
+                .add(choice(R.string.animations, Prefs.PACE, 0, R.string.animations_lively, R.string.animations_calm, R.string.animations_off))
+                .add(choice(R.string.motion, Prefs.STILL, 0, R.string.motion_moving, R.string.motion_still))
+                .add(choice(R.string.parallax, Prefs.PARALLAX, 0, R.string.on, R.string.off))
+                .add(choice(R.string.weather, Prefs.WEATHER, 0, R.string.off, R.string.on));
         for (Option o : Themes.byId(prefs.getString(Prefs.THEME, "")).options()) page.add(choice(o.label, o.key, o.fallback, o.values));
         return page;
     }
 
     private Menu.Page home() {
-        return new Menu.Page("Home screen", 640)
-                .add(choice("Logo", Prefs.LOGO, 0, "3D voxels", "Flat"))
-                .add(choice("Greeting", Prefs.GREETING, 0, "On", "Off"))
-                .add(choice("Clock", Prefs.CLOCK, 0, "System", "24-hour", "12-hour"))
-                .add(choice("Order", Prefs.ORDER, 0, "Manual", "Most used"))
-                .add(Menu.Row.action("Reset tile order", this::askReset));
+        return new Menu.Page(s(R.string.home_screen), 640)
+                .add(choice(R.string.logo, Prefs.LOGO, 0, R.string.logo_voxels, R.string.logo_flat))
+                .add(choice(R.string.greeting, Prefs.GREETING, 0, R.string.on, R.string.off))
+                .add(choice(R.string.clock, Prefs.CLOCK, 0, R.string.clock_system, R.string.clock_24, R.string.clock_12))
+                .add(choice(R.string.order, Prefs.ORDER, 0, R.string.order_manual, R.string.order_most_used))
+                .add(Menu.Row.action(s(R.string.reset_tile_order), this::askReset));
     }
 
     private Menu.Page remote() {
-        return new Menu.Page("Remote", 640)
-                .add(choice("Remote buttons", Prefs.KEYS, 0, "On", "Off"))
-                .add(choice("YouTube button", Prefs.YOUTUBE, 0, "YouTube", "SmartTube"));
+        return new Menu.Page(s(R.string.remote), 640)
+                .add(choice(R.string.remote_buttons, Prefs.KEYS, 0, R.string.on, R.string.off))
+                .add(choice(R.string.youtube_button, Prefs.YOUTUBE, 0, R.string.youtube, R.string.smarttube));
     }
 
     private Menu.Page intro() {
-        return new Menu.Page("Boot intro", 520)
-                .add(choice("Boot intro", Prefs.INTRO, 0, "On", "Off"))
-                .add(Menu.Row.action("Play the intro", host::playIntro));
+        return new Menu.Page(s(R.string.boot_intro), 520)
+                .add(choice(R.string.boot_intro, Prefs.INTRO, 0, R.string.on, R.string.off))
+                .add(Menu.Row.action(s(R.string.play_intro), host::playIntro));
     }
 
     /** Opening Advanced settings asks GitHub again, unless an update is already under way. */
@@ -114,8 +114,8 @@ final class LumenSettings {
     }
 
     private Menu.Page advanced() {
-        advanced = new Menu.Page("Advanced settings", 520)
-                .add(Menu.Row.sub("Seasonal events", this::seasonal))
+        advanced = new Menu.Page(s(R.string.advanced_settings), 520)
+                .add(Menu.Row.sub(s(R.string.seasonal_events), this::seasonal))
                 .add(updateRow())
                 .add(Menu.Row.note("Lumen " + Updater.installed(context)));
         return advanced;
@@ -125,20 +125,20 @@ final class LumenSettings {
         String latest = updater.latest();
         switch (updater.state()) {
             case CURRENT:
-                return Menu.Row.action("Lumen is up to date", updater::check);
+                return Menu.Row.action(s(R.string.update_current), updater::check);
             case AVAILABLE:
-                return Menu.Row.action("Update to " + latest, updater::update);
+                return Menu.Row.action(context.getString(R.string.update_available, latest), updater::update);
             case BLOCKED:
-                return Menu.Row.action("Run scripts/install.sh to allow updates", updater::update);
+                return Menu.Row.action(s(R.string.update_blocked), updater::update);
             case DOWNLOADING:
-                return Menu.Row.action("Downloading " + latest + "\u2026 " + updater.progress() + "%", () -> { });
+                return Menu.Row.action(context.getString(R.string.update_downloading, latest, updater.progress()), () -> { });
             case INSTALLING:
             case CONFIRMING:
-                return Menu.Row.action("Installing " + latest + "\u2026", () -> { });
+                return Menu.Row.action(context.getString(R.string.update_installing, latest), () -> { });
             case FAILED:
-                return Menu.Row.action("Couldn't update, try again", updater::check);
+                return Menu.Row.action(s(R.string.update_failed), updater::check);
             default:
-                return Menu.Row.action("Checking for updates\u2026", () -> { });
+                return Menu.Row.action(s(R.string.update_checking), () -> { });
         }
     }
 
@@ -149,23 +149,23 @@ final class LumenSettings {
     }
 
     private Menu.Page seasonal() {
-        return new Menu.Page("Seasonal events", 480).add(Menu.Row.sub("Spooky doot", this::spooky));
+        return new Menu.Page(s(R.string.seasonal_events), 480).add(Menu.Row.sub(s(R.string.spooky_doot), this::spooky));
     }
 
     private Menu.Page spooky() {
-        Menu.Page page = new Menu.Page("Spooky doot", 560);
+        Menu.Page page = new Menu.Page(s(R.string.spooky_doot), 560);
         try {
             context.getPackageManager().getPackageInfo(DOOT, 0);
         } catch (PackageManager.NameNotFoundException e) {
-            return page.add(Menu.Row.note("doot is not installed"));
+            return page.add(Menu.Row.note(s(R.string.doot_missing)));
         }
         if (context.checkSelfPermission(Manifest.permission.DUMP) != PackageManager.PERMISSION_GRANTED) {
-            return page.add(Menu.Row.note("Run scripts/install.sh to reach doot"));
+            return page.add(Menu.Row.note(s(R.string.doot_blocked)));
         }
         if (prefs.getBoolean(DOOTS_OFF, false)) {
-            return page.add(Menu.Row.action("Enable doots", this::enableDoots));
+            return page.add(Menu.Row.action(s(R.string.doots_enable), this::enableDoots));
         }
-        return page.add(Menu.Row.action("Disable doots", this::askDisable));
+        return page.add(Menu.Row.action(s(R.string.doots_disable), this::askDisable));
     }
 
     /**
@@ -174,10 +174,9 @@ final class LumenSettings {
      */
     private void askDisable() {
         Menu menu = host.menu();
-        menu.push(Menu.Page.ask("Spooky doot", "Disable doots? The skeleton will stop dooting on this TV.",
-                "Cancel", menu::pop, "Disable", () -> menu.replace(Menu.Page.ask("Are you sure?",
-                        "ARE YOU SURE? The crypt goes silent. No more doots, not even on Halloween.",
-                        "Disable", this::disableDoots, "Cancel", menu::pop, 1)), 0));
+        menu.push(Menu.Page.ask(s(R.string.spooky_doot), s(R.string.doots_ask),
+                s(R.string.cancel), menu::pop, s(R.string.disable), () -> menu.replace(Menu.Page.ask(s(R.string.doots_sure_title),
+                        s(R.string.doots_sure), s(R.string.disable), this::disableDoots, s(R.string.cancel), menu::pop, 1)), 0));
     }
 
     private void disableDoots() {
@@ -199,8 +198,15 @@ final class LumenSettings {
         context.sendBroadcast(new Intent(DOOT_ACTION).setPackage(DOOT).putExtra("args", args));
     }
 
-    private Menu.Row choice(String label, String key, int fallback, String... values) {
-        return Menu.Row.choice(label, values, prefs.getInt(key, fallback), v -> {
+    private String s(int id) {
+        return context.getString(id);
+    }
+
+    /** A choice kept as an int under `key`; label and values are string resources. */
+    private Menu.Row choice(int label, String key, int fallback, int... values) {
+        String[] names = new String[values.length];
+        for (int i = 0; i < values.length; i++) names[i] = s(values[i]);
+        return Menu.Row.choice(s(label), names, prefs.getInt(key, fallback), v -> {
             prefs.edit().putInt(key, v).apply();
             host.applySettings();
         });
@@ -208,8 +214,8 @@ final class LumenSettings {
 
     private void askReset() {
         Menu menu = host.menu();
-        menu.push(Menu.Page.ask("Reset tile order", "Put the apps back in their default order? Your arrangement will be lost.",
-                "Cancel", menu::pop, "Reset", () -> {
+        menu.push(Menu.Page.ask(s(R.string.reset_tile_order), s(R.string.reset_ask),
+                s(R.string.cancel), menu::pop, s(R.string.reset), () -> {
                     host.resetOrder();
                     menu.pop();
                 }, 0));

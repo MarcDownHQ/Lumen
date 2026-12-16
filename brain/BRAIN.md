@@ -57,6 +57,7 @@ docs. Don't grep the whole tree; use the indexes.
 | [screensaver.md](features/screensaver.md) | Lumen Clock. |
 | [updates.md](features/updates.md) | Update check, the stardust update screen, prompt-free install, relaunch. |
 | [seasonal.md](features/seasonal.md) | Spooky doot. |
+| [languages.md](features/languages.md) | English and French, following the TV's language. |
 
 ## Find by question
 
@@ -71,6 +72,7 @@ docs. Don't grep the whole tree; use the indexes.
 | Where does Lumen get its location and the weather? | [features/sky.md](features/sky.md) |
 | How do I write a theme? | [architecture/themes.md](architecture/themes.md) |
 | How do I add a setting? | [features/settings.md](features/settings.md), [architecture/menus.md](architecture/menus.md) |
+| How do I translate Lumen or add a language? | [features/languages.md](features/languages.md) |
 | Why can't Lumen just be set as Home? | [architecture/tv-scripts.md](architecture/tv-scripts.md) |
 | What must never be disabled on a TV? | [architecture/tv-scripts.md](architecture/tv-scripts.md) |
 | How does an update install without asking, and why does Lumen come back? | [features/updates.md](features/updates.md) |

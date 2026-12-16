@@ -12,8 +12,9 @@ The Settings pill opens a dropdown ([../architecture/menus.md](../architecture/m
   - Boot intro: on/off, Play the intro.
   - Advanced settings: Seasonal events, the update row, the version.
 
-Adding a setting: a key in `Prefs`, a `choice(...)` row in the right group of `LumenSettings`, and
-its effect in `LumenActivity.applySettings`.
+Adding a setting: a key in `Prefs`, a `choice(...)` row in the right group of `LumenSettings` (its
+label and values are string resources, in `res/values/strings.xml` and each translation, see
+[languages.md](languages.md)), and its effect in `LumenActivity.applySettings`.
 
 ## Sources
 

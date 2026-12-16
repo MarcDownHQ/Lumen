@@ -77,6 +77,8 @@ final class Pack {
     }
 
     final String id, name, image;
+    /** `name` in other languages, by language code (`"fr"`). */
+    final java.util.Map<String, String> names;
     /** The point of the picture (fractions of its width and height) pinned to a point of the screen. */
     final float[] from, to;
     final Palette palette;
@@ -84,9 +86,11 @@ final class Pack {
     final Files files;
     final Painter painter;
 
-    private Pack(String id, String name, String image, float[] from, float[] to, Palette palette, List<Layer> layers, Files files, Painter painter) {
+    private Pack(String id, String name, java.util.Map<String, String> names, String image, float[] from, float[] to, Palette palette, List<Layer> layers,
+            Files files, Painter painter) {
         this.id = id;
         this.name = name;
+        this.names = names;
         this.image = image;
         this.from = from;
         this.to = to;
@@ -131,8 +135,20 @@ final class Pack {
             JSONObject l = ls.getJSONObject(i);
             layers.add(new Layer(l.optString("type"), l));
         }
-        return new Pack(o.getString("id"), o.optString("name", o.getString("id")), o.getString("image"), from, to,
+        java.util.Map<String, String> names = new java.util.HashMap<>();
+        JSONObject n = o.optJSONObject("names");
+        for (java.util.Iterator<String> it = n != null ? n.keys() : Collections.emptyIterator(); it.hasNext(); ) {
+            String language = it.next();
+            names.put(language, n.getString(language));
+        }
+        return new Pack(o.getString("id"), o.optString("name", o.getString("id")), Collections.unmodifiableMap(names), o.getString("image"), from, to,
                 palette(o.optJSONObject("palette")), Collections.unmodifiableList(layers), files, painter);
+    }
+
+    /** The pack's name in `locale`'s language, or `name` when the pack does not give one. */
+    String name(java.util.Locale locale) {
+        String n = names.get(locale.getLanguage());
+        return n != null ? n : name;
     }
 
     private static Palette palette(JSONObject p) {

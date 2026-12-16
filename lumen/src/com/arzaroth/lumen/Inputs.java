@@ -18,13 +18,13 @@ final class Inputs {
     }
 
     static Menu.Page page(Context c, Consumer<Intent> launch) {
-        Menu.Page page = new Menu.Page("Inputs", 360);
+        Menu.Page page = new Menu.Page(c.getString(R.string.inputs), 360);
         PackageManager pm = c.getPackageManager();
         for (String pkg : LIVE_TV_PACKAGES) {
             Intent live = pm.getLeanbackLaunchIntentForPackage(pkg);
             if (live != null) {
                 Intent i = live.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                page.add(Menu.Row.action("Live TV", () -> launch.accept(i)));
+                page.add(Menu.Row.action(c.getString(R.string.live_tv), () -> launch.accept(i)));
                 break;
             }
         }
@@ -42,7 +42,7 @@ final class Inputs {
                 page.add(Menu.Row.action(label(c, info), () -> launch.accept(i)));
             }
         }
-        if (page.rows.isEmpty()) page.add(Menu.Row.note("No inputs found"));
+        if (page.rows.isEmpty()) page.add(Menu.Row.note(c.getString(R.string.no_inputs)));
         return page;
     }
 

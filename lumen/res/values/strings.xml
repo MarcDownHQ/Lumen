@@ -79,6 +79,7 @@
     <string name="update_installing">Installing %1$s…</string>
     <string name="update_failed">Couldn\'t update, try again</string>
     <string name="ascent_updating">UPDATING LUMEN</string>
+    <string name="ascent_progress">%1$d%%</string>
     <string name="ascent_installing">INSTALLING LUMEN %1$s</string>
     <string name="ascent_confirm">Confirm on screen to finish</string>
     <string name="ascent_restarts">Lumen restarts on its own</string>

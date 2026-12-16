@@ -43,7 +43,7 @@ final class Ascent extends View {
     private final Paint track = new Paint(Paint.ANTI_ALIAS_FLAG), bar = new Paint(Paint.ANTI_ALIAS_FLAG);
     private Phase phase = Phase.OFF;
     private boolean failed, confirming;
-    private String version = "", installing = "";
+    private String version = "", installing = "", percentage = "";
     private final String updating, confirm, restarts, failedHead, cancelled, retry;
     private int count, calledCount;
     private float target, shown, lit, phaseT, ringT = -1f, clock, baseline;
@@ -124,6 +124,7 @@ final class Ascent extends View {
         if (state == Updater.State.DOWNLOADING) {
             if (phase != Phase.GATHER) start(Phase.GATHER, latest);
             target = progress / 100f;
+            percentage = getContext().getString(R.string.ascent_progress, progress);
         } else if (state == Updater.State.INSTALLING || state == Updater.State.CONFIRMING) {
             confirming = state == Updater.State.CONFIRMING;
             if (phase == Phase.OFF) start(Phase.GATHER, latest);
@@ -298,7 +299,7 @@ final class Ascent extends View {
         String head, line;
         if (phase == Phase.GATHER) {
             head = updating;
-            line = Math.round(target * 100) + "%";
+            line = percentage;
         } else if (phase == Phase.RISE) {
             head = installing;
             line = confirming ? confirm : restarts;

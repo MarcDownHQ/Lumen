@@ -61,7 +61,7 @@ the open-source [CleanYourTV](https://github.com/Gathin23/cleanyourtv) project, 
   stock launcher; an accessibility service (`LumenKeys`) takes them while Lumen is on screen
 - Speaks the TV's language: English, or French on a TV set to French (greeting, settings, menus,
   the update screen and the theme names)
-- Plain Java, no dependencies, about 220 KB APK, minSdk 26; signed with its own release key
+- Plain Java, no dependencies, about 500 KB for the signed APK, minSdk 26
 
 ## Layout
 

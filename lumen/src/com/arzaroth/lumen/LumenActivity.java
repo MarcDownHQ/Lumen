@@ -911,9 +911,9 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
                     if (start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null)))) menu.close();
                 }));
         RectF frame = frame(index);
-        float w = page.width * s, edge = side - px(46);
-        float left = Math.max(edge, Math.min(frame.centerX() - w / 2, width - edge - w));
-        placeMenu(Gravity.BOTTOM | Gravity.START, Math.round(left), 0, 0, Math.round(height - frame.top - scrollTarget()) + px(12));
+        int w = Math.round(menu.widthOf(page)), edge = side - px(46);
+        float left = Math.max(edge, Math.min(frame.centerX() - w / 2f, width - edge - w));
+        placeMenu(Gravity.BOTTOM | Gravity.START, Math.round(left), 0, edge, Math.round(height - frame.top - scrollTarget()) + px(12));
         menu.rise(page, frame.centerX() - left);
     }
 

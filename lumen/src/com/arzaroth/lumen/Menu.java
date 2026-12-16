@@ -209,13 +209,9 @@ final class Menu extends View {
 
     private void pageChanged(int direction) {
         Page p = top();
-        if (p.isQuestion()) {
-            int w = Math.round(widthOf(p) - 2 * (pad + inset));
-            messageLayout = StaticLayout.Builder.obtain(p.message, 0, p.message.length(), body, w)
-                    .setAlignment(Layout.Alignment.ALIGN_NORMAL).setLineSpacing(4 * s, 1f).build();
-        } else {
-            messageLayout = null;
-            if (p.selected >= p.rows.size() || !p.rows.isEmpty() && !p.rows.get(p.selected).enabled) p.selected = firstEnabled(p);
+        messageLayout = null;
+        if (!p.isQuestion() && (p.selected >= p.rows.size() || !p.rows.isEmpty() && !p.rows.get(p.selected).enabled)) {
+            p.selected = firstEnabled(p);
         }
         requestLayout();
         if (pageAnim != null) pageAnim.cancel();
@@ -355,6 +351,11 @@ final class Menu extends View {
         if (p == null) {
             h = headerH + pad + rowH + pad;
         } else if (p.isQuestion()) {
+            int available = Math.max(1, w - Math.round(2 * (pad + inset)));
+            if (messageLayout == null || messageLayout.getWidth() != available) {
+                messageLayout = StaticLayout.Builder.obtain(p.message, 0, p.message.length(), body, available)
+                        .setAlignment(Layout.Alignment.ALIGN_NORMAL).setLineSpacing(4 * s, 1f).build();
+            }
             h = headerH + pad + messageLayout.getHeight() + 28 * s + rowH + pad;
         } else {
             h = headerH + pad + Math.max(1, p.rows.size()) * rowH + pad;
@@ -368,7 +369,7 @@ final class Menu extends View {
      * The page's width on screen: the width it asks for, or more when its title, a row or a
      * question's buttons need it, as a longer translation does.
      */
-    private float widthOf(Page p) {
+    float widthOf(Page p) {
         float side = 2 * (pad + inset), w = Math.max(p.width * s, header.measureText(p.title.toUpperCase(Locale.getDefault())) + side);
         if (p.isQuestion()) {
             for (String b : p.buttons) w = Math.max(w, 2 * (text.measureText(b) + side) + 12 * s);

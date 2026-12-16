@@ -20,8 +20,9 @@ import java.util.function.IntConsumer;
 import java.util.function.Supplier;
 
 /**
- * The glass dropdown under the top bar: a stack of pages. A page is either a list of rows (actions,
- * choices that cycle with Left/Right, submenus) or a question with two buttons side by side.
+ * The glass menu, a dropdown under the top bar or a popup rising out of a tile: a stack of pages. A
+ * page is either a list of rows (actions, choices that cycle with Left/Right, submenus) or a question
+ * with two buttons side by side.
  */
 final class Menu extends View {
     static final class Row {
@@ -110,8 +111,8 @@ final class Menu extends View {
     private final RectF rect = new RectF();
     private final float s, rowH, pad, headerH, radius, inset;
     private StaticLayout messageLayout;
-    private float open, slide;
-    private boolean shown;
+    private float open, slide, origin;
+    private boolean shown, rising;
     private ValueAnimator anim, pageAnim;
 
     Menu(Context c, float s) {
@@ -141,7 +142,6 @@ final class Menu extends View {
         body.setTextSize(26 * s);
         body.setColor(0xE6FFFFFF);
         setVisibility(GONE);
-        setPivotY(0);
     }
 
     boolean isOpen() {
@@ -152,8 +152,20 @@ final class Menu extends View {
         return stack.get(stack.size() - 1);
     }
 
-    /** Opens on `root`, dropping whatever was open. */
+    /** Opens on `root` as a dropdown, dropping whatever was open. */
     void open(Page root) {
+        rising = false;
+        show(root);
+    }
+
+    /** Opens on `root` as a popup growing upwards out of `originX`, measured from its left edge. */
+    void rise(Page root, float originX) {
+        rising = true;
+        origin = originX;
+        show(root);
+    }
+
+    private void show(Page root) {
         stack.clear();
         stack.add(root);
         pageChanged(0);
@@ -237,8 +249,9 @@ final class Menu extends View {
         anim.addUpdateListener(a -> {
             open = (float) a.getAnimatedValue();
             setAlpha(open);
-            setScaleY(0.92f + 0.08f * open);
-            setTranslationY((1 - open) * -12 * s);
+            setScaleX(rising ? 0.9f + 0.1f * open : 1f);
+            setScaleY(rising ? 0.9f + 0.1f * open : 0.92f + 0.08f * open);
+            setTranslationY((1 - open) * (rising ? 12 : -12) * s);
         });
         if (!show) {
             anim.addListener(new AnimatorListenerAdapter() {
@@ -347,7 +360,8 @@ final class Menu extends View {
             h = headerH + pad + Math.max(1, p.rows.size()) * rowH + pad;
         }
         setMeasuredDimension(w, Math.round(h));
-        setPivotX(w);
+        setPivotX(rising ? origin : w);
+        setPivotY(rising ? Math.round(h) : 0);
     }
 
     /**

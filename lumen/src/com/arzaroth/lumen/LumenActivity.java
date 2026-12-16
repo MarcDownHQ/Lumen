@@ -216,7 +216,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         zone = ZONE_TOP;
         pillIndex = Pill.INPUTS;
         applyFocus(true);
-        menu.open(Inputs.page(this, this::launchFromMenu));
+        dropMenu(Inputs.page(this, this::launchFromMenu));
     }
 
     private void launchFromMenu(Intent i) {
@@ -441,10 +441,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         content.addView(highlight, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         menu = new Menu(this, s);
-        FrameLayout.LayoutParams mlp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.END);
-        mlp.topMargin = px(76 + 60 + 18);
-        mlp.rightMargin = side;
-        root.addView(menu, mlp);
+        root.addView(menu, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         hint = text(500, 24, 0xE6FFFFFF);
         hint.setText(R.string.rearrange_hint);
@@ -480,7 +477,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
 
     private void applyApps(ArrayList<AppEntry> loaded) {
         String focusKey = restoreKey;
-        if (focusKey == null && zone == ZONE_TILES && index < tiles.size()) focusKey = tiles.get(index).app.key();
+        if (focusKey == null && index < tiles.size()) focusKey = tiles.get(index).app.key();
         restoreKey = null;
 
         order(loaded);
@@ -502,7 +499,6 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         appsHeader.setVisibility(rows > 1 ? View.VISIBLE : View.INVISIBLE);
         layoutTiles(false);
 
-        index = 0;
         if (focusKey != null) {
             for (int i = 0; i < tiles.size(); i++) {
                 if (tiles.get(i).app.key().equals(focusKey)) index = i;
@@ -601,10 +597,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         }
         if (onTiles) {
             Tile t = tiles.get(index);
-            float halfW = tileW * Tile.FOCUS_SCALE / 2 + px(13);
-            float halfH = tileH * Tile.FOCUS_SCALE / 2 + px(13);
-            float cx = tileX(index) + tileW / 2f, cy = tileY(index) + tileH / 2f;
-            highlight.moveTo(new RectF(cx - halfW, cy - halfH, cx + halfW, cy + halfH), t.app.accent, animate);
+            highlight.moveTo(frame(index), t.app.accent, animate);
             setTitle(t.app, animate);
             clock.setAccent(t.app.accent);
             date.setAccent(t.app.accent);
@@ -615,6 +608,14 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
             highlight.show(false, animate);
         }
         scroll(animate);
+    }
+
+    /** The highlight's frame around tile `i` once focused, in the content's coordinates. */
+    private RectF frame(int i) {
+        float halfW = tileW * Tile.FOCUS_SCALE / 2 + px(13);
+        float halfH = tileH * Tile.FOCUS_SCALE / 2 + px(13);
+        float cx = tileX(i) + tileW / 2f, cy = tileY(i) + tileH / 2f;
+        return new RectF(cx - halfW, cy - halfH, cx + halfW, cy + halfH);
     }
 
     /** Where a tile's banner is drawn now, in the stage's coordinates; null once the tile has left the window. */
@@ -837,7 +838,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
                     if (!start(new Intent(Settings.ACTION_WIFI_SETTINGS))) start(new Intent(Settings.ACTION_SETTINGS));
                     break;
                 default:
-                    menu.open(settings.root());
+                    dropMenu(settings.root());
                     break;
             }
             return;
@@ -896,7 +897,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         if (index >= tiles.size()) return;
         AppEntry app = tiles.get(index).app;
         String pkg = app.component.getPackageName();
-        menu.open(new Menu.Page(app.label, 440)
+        Menu.Page page = new Menu.Page(app.label, 440)
                 .add(Menu.Row.action(getString(R.string.force_close), () -> {
                     menu.close();
                     ((ActivityManager) getSystemService(ACTIVITY_SERVICE)).killBackgroundProcesses(pkg);
@@ -908,7 +909,24 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
                 }))
                 .add(Menu.Row.action(getString(R.string.app_info), () -> {
                     if (start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null)))) menu.close();
-                })));
+                }));
+        RectF frame = frame(index);
+        float w = page.width * s, edge = side - px(46);
+        float left = Math.max(edge, Math.min(frame.centerX() - w / 2, width - edge - w));
+        placeMenu(Gravity.BOTTOM | Gravity.START, Math.round(left), 0, 0, Math.round(height - frame.top - scrollTarget()) + px(12));
+        menu.rise(page, frame.centerX() - left);
+    }
+
+    private void dropMenu(Menu.Page page) {
+        placeMenu(Gravity.TOP | Gravity.END, 0, px(76 + 60 + 18), side, 0);
+        menu.open(page);
+    }
+
+    private void placeMenu(int gravity, int left, int top, int right, int bottom) {
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) menu.getLayoutParams();
+        lp.gravity = gravity;
+        lp.setMargins(left, top, right, bottom);
+        menu.setLayoutParams(lp);
     }
 
     private void startMoving() {

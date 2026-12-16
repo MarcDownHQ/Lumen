@@ -25,6 +25,7 @@ import java.util.Random;
 final class Cosmos implements Backdrop {
     private final Quads spriteQuads;
     private final Quads colourQuads = new Quads(null);
+    private final Squares squares = new Squares();
     private static final int LIVE = 800, TWINKLERS = 120, SPIKED = 10, METEORS = 48, TRAIN = 14, SPRITE = 64;
     private static final int QUADS = 2 * TWINKLERS + 2 * SPIKED + METEORS + TRAIN + 3, INDEXED = Math.max(QUADS, LIVE);
     private static final float TRAVEL_T = 1.2f, NOVA_T = 9f;
@@ -1052,6 +1053,8 @@ final class Cosmos implements Backdrop {
      */
     private void drawLive(Canvas c, Sky sk, float left, float fade) {
         int q = 0, n = sk.x.length;
+        boolean points = Squares.pointed();
+        squares.clear();
         for (int i = 0; i < n; i++) {
             float x = screenX(sk, i, left);
             if (Float.isNaN(x)) continue;
@@ -1070,9 +1073,14 @@ final class Cosmos implements Backdrop {
             float r = 0.55f + 0.75f * Math.min(1.2f, b);
             int alpha = Math.round(255 * Math.min(1f, b * 0.85f * scint) * shown * (introT >= 0f ? 1f : fade));
             if (alpha <= 2) continue;
+            if (points) {
+                squares.add(x, y, Math.round(r * 2f) / 2f, sk.color[i] & 0xE0E0E0 | 0x101010, alpha);
+                continue;
+            }
             quad(liveV, q, x - r, y, x + r, y, r, r, 0);
             tint(liveC, q++, Apps.withAlpha(sk.color[i], alpha));
         }
+        squares.draw(c, addPaint);
         if (q > 0) colourQuads.draw(c, q, liveV, null, liveC, quads, addPaint);
     }
 

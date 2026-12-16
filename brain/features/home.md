@@ -14,13 +14,17 @@
   `Habits`, a score per package that gains a point at each launch from Lumen (tiles, the Inputs
   menu, the remote's app buttons) and halves every week. The dock is re-sorted when you come back
   Home, the focus staying on its app. Rearranging switches back to Manual, keeping the order shown.
-- **Tile menu** (`openTileMenu`): long-press OK on a tile for Force close, Move and App info.
+- **Tile menu** (`openTileMenu`): long-press OK on a tile for Force close, Move and App info. It
+  rises out of the tile, just above its highlight (see [menus.md](../architecture/menus.md)).
   The long press is timed (`hold`, and the release time), never read from key repeats: `LumenKeys`'
   key filter stops a held remote key from repeating.
   Force close is `killBackgroundProcesses`: it ends the app's processes now that Home is in front,
   but spares one holding a foreground service (music playing); App info has the real Force stop.
 - **Rearranging**: Move in the tile menu (or Menu), arrows move the tile, OK saves the order
   (`order`); Settings › Lumen settings › Home screen › Reset tile order undoes it.
+- **Apps coming and going** (`packageReceiver`, `applyApps`): the tiles are rebuilt and the focus
+  follows its app, on the top bar too. When the focused app is the one uninstalled the focus keeps
+  its position, on the app that slid into it, or on the last tile.
 - Each focus change sets the stage's scene, the clock and date accent and the sky's parallax.
 - **Boot** (`Boot`, `BOOT_COMPLETED`): starts Lumen once the TV has booted, if Home resolves to it.
   TCL's system server opens `com.tcl.tv` on the last input right after the boot, whatever Home is.

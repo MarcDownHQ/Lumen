@@ -138,6 +138,11 @@ work; Live TV opens the Realtek tuner (no channels scanned yet, so it opens the 
   change, off the UI thread, into a 480x270 bitmap and blitted as one texture.
 - Thick `drawPoints`/`drawLines` become one path each on the GPU renderer: a few thousand logo
   cells drew at ~9 fps. Everything that moves is now a `drawVertices` triangle mesh.
+- Android 8's renderer is the opposite: it batches thick points cheaply and rebuilds every
+  `drawBitmapMesh` on each frame, 24 vertices a quad. There the flat logo and the bright stars go
+  out as `drawPoints`, one call per colour and size.
+- The TCL declares a 50 Hz display and gives a vsync every 16.7 ms. Frames are timed against the
+  vsyncs that arrive, never against `Display.getRefreshRate()`.
 - `Canvas.drawVertices` with a non-zero vertex offset and no texture array crashes HWUI on this
   build (null + offset in `SkVertices::MakeCopy`): each mesh run gets its own arrays.
 - Per-pixel fractal noise in AGSL shaders (planets, a black hole) cost 10-25 ms a frame on this GPU.

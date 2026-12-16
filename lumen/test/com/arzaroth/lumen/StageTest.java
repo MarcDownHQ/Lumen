@@ -9,6 +9,7 @@ import static org.junit.Assert.assertTrue;
 import android.animation.ValueAnimator;
 import android.content.ComponentName;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -43,6 +44,8 @@ public class StageTest {
     public void restore() {
         for (String k : KINDS) System.arraycopy(saved.get(k), 0, kinds(k), 0, saved.get(k).length);
         Wall.clock = System::currentTimeMillis;
+        Quads.always = false;
+        Squares.always = false;
     }
 
     static int[] kinds(String name) {
@@ -412,6 +415,105 @@ public class StageTest {
         assertEquals(-1, (int) Robo.get(s, "quality"));
         assertEquals(0, ((int[]) Robo.get(s, "faceQ"))[0]);
         assertEquals(0, ((int[]) Robo.get(s, "faceQ"))[1]);
+    }
+
+    @Test
+    public void whereMeshesAreSlowOneLateFrameInFiveLowersTheQuality() {
+        Stage s = ready(logo("org.example.e", 0xFF3949AB));
+        for (int i = 0; i < 2600; i++) {
+            Robo.idle(i % 5 == 0 ? 45 : 16);
+            s.draw(canvas);
+        }
+        assertEquals(2, (int) Robo.get(s, "quality"));
+
+        Quads.always = true;
+        for (int i = 0; i < 4000; i++) {
+            Robo.idle(i % 5 == 0 ? 45 : 16);
+            s.draw(canvas);
+        }
+        assertEquals(-1, (int) Robo.get(s, "quality"));
+    }
+
+    @Test
+    public void aSteadyPaceBelowTheRefreshRateLowersTheQualityWhereMeshesAreSlow() {
+        Quads.always = true;
+        Stage s = ready(logo("org.example.e", 0xFF3949AB));
+        for (int i = 0; i < 1000; i++) {
+            Robo.idle(22);
+            s.draw(canvas);
+        }
+        assertEquals(-1, (int) Robo.get(s, "quality"));
+    }
+
+    @Test
+    public void aFrameIsLateAgainstTheVsyncsTheDisplayGives() {
+        Quads.always = true;
+        java.time.Duration delay = org.robolectric.shadows.ShadowChoreographer.getFrameDelay();
+        org.robolectric.shadows.ShadowChoreographer.setFrameDelay(java.time.Duration.ofMillis(20));
+        try {
+            Stage s = ready(logo("org.example.e", 0xFF3949AB));
+            for (int i = 0; i < 200 && (float) Robo.get(s, "period") < 0.019f; i++) Robo.idle(20);
+            assertEquals(0.02f, (float) Robo.get(s, "period"), 0.0001f);
+            assertEquals(2, (int) Robo.get(s, "quality"));
+            s.draw(canvas);
+            for (int i = 0; i < 1500; i++) {
+                org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(20));
+                s.draw(canvas);
+            }
+            assertEquals(2, (int) Robo.get(s, "quality"));
+        } finally {
+            org.robolectric.shadows.ShadowChoreographer.setFrameDelay(delay);
+        }
+    }
+
+    @Test
+    public void aStillLogoRedrawnNowAndThenKeepsItsQuality() {
+        Stage s = ready(logo("org.example.e", 0xFF3949AB));
+        s.setPace(Stage.STILL);
+        s.setSkyStill(true);
+        for (int i = 0; i < 3000 && (boolean) Robo.get(s, "chained"); i++) {
+            Robo.idle(16);
+            s.draw(canvas);
+        }
+        assertFalse((boolean) Robo.get(s, "chained"));
+        int quality = Robo.get(s, "quality");
+        for (int i = 0; i < 400; i++) {
+            Robo.idle(500);
+            s.draw(canvas);
+        }
+        assertEquals(quality, (int) Robo.get(s, "quality"));
+    }
+
+    @Test
+    public void theFlatLogoGoesOutAsPointsWhereMeshesAreSlow() {
+        Squares.always = true;
+        Stage s = ready(logo("org.example.p", 0xFF1E88E5));
+        Squares squares = Robo.get(s, "squares");
+        assertEquals(0, squares.count());
+
+        s.setFlat(true);
+        Robo.call(s, "startHold");
+        run(s, 0.5f);
+        int cells = Robo.get(s, "count");
+        assertEquals(cells, squares.count());
+        assertTrue(squares.groups() <= 8 * 5);
+        for (int k = 0; k < 3; k++) assertEquals(0, ((int[]) Robo.get(s, "faceQ"))[k]);
+
+        Bitmap shot = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
+        s.draw(new Canvas(shot));
+        int lit = 0;
+        for (int y = 50; y < 200; y += 2) for (int x = 170; x < 460; x += 2) if (Color.luminance(shot.getPixel(x, y)) > 0.2f) lit++;
+        assertTrue("lit " + lit, lit > 150);
+
+        Robo.set(s, "chroma", 0.2f);
+        Robo.call(s, "ghost", 0);
+        run(s, 0.1f);
+        assertTrue(squares.count() > 0);
+        assertTrue(squares.count() <= cells);
+        s.setScene(logo("org.example.q", 0xFFD81B60), true);
+        settle(s);
+        for (int i = 0; i < 60 && squares.count() < 20; i++) run(s, 0.1f);
+        assertTrue(squares.count() >= 20);
     }
 
     @Test

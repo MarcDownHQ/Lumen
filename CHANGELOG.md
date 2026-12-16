@@ -14,6 +14,19 @@ All notable changes to Lumen are recorded here. The format follows
 
 - A menu widens to fit a label, a value or a button longer than its usual width, so a longer translation never runs into its value.
 
+## [1.9.0] - 2026-12-13
+
+### Changed
+
+- The menu of a long press opens out of its app, just above the tile, instead of dropping from the top right corner.
+- On Android 8 TVs the flat logo and the bright stars are drawn as points instead of meshes, which that Android's renderer rebuilt at every frame. On a TCL MT5891, Home drops 3% of its frames at rest instead of 13%, 4% moving along the dock instead of 21%, 8% scrolling to the grid instead of 24%, and a frame is done 23 ms after its vsync instead of 48.
+- A TV that cannot keep up with the logo's full look settles on a lighter one within seconds of an update, instead of minutes or never: frames are timed against the vsyncs the TV really gives, whatever refresh rate it declares.
+
+### Fixed
+
+- Uninstalling the focused app leaves the focus where it was, on the app that takes its place, instead of sending it back to the first app.
+- A logo set to stand still no longer loses its glow and reflection after a few hundred moves between apps: only frames drawn back to back are timed.
+
 ## [1.8.1] - 2026-12-07
 
 ### Fixed
@@ -239,7 +252,8 @@ All notable changes to Lumen are recorded here. The format follows
 - `scripts/install.sh` builds and installs Lumen and makes it Home behind a guard; `scripts/restore.sh` undoes everything.
 - Per-TV debloat lists, backups, and measurement scripts.
 
-[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.1...HEAD
+[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/MarcDownHQ/Lumen/compare/v1.7.0...v1.7.1

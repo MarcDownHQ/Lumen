@@ -45,9 +45,24 @@ brake and dim below `RAY_FADE` so they never hang in the air.
 lights, glow quads and the voxel core. `buildMeshes` fills the vertex arrays: voxels as faces turned
 to the camera, a glow halo on one cell in three (one in two while entering), sparks as segments.
 `adapt` drops the reflection, then the glow, then draws the voxels as flat squares (a third of the
-quads), each after 90 slow frames. The level it reaches is saved (`Prefs.QUALITY`) with the APK's
-install time, so the next start begins there and only an update tries the full look again. Every quad mesh goes through `Quads`
-(see [gpu-budget.md](gpu-budget.md) for Android 8 and 9).
+quads). The level it reaches is saved (`Prefs.QUALITY`) with the APK's install time, so the next
+start begins there and only an update tries the full look again. Every quad mesh goes through
+`Quads`; before Android 9 the flat squares and their ghosts go out as points through `Squares`
+instead, their white mix rounded to quarters and the shimmer kept in the plane so few colours and
+sizes are in play (see [gpu-budget.md](gpu-budget.md) for Android 8 and 9).
+
+### When `adapt` steps down
+
+- Each frame adds the vsyncs it missed (one at most, so a hitch is one late frame) and takes away
+  the share a TV is forgiven: a third, or a tenth where meshes are slow (before Android 10). Past
+  60 the quality drops a level. On the TCL the three steps take 17 seconds after an update.
+- Only frames drawn back to back count (`chained`): a still logo redrawn now and then is not slow.
+- The vsync period is measured, not read from the display (`vsync`): a TV may declare a refresh
+  rate it does not run at (the TCL declares 50 Hz and gives a vsync every 16.7 ms). After each
+  resume frame callbacks are timed until 31 pairs both came within 4 ms of their vsync; the median
+  gap is the period. A callback that starts late is handed a made-up time, which is why the pair
+  has to be on time and why the shortest gap is not the period. Until then, and if the answer is
+  implausible, a frame is 1/60 s.
 
 ## Sources
 

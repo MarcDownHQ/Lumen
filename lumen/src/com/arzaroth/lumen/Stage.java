@@ -22,8 +22,10 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.Choreographer;
 import android.view.View;
 
+import java.util.Arrays;
 import java.util.Map;
 import java.util.Random;
 import java.util.WeakHashMap;
@@ -41,6 +43,7 @@ import java.util.function.Supplier;
 final class Stage extends View {
     private final Quads glowQuads;
     private final Quads coreQuads = new Quads(null);
+    private final Squares squares = new Squares();
     private static final String TAG = "lumen";
     static final int COSMOS = 0, FIREWORKS = 1;
     static final int LIVELY = 0, CALM = 1, STILL = 2;
@@ -227,6 +230,14 @@ final class Stage extends View {
     private boolean flat;
     private long last;
     private float slowFrames;
+    private float period = 1 / 60f;
+    private final float[] gaps = new float[31];
+    private long vsyncAt;
+    private int vsyncs;
+    private int clean;
+    private boolean prompt;
+    private boolean chained;
+    private final Choreographer.FrameCallback vsync = this::vsync;
     private int quality = 2;
     private final SharedPreferences prefs;
     private final long build;
@@ -374,7 +385,15 @@ final class Stage extends View {
         if (running == run) return;
         running = run;
         last = SystemClock.uptimeMillis();
-        if (run) postInvalidateOnAnimation();
+        chained = false;
+        Choreographer.getInstance().removeFrameCallback(vsync);
+        if (run) {
+            vsyncs = 0;
+            clean = 0;
+            prompt = false;
+            Choreographer.getInstance().postFrameCallback(vsync);
+            postInvalidateOnAnimation();
+        }
     }
 
     void setDim(float target) {
@@ -801,7 +820,7 @@ final class Stage extends View {
             }
             hMax[g] = hLife[g] = 0.45f + 0.45f * seed[i];
             hAlpha[g] = pa[i];
-            hColor[g] = pw[i] > 0 ? Apps.mix(slots[bk[i]], 0xFFFFFFFF, Math.min(1f, pw[i])) : slots[bk[i]];
+            hColor[g] = lit(slots[bk[i]], pw[i], points());
             pa[i] = 0;
         }
     }
@@ -1280,6 +1299,7 @@ final class Stage extends View {
         }
         float t = phaseT, cx = art.centerX(), cy = art.centerY();
         float scale = 1f;
+        boolean deep = quality >= 0;
         if (holdKind == H_PULSE) {
             float b = (t % 0.95f) / 0.95f;
             float k1 = (b - 0.04f) * 13f, k2 = (b - 0.24f) * 13f;
@@ -1309,7 +1329,7 @@ final class Stage extends View {
         for (int i = 0; i < count; i++) {
             float tx = target(gx[i], true), ty = target(gy[i], false);
             float x = cx + (tx - cx) * scale, y = cy + (ty - cy) * scale;
-            pz[i] = holdKind == H_SHIMMER ? (float) Math.sin(clock * 1.7f + gx[i] * 7f + gy[i] * 3f) * cell * 0.9f : 0f;
+            pz[i] = deep && holdKind == H_SHIMMER ? (float) Math.sin(clock * 1.7f + gx[i] * 7f + gy[i] * 3f) * cell * 0.9f : 0f;
             if (holdKind == H_FLAG) {
                 float wave = (float) Math.sin(gx[i] * 9f - t * 3.4f + gy[i] * 1.2f);
                 pz[i] = wave * cell * 3.5f * flag;
@@ -1687,9 +1707,23 @@ final class Stage extends View {
         return index < SPARK_COLORS ? sparkColors[index] : slots[half + index - SPARK_COLORS];
     }
 
+    /** Whether the logo's squares go out as points: flat, where the renderer is slow with meshes. */
+    private boolean points() {
+        return (flat || quality < 0) && Squares.pointed();
+    }
+
+    /** `color` whitened by `white`, in quarters when `coarse`: points are drawn a colour at a time. */
+    private static int lit(int color, float white, boolean coarse) {
+        white = Math.min(1f, white);
+        if (coarse) white = Math.round(white * 4) / 4f;
+        return white > 0 ? Apps.mix(color, 0xFFFFFFFF, white) : color;
+    }
+
     private void buildMeshes(boolean withGlow) {
         faceQ[0] = faceQ[1] = faceQ[2] = 0;
         glowQ = 0;
+        squares.clear();
+        boolean points = points();
         float still = 40 * s, tail = 0.028f;
         float halo = cell * 1.6f, size = cell * 0.42f;
         boolean sweeping = phase == HOLD && (holdKind == H_SHIMMER || holdKind == H_SHOW) && lively();
@@ -1711,12 +1745,16 @@ final class Stage extends View {
             float white = pw[i];
             float near = 1f - Math.abs(gx[i] - sweep) / 0.09f;
             if (near > 0) white = Math.max(white, near * near * 0.7f);
-            if (white > 0) color = Apps.mix(color, 0xFFFFFFFF, Math.min(1f, white));
+            color = lit(color, white, points);
             float speed2 = vx[i] * vx[i] + vy[i] * vy[i];
             boolean moving = speed2 > still * still;
             float x = px[i], y = py[i];
             int alpha = Math.round(255 * pa[i]);
-            voxel(x, y, pz[i], size, color, alpha);
+            if (points) {
+                squares.add(x, y, size, color, alpha);
+            } else {
+                voxel(x, y, pz[i], size, color, alpha);
+            }
             if (withGlow && i % stride == 0) {
                 float k = 1f;
                 if (pz[i] != 0f) {
@@ -1736,7 +1774,12 @@ final class Stage extends View {
         for (int g = 0; g < GHOSTS; g++) {
             if (hLife[g] <= 0) continue;
             float k = hLife[g] / hMax[g];
-            voxel(hx[g], hy[g], hz[g], size * (0.55f + 0.45f * k), hColor[g], Math.round(255 * hAlpha[g] * k * k));
+            int alpha = Math.round(255 * hAlpha[g] * k * k);
+            if (points) {
+                squares.add(hx[g], hy[g], size * (0.55f + 0.45f * (float) Math.ceil(k * 4) / 4f), hColor[g], alpha);
+            } else {
+                voxel(hx[g], hy[g], hz[g], size * (0.55f + 0.45f * k), hColor[g], alpha);
+            }
         }
         float sparkW = Math.max(1.5f, 3.2f * s);
         for (int i = 0; i < SPARKS; i++) {
@@ -1813,6 +1856,7 @@ final class Stage extends View {
             if (faceQ[k] == 0) continue;
             coreQuads.draw(c, faceQ[k], coreV[k], null, coreC[k], quads, paint);
         }
+        squares.draw(c, paint);
     }
 
     private void drawRings(Canvas c) {
@@ -1848,7 +1892,7 @@ final class Stage extends View {
             if (wait <= 0 && count > 0) startEnter();
         } else if (running && laidOut && count > 0) {
             update(dt);
-            adapt(dt);
+            if (chained) adapt(dt);
         }
 
         if (laidOut) {
@@ -1913,14 +1957,31 @@ final class Stage extends View {
         }
         if (dim < 0.999f) c.drawColor(Apps.withAlpha(0xFF000000, Math.round(255 * (1 - dim))));
 
-        if (running && motion && (pace != STILL || wait > 0 || backdrop.moving())) postInvalidateOnAnimation();
+        chained = running && motion && (pace != STILL || wait > 0 || backdrop.moving());
+        if (chained) postInvalidateOnAnimation();
+    }
+
+    // A TV may declare a refresh rate it does not run at, and a frame that starts late is handed a
+    // made-up time: the period is the usual gap between two vsyncs that both came on time.
+    private void vsync(long at) {
+        boolean onTime = SystemClock.uptimeMillis() - at / 1_000_000L < 4;
+        if (onTime && prompt) gaps[clean++] = (at - vsyncAt) / 1e9f;
+        prompt = onTime;
+        vsyncAt = at;
+        if (clean < gaps.length) {
+            if (++vsyncs < 1200) Choreographer.getInstance().postFrameCallback(vsync);
+            return;
+        }
+        Arrays.sort(gaps);
+        float gap = gaps[gaps.length / 2];
+        if (gap > 0.004f && gap < 0.042f) period = gap;
     }
 
     // Drop the reflection, then the glow, then the cubes, if the TV cannot keep up; never come back
     // until the next update.
     private void adapt(float dt) {
-        slowFrames = dt > 0.024f ? slowFrames + 1 : Math.max(0, slowFrames - 0.5f);
-        if (slowFrames > 90 && quality > -1) {
+        slowFrames = Math.max(0, slowFrames + Math.min(1f, dt / period - 1) - (Quads.meshed() ? 0.1f : 1 / 3f));
+        if (slowFrames > 60 && quality > -1) {
             quality--;
             slowFrames = 0;
             prefs.edit().putInt(Prefs.QUALITY, quality).putLong(Prefs.QUALITY_BUILD, build).apply();

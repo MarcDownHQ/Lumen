@@ -25,6 +25,7 @@ public class CosmosTest {
     @After
     public void tearDown() {
         Wall.clock = System::currentTimeMillis;
+        Squares.always = false;
     }
 
     static Cosmos.Look look(int seed, int hue) {
@@ -53,6 +54,18 @@ public class CosmosTest {
             c.update(1 / 30f);
             c.drawBack(canvas);
         }
+    }
+
+    @Test
+    public void theBrightStarsGoOutAsPointsWhereMeshesAreSlow() {
+        Cosmos c = ready();
+        run(c, 1.5f);
+        Squares squares = Robo.get(c, "squares");
+        assertEquals(0, squares.count());
+        Squares.always = true;
+        run(c, 0.2f);
+        assertTrue(squares.count() > 20);
+        assertTrue(squares.groups() <= 3 * 8 * 3);
     }
 
     @Test

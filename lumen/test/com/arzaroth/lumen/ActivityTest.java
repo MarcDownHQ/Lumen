@@ -421,6 +421,98 @@ public class ActivityTest {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
+    public void theTileMenuRisesOutOfItsTile() {
+        apps(13);
+        LumenActivity a = launch(null).get();
+        Menu menu = Robo.get(a, "menu");
+        View content = Robo.get(a, "content");
+        ArrayList<Tile> tiles = Robo.get(a, "tiles");
+        int width = Robo.get(a, "width");
+        key(a, KeyEvent.KEYCODE_DPAD_RIGHT);
+        key(a, KeyEvent.KEYCODE_DPAD_RIGHT);
+        longPress(a);
+        Robo.idle(400);
+        Tile middle = tiles.get(2);
+        assertEquals(middle.getX() + middle.imgW / 2f, (menu.getLeft() + menu.getRight()) / 2f, 1f);
+        assertEquals(menu.getWidth() / 2f, menu.getPivotX(), 1f);
+        assertEquals(menu.getHeight(), menu.getPivotY(), 0.5f);
+        assertTrue(menu.getBottom() < middle.getY());
+        assertTrue(menu.getBottom() > middle.getY() - middle.imgH);
+        assertEquals(1f, menu.getScaleX(), 0f);
+
+        key(a, KeyEvent.KEYCODE_BACK);
+        key(a, KeyEvent.KEYCODE_DPAD_LEFT);
+        key(a, KeyEvent.KEYCODE_DPAD_LEFT);
+        longPress(a);
+        Robo.idle(400);
+        Tile first = tiles.get(0);
+        assertTrue(menu.getLeft() > 0);
+        assertTrue(menu.getLeft() > first.getX() + first.imgW / 2f - menu.getWidth() / 2f);
+        assertEquals(first.getX() + first.imgW / 2f, menu.getLeft() + menu.getPivotX(), 1f);
+
+        key(a, KeyEvent.KEYCODE_BACK);
+        for (int i = 0; i < 4; i++) key(a, KeyEvent.KEYCODE_DPAD_RIGHT);
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        Robo.idle(600);
+        longPress(a);
+        Robo.idle(400);
+        Tile last = tiles.get(9);
+        assertTrue(content.getTranslationY() < 0);
+        assertTrue(menu.getRight() < width);
+        assertTrue(menu.getRight() < last.getX() + last.imgW / 2f + menu.getWidth() / 2f);
+        assertTrue(menu.getTop() > 0);
+        assertTrue(menu.getBottom() < last.getY() + content.getTranslationY());
+
+        key(a, KeyEvent.KEYCODE_BACK);
+        key(a, KeyEvent.KEYCODE_BACK);
+        key(a, KeyEvent.KEYCODE_DPAD_UP);
+        key(a, KeyEvent.KEYCODE_DPAD_CENTER);
+        Robo.idle(400);
+        assertTrue(menu.isOpen());
+        assertEquals(width - (int) Robo.get(a, "side"), menu.getRight());
+        assertTrue(menu.getTop() < first.getY() / 2);
+        assertEquals(0f, menu.getPivotY(), 0f);
+        assertEquals(1f, menu.getScaleX(), 0f);
+    }
+
+    private void uninstall(LumenActivity a, String pkg) {
+        AppsTest.uninstall(pkg);
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_REMOVED, android.net.Uri.parse("package:" + pkg)));
+        Robo.idle(600);
+        waitForApps(a);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    public void uninstallingAnAppKeepsTheFocusInPlace() {
+        apps(8);
+        LumenActivity a = launch(null).get();
+        ArrayList<Tile> tiles = Robo.get(a, "tiles");
+        key(a, KeyEvent.KEYCODE_DPAD_RIGHT);
+        key(a, KeyEvent.KEYCODE_DPAD_RIGHT);
+        String next = tiles.get(3).app.key();
+        uninstall(a, tiles.get(2).app.component.getPackageName());
+        assertEquals(7, tiles.size());
+        assertEquals(2, (int) Robo.get(a, "index"));
+        assertEquals(next, tiles.get(2).app.key());
+
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        assertEquals(6, (int) Robo.get(a, "index"));
+        uninstall(a, tiles.get(6).app.component.getPackageName());
+        assertEquals(5, (int) Robo.get(a, "index"));
+
+        key(a, KeyEvent.KEYCODE_BACK);
+        key(a, KeyEvent.KEYCODE_DPAD_UP);
+        assertEquals(0, (int) Robo.get(a, "zone"));
+        String focused = tiles.get(2).app.key();
+        uninstall(a, tiles.get(0).app.component.getPackageName());
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        assertEquals(1, (int) Robo.get(a, "index"));
+        assertEquals(focused, tiles.get(1).app.key());
+    }
+
+    @Test
     public void noAppsStillNavigates() {
         LumenActivity a = launch(null).get();
         key(a, KeyEvent.KEYCODE_DPAD_DOWN);

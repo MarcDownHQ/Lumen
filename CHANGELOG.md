@@ -8,11 +8,11 @@ All notable changes to Lumen are recorded here. The format follows
 
 ### Added
 
-- Lumen speaks French on a TV set to French: the greeting, the pills, Lumen settings and every menu, the tile menu, the update row and the update screen, and the theme names (Espace, Feux d'artifice, Volcan). The date and the temperature already followed the TV's language.
+- On TVs set to French, Lumen now shows the home screen, menus, theme names and update screen in French.
 
 ### Changed
 
-- A menu widens to fit a label, a value or a button longer than its usual width, so a longer translation never runs into its value.
+- Menus widen to fit longer labels, values and buttons. Even with a long app name, the menu stays above its tile and within the dock margins.
 
 ## [1.9.0] - 2026-12-13
 

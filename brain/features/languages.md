@@ -3,9 +3,9 @@
 Lumen speaks the TV's language: English by default, French when the TV is set to French. Android
 picks the strings from the TV's locale; nothing in Lumen chooses.
 
-- Every text Lumen shows is a string resource: the greeting, the pills, the menus and their
+- Android string resources cover the greeting, the pills, the menus and their
   questions, the tile menu and its toasts, the update row and the update screen (`Ascent`), the
-  theme names and options, and the names Android shows for the screensaver (`dream_name`) and the
+  built-in theme names and options, and the names Android shows for the screensaver (`dream_name`) and the
   keys service (`keys_name`). English is `lumen/res/values/strings.xml`, French
   `lumen/res/values-fr/strings.xml`.
 - The date and the temperature already follow the locale (`DateFormat.getBestDateTimePattern`,

@@ -71,6 +71,17 @@ public class MenuTest {
     }
 
     @Test
+    public void aQuestionWrapsWithinTheAvailableWidth() {
+        menu.open(Menu.Page.ask("Sure?", "This question needs several lines on a narrow panel. Are you sure?",
+                "No", () -> { }, "Yes", () -> { }, 0));
+        Robo.wrap(menu);
+        int height = menu.getMeasuredHeight();
+        menu.measure(View.MeasureSpec.makeMeasureSpec(320, View.MeasureSpec.AT_MOST),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        assertTrue(menu.getMeasuredHeight() > height);
+    }
+
+    @Test
     public void measuresBeforeAnythingIsOpen() {
         draw();
         assertFalse(menu.isOpen());

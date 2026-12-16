@@ -79,6 +79,15 @@ public class LanguagesTest implements LumenSettings.Host {
     }
 
     @Test
+    public void updateScreenUsesFrenchSpacingAndHeadlines() {
+        Ascent ascent = new Ascent(c, 1f);
+        ascent.follow(Updater.State.DOWNLOADING, "1.10.0", 42);
+        assertEquals("42 %", Robo.get(ascent, "percentage"));
+        ascent.follow(Updater.State.INSTALLING, "1.10.0", 100);
+        assertEquals("INSTALLATION DE LUMEN 1.10.0", Robo.get(ascent, "installing"));
+    }
+
+    @Test
     public void inputsAndTheMenuSpeakFrench() {
         assertEquals("Entrées", Inputs.page(c, i -> { }).title);
         assertEquals("Aucune entrée trouvée", Inputs.page(c, i -> { }).rows.get(0).label);

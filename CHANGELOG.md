@@ -6,6 +6,14 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Long-press OK on an app you installed and choose Uninstall to open Android's confirmation dialog.
+
+### Fixed
+
+- After you uninstall an app from its App info page, Lumen brings you back to the same spot on Home on TVs that leave the empty page open.
+
 ## [1.10.0] - 2026-12-16
 
 ### Added

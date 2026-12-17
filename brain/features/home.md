@@ -20,6 +20,12 @@
   key filter stops a held remote key from repeating.
   Force close is `killBackgroundProcesses`: it ends the app's processes now that Home is in front,
   but spares one holding a foreground service (music playing); App info has the real Force stop.
+- **Uninstall** opens Android's confirmation dialog with `ACTION_DELETE` in Lumen's task.
+  `Apps.load` checks the system and updated system flags so built-in apps skip this row.
+  App info still opens the TV's Settings. Some two-panel TVs leave that page open after removal.
+  For five minutes after opening App info, `packageReceiver` asks Android to bring Lumen back
+  if that package is removed while Lumen is in the background. Updates are ignored. Resuming
+  Lumen clears the pending package. `ACTION_AFTER_UNINSTALL` keeps the current grid position.
 - **Rearranging**: Move in the tile menu (or Menu), arrows move the tile, OK saves the order
   (`order`); Settings › Lumen settings › Home screen › Reset tile order undoes it.
 - **Apps coming and going** (`packageReceiver`, `applyApps`): the tiles are rebuilt and the focus

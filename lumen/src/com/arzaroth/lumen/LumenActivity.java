@@ -51,6 +51,8 @@ import java.util.Map;
 
 public final class LumenActivity extends Activity implements LumenSettings.Host {
     static final String ACTION_INPUTS = "com.arzaroth.lumen.INPUTS";
+    private static final String ACTION_AFTER_UNINSTALL = "com.arzaroth.lumen.AFTER_UNINSTALL";
+    private static final long APP_INFO_WINDOW_MS = 5 * 60 * 1000;
     private static final int COLS = 5;
     private static final int ZONE_TOP = 0, ZONE_TILES = 1;
     private static final long LONG_PRESS_MS = 550;
@@ -80,6 +82,8 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
     private Highlight highlight;
     private Menu menu;
     private boolean resumed;
+    private Uri appInfoPackage;
+    private long appInfoOpenedAt;
     private TextView greeting, title, appsHeader, hint;
     private DateView date;
     private ClockView clock;
@@ -109,6 +113,14 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         public void onReceive(Context c, Intent i) {
             main.removeCallbacks(reloadApps);
             main.postDelayed(reloadApps, 500);
+            if (Intent.ACTION_PACKAGE_REMOVED.equals(i.getAction()) && !i.getBooleanExtra(Intent.EXTRA_REPLACING, false)
+                    && appInfoPackage != null && appInfoPackage.equals(i.getData())) {
+                appInfoPackage = null;
+                if (!resumed && SystemClock.elapsedRealtime() - appInfoOpenedAt < APP_INFO_WINDOW_MS) {
+                    start(new Intent(LumenActivity.this, LumenActivity.class)
+                            .setAction(ACTION_AFTER_UNINSTALL).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
+                }
+            }
         }
     };
 
@@ -178,6 +190,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
     protected void onResume() {
         super.onResume();
         resumed = true;
+        appInfoPackage = null;
         LumenKeys.setHomeInFront(true);
         clock.setRunning(true);
         date.setRunning(true);
@@ -204,6 +217,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        if (ACTION_AFTER_UNINSTALL.equals(intent.getAction())) return;
         if (menu.isOpen()) menu.close();
         if (moving) stopMoving();
         zone = ZONE_TILES;
@@ -909,7 +923,10 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
                     startMoving();
                 }))
                 .add(Menu.Row.action(getString(R.string.app_info), () -> {
-                    if (start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri))) menu.close();
+                    if (!start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri))) return;
+                    appInfoPackage = packageUri;
+                    appInfoOpenedAt = SystemClock.elapsedRealtime();
+                    menu.close();
                 }));
         if (!app.systemApp) {
             page.add(Menu.Row.action(getString(R.string.uninstall), () -> {

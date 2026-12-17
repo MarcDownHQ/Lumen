@@ -130,6 +130,10 @@ work; Live TV opens the Realtek tuner (no channels scanned yet, so it opens the 
 
 ## Things learned the hard way
 
+- On the Thomson, uninstalling from App info can leave an empty Settings page on screen.
+  The [device log and two-panel Settings code](https://github.com/MarcDownHQ/Lumen/issues/3)
+  show why. When a launcher opens that page directly, Settings has no previous panel to return to.
+  The tile menu's Uninstall action opens Android's confirmation dialog directly.
 - On this Google TV build `cmd package set-home-activity` and the HOME role both report success and
   change nothing: the stock launcher's HOME filter has priority 2, which beats any preferred choice.
   Lumen only becomes Home once the stock launcher is disabled, hence the guarded swap in `install.sh`.

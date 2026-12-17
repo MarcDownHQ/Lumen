@@ -12,7 +12,7 @@ All notable changes to Lumen are recorded here. The format follows
 
 ### Fixed
 
-- After you uninstall an app from its App info page, Lumen brings you back to the same spot on Home on TVs that leave the empty page open.
+- Uninstalling from App info now takes you back to the same spot on Home. Some TVs used to leave an empty App info page on screen.
 
 ## [1.10.0] - 2026-12-16
 

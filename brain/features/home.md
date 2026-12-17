@@ -22,7 +22,7 @@
   but spares one holding a foreground service (music playing); App info has the real Force stop.
 - **Uninstall** opens Android's confirmation dialog with `ACTION_DELETE` in Lumen's task.
   `Apps.load` checks the system and updated system flags so built-in apps skip this row.
-  App info still opens the TV's Settings. Some two-panel TVs leave that page open after removal.
+  App info still opens the TV's Settings, which can [leave the page open after removal](../../README.md#things-learned-the-hard-way).
   For five minutes after opening App info, `packageReceiver` asks Android to bring Lumen back
   if that package is removed while Lumen is in the background. Updates are ignored. Resuming
   Lumen clears the pending package. `ACTION_AFTER_UNINSTALL` keeps the current grid position.
@@ -39,3 +39,4 @@
 
 - `lumen/src/com/arzaroth/lumen/LumenActivity.java` (`applyFocus`, `navigate`, `hintMore`, `openTileMenu`, `startMoving`)
 - `Tile.java`, `Highlight.java`, `Chevron.java`, `Apps.java`, `Boot.java`
+- `lumen/test/com/arzaroth/lumen/ActivityTest.java` (`onlyRemovingTheInspectedAppReturnsHomeAndKeepsGridFocus`)

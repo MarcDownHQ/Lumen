@@ -6,6 +6,8 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-17
+
 ### Added
 
 - Long-press OK on an app you installed and choose Uninstall to open Android's confirmation dialog.
@@ -262,7 +264,8 @@ All notable changes to Lumen are recorded here. The format follows
 - `scripts/install.sh` builds and installs Lumen and makes it Home behind a guard; `scripts/restore.sh` undoes everything.
 - Per-TV debloat lists, backups, and measurement scripts.
 
-[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.9.0...v1.10.0
 [1.9.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.1...v1.9.0
 [1.8.1]: https://github.com/MarcDownHQ/Lumen/compare/v1.8.0...v1.8.1

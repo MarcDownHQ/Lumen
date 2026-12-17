@@ -11,8 +11,11 @@ import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.ResolveInfo;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
+import android.net.Uri;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.SystemClock;
@@ -30,6 +33,7 @@ import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowLooper;
 import org.robolectric.shadows.ShadowNetworkCapabilities;
+import org.robolectric.shadows.ShadowSystemClock;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -401,6 +405,108 @@ public class ActivityTest {
     }
 
     @Test
+    public void uninstallOpensTheSystemDialogForTheSelectedTile() {
+        apps(3);
+        LumenActivity a = launch(null).get();
+        key(a, KeyEvent.KEYCODE_DPAD_RIGHT);
+        longPress(a);
+        Menu.Page page = Robo.call(a.menu(), "top");
+        assertEquals("Uninstall", page.rows.get(3).label);
+        key(a, KeyEvent.KEYCODE_DPAD_UP);
+        shadowOf(app).checkActivities(true);
+        key(a, KeyEvent.KEYCODE_DPAD_CENTER);
+        shadowOf(app).checkActivities(false);
+        assertTrue(a.menu().isOpen());
+        assertEquals("Can't start uninstall for app1", org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
+
+        key(a, KeyEvent.KEYCODE_DPAD_CENTER);
+        Intent delete = started();
+        assertEquals(Intent.ACTION_DELETE, delete.getAction());
+        assertEquals("package:org.example.app1", delete.getDataString());
+        assertEquals(0, delete.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK);
+        assertFalse(a.menu().isOpen());
+        a.onPause();
+        uninstall(a, "org.example.app1");
+        assertNull(started());
+    }
+
+    @Test
+    public void systemAppsKeepAppInfoWithoutUninstall() {
+        Intent query = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
+        for (int flag : new int[]{ApplicationInfo.FLAG_SYSTEM, ApplicationInfo.FLAG_UPDATED_SYSTEM_APP}) {
+            ResolveInfo info = AppsTest.leanback("org.example.system" + flag, "Built in");
+            info.activityInfo.applicationInfo.flags |= flag;
+            shadowOf(app.getPackageManager()).addResolveInfoForIntent(query, info);
+        }
+        LumenActivity a = launch(null).get();
+        for (int i = 0; i < 2; i++) {
+            longPress(a);
+            Menu.Page page = Robo.call(a.menu(), "top");
+            assertEquals(3, page.rows.size());
+            assertEquals("App info", page.rows.get(2).label);
+            key(a, KeyEvent.KEYCODE_BACK);
+            key(a, KeyEvent.KEYCODE_DPAD_RIGHT);
+        }
+    }
+
+    private Uri openAppInfo(ActivityController<LumenActivity> controller) {
+        LumenActivity a = controller.get();
+        longPress(a);
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        key(a, KeyEvent.KEYCODE_DPAD_CENTER);
+        Intent info = started();
+        assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, info.getAction());
+        controller.pause().stop();
+        return info.getData();
+    }
+
+    @Test
+    public void onlyRemovingTheInspectedAppReturnsHomeAndKeepsGridFocus() {
+        apps(9);
+        ActivityController<LumenActivity> controller = launch(null);
+        LumenActivity a = controller.get();
+        key(a, KeyEvent.KEYCODE_DPAD_DOWN);
+        Uri inspected = openAppInfo(controller);
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_REMOVED, Uri.parse("package:org.example.other")));
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_REMOVED, inspected).putExtra(Intent.EXTRA_REPLACING, true));
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_REPLACED, inspected));
+        Robo.idle(100);
+        assertNull(started());
+
+        uninstall(a, inspected.getSchemeSpecificPart());
+        Intent home = started();
+        assertEquals(LumenActivity.class.getName(), home.getComponent().getClassName());
+        int flags = Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP;
+        assertEquals(flags, home.getFlags() & flags);
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_REMOVED, inspected));
+        Robo.idle(100);
+        assertNull(started());
+        controller.start().newIntent(home).resume();
+        assertEquals(5, (int) Robo.get(a, "index"));
+        a.onNewIntent(new Intent(Intent.ACTION_MAIN));
+        assertEquals(0, (int) Robo.get(a, "index"));
+    }
+
+    @Test
+    public void leavingAppInfoOrWaitingTooLongCancelsTheReturnHome() {
+        apps(3);
+        ActivityController<LumenActivity> controller = launch(null);
+        Uri inspected = openAppInfo(controller);
+        controller.start().resume().pause().stop();
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_REMOVED, inspected));
+        Robo.idle(100);
+        assertNull(started());
+
+        controller.start().resume();
+        inspected = openAppInfo(controller);
+        ShadowSystemClock.advanceBy(java.time.Duration.ofMinutes(6));
+        app.sendBroadcast(new Intent(Intent.ACTION_PACKAGE_REMOVED, inspected));
+        Robo.idle(100);
+        assertNull(started());
+    }
+
+    @Test
     public void aHeldOkOpensTheTileMenuWithoutRepeats() {
         apps(3);
         LumenActivity a = launch(null).get();
@@ -488,6 +594,7 @@ public class ActivityTest {
         Menu menu = a.menu();
         Menu.Page page = Robo.call(menu, "top");
         assertEquals("Forcer l'arrêt", page.rows.get(0).label);
+        assertEquals("Désinstaller", page.rows.get(3).label);
         assertTrue(menu.getWidth() > 220);
         assertEquals(960 - 32, menu.getRight());
     }

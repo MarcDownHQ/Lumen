@@ -897,6 +897,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         if (index >= tiles.size()) return;
         AppEntry app = tiles.get(index).app;
         String pkg = app.component.getPackageName();
+        Uri packageUri = Uri.fromParts("package", pkg, null);
         Menu.Page page = new Menu.Page(app.label, 440)
                 .add(Menu.Row.action(getString(R.string.force_close), () -> {
                     menu.close();
@@ -908,8 +909,18 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
                     startMoving();
                 }))
                 .add(Menu.Row.action(getString(R.string.app_info), () -> {
-                    if (start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null)))) menu.close();
+                    if (start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri))) menu.close();
                 }));
+        if (!app.systemApp) {
+            page.add(Menu.Row.action(getString(R.string.uninstall), () -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_DELETE, packageUri));
+                    menu.close();
+                } catch (ActivityNotFoundException | SecurityException e) {
+                    Toast.makeText(this, getString(R.string.cannot_uninstall, app.label), Toast.LENGTH_SHORT).show();
+                }
+            }));
+        }
         RectF frame = frame(index);
         int w = Math.round(menu.widthOf(page)), edge = side - px(46);
         float left = Math.max(edge, Math.min(frame.centerX() - w / 2f, width - edge - w));

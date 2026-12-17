@@ -24,6 +24,8 @@
     <string name="force_close">Force close</string>
     <string name="move">Move</string>
     <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="cannot_uninstall">Can\'t start uninstall for %1$s</string>
     <string name="closed">%1$s closed</string>
     <string name="cannot_open">%1$s can\'t be opened</string>
 

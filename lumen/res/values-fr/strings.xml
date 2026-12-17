@@ -22,6 +22,8 @@
     <string name="force_close">Forcer l\'arrêt</string>
     <string name="move">Déplacer</string>
     <string name="app_info">Infos sur l\'appli</string>
+    <string name="uninstall">Désinstaller</string>
+    <string name="cannot_uninstall">Impossible de lancer la désinstallation de %1$s</string>
     <string name="closed">Arrêt forcé de %1$s</string>
     <string name="cannot_open">Impossible d\'ouvrir %1$s</string>
 

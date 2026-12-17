@@ -4,6 +4,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
@@ -43,7 +44,9 @@ final class Apps {
             Drawable banner = bannerOf(pm, cn);
             Bitmap bmp = banner != null ? render(banner, w, h) : renderIcon(ri.loadIcon(pm), w, h);
             int accent = accent(bmp);
-            apps.add(new AppEntry(cn, String.valueOf(ri.loadLabel(pm)), bmp, accent));
+            int systemFlags = ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP;
+            boolean systemApp = (ai.applicationInfo.flags & systemFlags) != 0;
+            apps.add(new AppEntry(cn, String.valueOf(ri.loadLabel(pm)), bmp, accent, systemApp));
         }
         return apps;
     }

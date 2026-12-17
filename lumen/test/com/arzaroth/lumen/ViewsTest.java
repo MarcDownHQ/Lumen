@@ -21,7 +21,7 @@ public class ViewsTest {
     static AppEntry app(String pkg, int color) {
         Bitmap b = Bitmap.createBitmap(160, 90, Bitmap.Config.ARGB_8888);
         b.eraseColor(color);
-        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, Apps.accent(b));
+        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, Apps.accent(b), false);
     }
 
     @Test
@@ -126,7 +126,7 @@ public class ViewsTest {
         assertEquals(0xFF808080, Apps.mix(0xFF000000, 0xFFFFFFFF, 0.5f));
         assertEquals(0x40123456, Apps.withAlpha(0xFF123456, 0x40));
         assertEquals("org.example/.Main", new AppEntry(new ComponentName("org.example", "org.example.Main"), "x",
-                Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888), 0).key());
+                Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888), 0, false).key());
     }
 
     @Test

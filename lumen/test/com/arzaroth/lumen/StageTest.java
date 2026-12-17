@@ -81,13 +81,13 @@ public class StageTest {
         p.setColor(0xFF303030);
         p.setTextSize(52);
         c.drawText("KODI", 150, 108, p);
-        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, color);
+        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, color, false);
     }
 
     static AppEntry blank(String pkg) {
         Bitmap b = Bitmap.createBitmap(320, 180, Bitmap.Config.ARGB_8888);
         b.eraseColor(0xFF202020);
-        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, Apps.NEUTRAL);
+        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, Apps.NEUTRAL, false);
     }
 
     static AppEntry busy(String pkg) {
@@ -98,7 +98,7 @@ public class StageTest {
             b.setPixel(0, y, 0xFF000000);
             b.setPixel(319, y, 0xFF000000);
         }
-        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, 0xFFE91E63);
+        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, 0xFFE91E63, false);
     }
 
     /** A stage in a window: it hands built mosaics back with View.post, which waits for one. */
@@ -208,7 +208,7 @@ public class StageTest {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setColor(0xFFFFB300);
         c.drawRect(60, 10, 260, 60, p);
-        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, 0xFFFFB300);
+        return new AppEntry(new ComponentName(pkg, pkg + ".Main"), pkg, b, 0xFFFFB300, false);
     }
 
     private static float lowest(Stage s) {

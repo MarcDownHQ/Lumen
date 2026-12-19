@@ -8,9 +8,10 @@ All notable changes to Lumen are recorded here. The format follows
 
 ### Fixed
 
-- Force close used to say an app had closed even when it was still running. The renamed Force stop
-  shortcut now opens Android's confirmation on compatible TVs. If Lumen can't find the button,
-  you can select Force stop in App info.
+- Force close could say an app had closed while it was still running. Choose Force stop to open
+  Android's confirmation and press OK to stop the app. Lumen's remote keys accessibility service
+  reads App info only when you use this shortcut. If the confirmation doesn't appear, select
+  Force stop in App info.
 
 ## [1.11.0] - 2026-12-17
 

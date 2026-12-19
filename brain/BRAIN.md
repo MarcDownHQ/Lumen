@@ -53,7 +53,7 @@ docs. Don't grep the whole tree; use the indexes.
 | [boot-intro.md](features/boot-intro.md) | The first appearance after a boot. |
 | [settings.md](features/settings.md) | System settings, Lumen settings and their groups. |
 | [inputs.md](features/inputs.md) | Live TV and HDMI inputs. |
-| [remote-keys.md](features/remote-keys.md) | The remote's app buttons on Home. |
+| [remote-keys.md](features/remote-keys.md) | The remote's app buttons on Home and the Force stop shortcut. |
 | [screensaver.md](features/screensaver.md) | Lumen Clock. |
 | [updates.md](features/updates.md) | Update check, the stardust update screen, prompt-free install, relaunch. |
 | [seasonal.md](features/seasonal.md) | Spooky doot. |
@@ -77,6 +77,7 @@ docs. Don't grep the whole tree; use the indexes.
 | What must never be disabled on a TV? | [architecture/tv-scripts.md](architecture/tv-scripts.md) |
 | How does an update install without asking, and why does Lumen come back? | [features/updates.md](features/updates.md) |
 | How do I cut a release? Where is the signing key? | [architecture/distribution.md](architecture/distribution.md) |
+| How does Force stop open Android's confirmation? | [features/remote-keys.md](features/remote-keys.md#force-stop) |
 | Why do the remote's YouTube and Input buttons work on Home? | [features/remote-keys.md](features/remote-keys.md) |
 | How do tests control the time of day? | [architecture/testing.md](architecture/testing.md) |
 

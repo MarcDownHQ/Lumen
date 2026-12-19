@@ -922,12 +922,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
                     menu.close();
                     startMoving();
                 }))
-                .add(Menu.Row.action(getString(R.string.app_info), () -> {
-                    if (!start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri))) return;
-                    appInfoPackage = packageUri;
-                    appInfoOpenedAt = SystemClock.elapsedRealtime();
-                    menu.close();
-                }));
+                .add(Menu.Row.action(getString(R.string.app_info), () -> openAppInfo(packageUri)));
         if (!app.systemApp) {
             page.add(Menu.Row.action(getString(R.string.uninstall), () -> {
                 try {
@@ -943,6 +938,13 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         float left = Math.max(edge, Math.min(frame.centerX() - w / 2f, width - edge - w));
         placeMenu(Gravity.BOTTOM | Gravity.START, Math.round(left), 0, edge, Math.round(height - frame.top - scrollTarget()) + px(12));
         menu.rise(page, frame.centerX() - left);
+    }
+
+    private void openAppInfo(Uri packageUri) {
+        if (!start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri))) return;
+        appInfoPackage = packageUri;
+        appInfoOpenedAt = SystemClock.elapsedRealtime();
+        menu.close();
     }
 
     private void dropMenu(Menu.Page page) {

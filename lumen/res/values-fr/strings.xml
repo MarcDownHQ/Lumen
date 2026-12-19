@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="keys_description">Fait marcher les boutons Entrée, YouTube, Netflix et Disney+ de la télécommande avec Lumen comme écran d\'accueil.</string>
+    <string name="keys_description">Fait marcher les boutons Entrée, YouTube, Netflix et Disney+ de la télécommande avec Lumen comme écran d\'accueil. Sur demande, lit les infos sur l\'appli pour ouvrir la confirmation d\'arrêt forcé.</string>
     <string name="keys_name">Touches de télécommande Lumen</string>
     <string name="dream_name">Horloge Lumen</string>
     <string name="all_apps">TOUTES LES APPLIS</string>
@@ -24,7 +24,7 @@
     <string name="app_info">Infos sur l\'appli</string>
     <string name="uninstall">Désinstaller</string>
     <string name="cannot_uninstall">Impossible de lancer la désinstallation de %1$s</string>
-    <string name="closed">Arrêt forcé de %1$s</string>
+    <string name="cannot_open_info">Impossible d\'ouvrir les infos sur l\'appli</string>
     <string name="cannot_open">Impossible d\'ouvrir %1$s</string>
 
     <!-- Settings -->

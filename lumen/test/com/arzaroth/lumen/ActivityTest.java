@@ -383,15 +383,17 @@ public class ActivityTest {
         assertTrue(menu.isOpen());
         key(a, KeyEvent.KEYCODE_DPAD_CENTER);
         assertFalse(menu.isOpen());
-        assertEquals(first.label + " closed", org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
-        assertNull(started());
+        Intent stop = started();
+        assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, stop.getAction());
+        assertEquals("package:" + first.component.getPackageName(), stop.getDataString());
+        assertNull(org.robolectric.shadows.ShadowToast.getTextOfLatestToast());
 
         longPress(a);
         key(a, KeyEvent.KEYCODE_DPAD_DOWN);
         key(a, KeyEvent.KEYCODE_DPAD_DOWN);
         key(a, KeyEvent.KEYCODE_DPAD_CENTER);
         Intent info = started();
-        assertEquals(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, info.getAction());
+        assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, info.getAction());
         assertEquals("package:" + first.component.getPackageName(), info.getDataString());
         assertFalse(menu.isOpen());
 

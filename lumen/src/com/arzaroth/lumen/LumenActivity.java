@@ -3,7 +3,6 @@ package com.arzaroth.lumen;
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.ActivityManager;
 import android.app.ActivityOptions;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
@@ -913,16 +912,12 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         String pkg = app.component.getPackageName();
         Uri packageUri = Uri.fromParts("package", pkg, null);
         Menu.Page page = new Menu.Page(app.label, 440)
-                .add(Menu.Row.action(getString(R.string.force_close), () -> {
-                    menu.close();
-                    ((ActivityManager) getSystemService(ACTIVITY_SERVICE)).killBackgroundProcesses(pkg);
-                    Toast.makeText(this, getString(R.string.closed, app.label), Toast.LENGTH_SHORT).show();
-                }))
+                .add(Menu.Row.action(getString(R.string.force_close), () -> openAppInfo(packageUri, true)))
                 .add(Menu.Row.action(getString(R.string.move), () -> {
                     menu.close();
                     startMoving();
                 }))
-                .add(Menu.Row.action(getString(R.string.app_info), () -> openAppInfo(packageUri)));
+                .add(Menu.Row.action(getString(R.string.app_info), () -> openAppInfo(packageUri, false)));
         if (!app.systemApp) {
             page.add(Menu.Row.action(getString(R.string.uninstall), () -> {
                 try {
@@ -940,8 +935,12 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         menu.rise(page, frame.centerX() - left);
     }
 
-    private void openAppInfo(Uri packageUri) {
-        if (!start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri))) return;
+    private void openAppInfo(Uri packageUri, boolean forceStop) {
+        if (!start(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri))) {
+            Toast.makeText(this, R.string.cannot_open_info, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (forceStop) LumenKeys.requestForceStop(packageUri.getSchemeSpecificPart());
         appInfoPackage = packageUri;
         appInfoOpenedAt = SystemClock.elapsedRealtime();
         menu.close();

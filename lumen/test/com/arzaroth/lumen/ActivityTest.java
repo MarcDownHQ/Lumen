@@ -374,7 +374,7 @@ public class ActivityTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    public void aLongPressForceClosesTheAppOrShowsItsInfo() {
+    public void forceStopFallsBackToAppInfoWithoutTheService() {
         apps(3);
         LumenActivity a = launch(null).get();
         Menu menu = Robo.get(a, "menu");

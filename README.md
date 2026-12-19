@@ -42,9 +42,11 @@ the open-source [CleanYourTV](https://github.com/Gathin23/cleanyourtv) project, 
   and shows its name; all apps in a grid below that scrolls the dock up like tvOS
 - Deterministic D-pad: Up/Down move exactly one row, Up from the dock reaches the top bar, Back
   returns to the dock, Home always lands on the dock; last focus remembered across restarts
-- Long-press OK on a tile for Force close, Move and App info. For apps you installed, Uninstall
-  opens Android's confirmation dialog. Menu goes straight to Move. Use the arrows to move the
-  tile and OK to save.
+- Long-press OK on a tile for Force stop, Move and App info. Force stop opens the app's settings.
+  On compatible TVs, Lumen's remote keys accessibility service reads App info to find the selected
+  package and open Android's Force stop confirmation. You choose OK or Cancel. If App info stays
+  open, choose Force stop there. For apps you installed, Uninstall opens Android's confirmation
+  dialog. Menu goes straight to Move. Use the arrows to move the tile and OK to save.
 - The clock is alive: each digit that changes bursts into stardust that arcs out and streams into
   the next one, which lands bold with a shockwave and thins back to a hairline (wider on the tens,
   all digits and a flash on the hour); the colon beats with the seconds, a hairline fills across

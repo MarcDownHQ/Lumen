@@ -14,12 +14,15 @@
   `Habits`, a score per package that gains a point at each launch from Lumen (tiles, the Inputs
   menu, the remote's app buttons) and halves every week. The dock is re-sorted when you come back
   Home, the focus staying on its app. Rearranging switches back to Manual, keeping the order shown.
-- **Tile menu** (`openTileMenu`): long-press OK on a tile for Force close, Move and App info. It
+- **Tile menu** (`openTileMenu`): long-press OK on a tile for Force stop, Move and App info. It
   rises out of the tile, just above its highlight (see [menus.md](../architecture/menus.md)).
   The long press is timed (`hold`, and the release time), never read from key repeats: `LumenKeys`'
   key filter stops a held remote key from repeating.
-  Force close is `killBackgroundProcesses`: it ends the app's processes now that Home is in front,
-  but spares one holding a foreground service (music playing); App info has the real Force stop.
+- **Force stop** opens the same package URI as App info, then asks
+  [LumenKeys](remote-keys.md) to select Force stop once. Android handles confirmation and stopping
+  the app. If the shortcut is unavailable, the user can still select Force stop in App info.
+  Android 14 [ignores requests to kill other apps' background processes](https://developer.android.com/about/versions/14/behavior-changes-all#kill-own-background-processes).
+  Even on older versions, killing background processes never put the package in the stopped state.
 - **Uninstall** opens Android's confirmation dialog with `ACTION_DELETE` in Lumen's task.
   `Apps.load` checks the system and updated system flags so built-in apps skip this row.
   App info still opens the TV's Settings, which can [leave the page open after removal](../../README.md#things-learned-the-hard-way).

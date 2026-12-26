@@ -130,7 +130,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         super.onCreate(state);
         prefs = getSharedPreferences("lumen", MODE_PRIVATE);
         Prefs.migrate(prefs);
-        Themes.discover(getAssets());
+        Themes.load(this);
         restoreKey = prefs.getString("focus", null);
         settings = new LumenSettings(this, this, prefs);
         weather = new Weather(this, prefs, now -> {

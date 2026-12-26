@@ -12,6 +12,8 @@ final class Themes {
     private static final List<Theme> BUILT_IN = Collections.unmodifiableList(java.util.Arrays.asList(SpaceTheme.SPACE, SpaceTheme.FIREWORKS, DrawnVolcano.THEME));
     private static volatile List<Theme> all = BUILT_IN;
     private static boolean discovered;
+    private static List<Theme> bundled = BUILT_IN;
+    private static boolean loaded;
 
     private Themes() {
     }
@@ -36,7 +38,29 @@ final class Themes {
         } catch (IOException e) {
             android.util.Log.w("Lumen", "no theme packs: " + e.getMessage());
         }
+        all = bundled = Collections.unmodifiableList(found);
+    }
+
+    static synchronized void load(android.content.Context context) {
+        discover(context.getAssets());
+        if (!loaded) refresh(new ThemeStore(context));
+    }
+
+    static synchronized void refresh(ThemeStore store) {
+        List<Theme> found = new ArrayList<>(bundled);
+        for (Theme theme : store.installed()) {
+            if (byId(found, theme.id()) == null) found.add(theme);
+        }
         all = Collections.unmodifiableList(found);
+        loaded = true;
+    }
+
+    static boolean contains(String id) {
+        return byId(all, id) != null;
+    }
+
+    static boolean removable(String id) {
+        return contains(id) && byId(bundled, id) == null;
     }
 
     static List<Theme> all() {

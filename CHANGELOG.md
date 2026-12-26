@@ -6,11 +6,12 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-26
+
 ### Added
 
-- Choose Napoleon Bonaparte in Lumen settings › Theme to see his red cloak ripple in the wind
-  as snow falls over the Alps. The landscape fills the screen without a dark seam beside the
-  painting. Backdrop › Motion › Still stops both effects.
+- Choose Napoleon Bonaparte in Lumen settings › Theme to see his red cloak ripple as snow
+  blows across a widescreen view of the Alps. Choose Backdrop › Motion › Still to stop both effects.
 
 ## [1.11.1] - 2026-12-19
 
@@ -279,7 +280,8 @@ All notable changes to Lumen are recorded here. The format follows
 - `scripts/install.sh` builds and installs Lumen and makes it Home behind a guard; `scripts/restore.sh` undoes everything.
 - Per-TV debloat lists, backups, and measurement scripts.
 
-[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.11.1...HEAD
+[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.11.1...v1.12.0
 [1.11.1]: https://github.com/MarcDownHQ/Lumen/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.10.0...v1.11.0
 [1.10.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.9.0...v1.10.0

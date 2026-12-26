@@ -24,24 +24,28 @@ import java.util.Locale;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34)
 public class ThemeSourcesTest {
-    static ThemeSources catalogFiles() {
+    static ThemeSources catalogFiles(String index) {
         return new ThemeSources(url -> {
             assertTrue(url.toString().startsWith(ThemeSources.CATALOG));
-            return new FileInputStream(new File("../catalog", url.toString().substring(ThemeSources.CATALOG.length())));
+            String path = url.toString().substring(ThemeSources.CATALOG.length());
+            if (index != null && path.equals("index.json")) return new ByteArrayInputStream(index.getBytes());
+            return new FileInputStream(new File("../catalog", path));
         });
     }
 
     @Test
     public void installsTheRealCatalogPackAndSkipsItNextTime() throws Exception {
         Themes.load(Robo.context());
-        ThemeSources sources = catalogFiles();
-        ThemeSources.Entry item = sources.catalog(Locale.FRENCH).get(0);
-        assertEquals("Aurores boréales", item.name);
-        assertTrue(sources.preview(item).getWidth() > 0);
+        ThemeSources sources = catalogFiles(null);
         ThemeStore store = new ThemeStore(Robo.context());
-        assertEquals("aurora", store.install(sources.remote(item.address()), item.id));
-        assertFalse(sources.catalog(Locale.ENGLISH).stream().anyMatch(e -> e.id.equals("aurora")));
-        store.remove(item.id);
+        List<ThemeSources.Entry> entries = sources.catalog(Locale.FRENCH);
+        assertTrue(entries.stream().anyMatch(e -> e.name.equals("Aurores boréales")));
+        for (ThemeSources.Entry item : entries) {
+            assertTrue(sources.preview(item).getWidth() > 0);
+            assertEquals(item.id, store.install(sources.remote(item.address()), item.id));
+        }
+        assertTrue(sources.catalog(Locale.ENGLISH).isEmpty());
+        for (ThemeSources.Entry item : entries) store.remove(item.id);
     }
 
     @Test

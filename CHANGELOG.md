@@ -8,9 +8,8 @@ All notable changes to Lumen are recorded here. The format follows
 
 ### Added
 
-- Choose Napoleon Bonaparte in Lumen settings › Theme to see his red cloak ripple in the wind
-  as snow falls over the Alps. The landscape fills the screen without a dark seam beside the
-  painting. Backdrop › Motion › Still stops both effects.
+- Choose Napoleon Bonaparte in Lumen settings › Theme to see his red cloak ripple as snow
+  blows across a widescreen view of the Alps. Choose Backdrop › Motion › Still to stop both effects.
 
 ## [1.11.1] - 2026-12-19
 

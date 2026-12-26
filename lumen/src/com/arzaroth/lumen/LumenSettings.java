@@ -15,6 +15,8 @@ final class LumenSettings {
     interface Host {
         void applySettings();
 
+        default void browseThemes() {}
+
         void resetOrder();
 
         void openSystemSettings();
@@ -69,10 +71,10 @@ final class LumenSettings {
             names[i] = themes.get(i).name(context);
             if (themes.get(i).id().equals(chosen)) current = i;
         }
-        return Menu.Row.choice(s(R.string.theme), names, current, v -> {
+        return Menu.Row.choice(s(R.string.theme_browse), names, current, v -> {
             prefs.edit().putString(Prefs.THEME, themes.get(v).id()).apply();
             host.applySettings();
-        });
+        }).onOk(host::browseThemes);
     }
 
     /** What every theme shares, then the current theme's own settings. */

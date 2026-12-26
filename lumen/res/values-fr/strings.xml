@@ -107,4 +107,22 @@
     <string name="sky_rotation">Rotation du ciel</string>
     <string name="nebula">Nébuleuse</string>
     <string name="real_sky">Ciel réel</string>
+    <string name="theme_browse">Parcourir les thèmes</string>
+    <string name="theme_library">Mes thèmes</string>
+    <string name="theme_preview">Aperçu</string>
+    <string name="theme_active">Thème actuel</string>
+    <string name="theme_apply">Appliquer</string>
+    <string name="theme_community">Thèmes de la communauté</string>
+    <string name="theme_url">Ajouter par URL</string>
+    <string name="theme_folder">Importer un dossier</string>
+    <string name="theme_remove">Supprimer le thème</string>
+    <string name="theme_forget">Supprimer %1$s de ce téléviseur ?</string>
+    <string name="theme_reset">Supprimer %1$s et revenir à Espace ?</string>
+    <string name="theme_loading">Chargement du catalogue…</string>
+    <string name="theme_empty">Tous les thèmes disponibles sont installés.</string>
+    <string name="theme_download">Télécharger et prévisualiser</string>
+    <string name="theme_no_picker">Sélection indisponible. Utilisez Ajouter par URL.</string>
+    <string name="theme_working">Mise à jour des thèmes…</string>
+    <string name="theme_duplicate">Cet identifiant existe déjà. Supprimez d’abord le thème personnalisé correspondant.</string>
+    <string name="theme_failed">Chargement impossible. Vérifiez le lien HTTPS ou les fichiers du thème et réessayez.</string>
 </resources>

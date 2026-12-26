@@ -1,0 +1,16 @@
+{
+  "id": "aurora",
+  "name": "Northern Lights",
+  "names": {"fr": "Aurores boréales"},
+  "image": "fjord.jpg",
+  "palette": {
+    "hot": "#DBFFF8", "warm": "#56E8BC",
+    "dust": ["#C0FFEE", "#53CBCD"],
+    "motes": ["#9DF7D2", "#2AB1A7", "#70BFFF"],
+    "glow": "#2CBDA0", "scrim": "#031726", "calm": "#91EDCF"
+  },
+  "layers": [
+    {"type": "stars", "above": 0.52, "count": 100},
+    {"type": "snow", "period": 12, "count": 44}
+  ]
+}

@@ -24,7 +24,8 @@ the open-source [CleanYourTV](https://github.com/Gathin23/cleanyourtv) project, 
   rate, east to west, with twinkling stars, a meteor
   shower from a per-app radiant, a passing satellite and an airglow chosen to contrast with the logo.
 - Themes: Space (that night sky), Fireworks (the same sky, the logo dancing under rockets and
-  shells) and Volcano (an erupting volcano under the stars, its lava flickering and sparks rising).
+  shells), Volcano (flickering lava and rising sparks), Volcano (drawn) and Napoleon Bonaparte
+  (wind catches the red cloak as snow blows across the Alps).
   A theme can be a pack, a picture and a `theme.json` of animated layers, no code needed
   ([brain/architecture/themes.md](brain/architecture/themes.md))
 - Greeting, thin Outfit clock and date; frosted pills for Inputs (glass dropdown: Live TV + HDMI

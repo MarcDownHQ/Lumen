@@ -38,6 +38,7 @@ kept by id (`theme` in the preferences).
 | Space | built in | `Cosmos` ([cosmos.md](cosmos.md)) | Meteors, Sky rotation, Nebula, Real sky | `Palette.SPACE` |
 | Fireworks | built in | `Cosmos`, with the fireworks choreography | as Space | `Palette.SPACE` |
 | Volcano (drawn) | painted pack (`DrawnVolcano`) | `PictureBackdrop`, picture by `VolcanoPainter` | none | embers |
+| Napoleon Bonaparte | pack (`assets/themes/napoleon`) | `PictureBackdrop`, wind in the cloak and falling snow | none | ivory and gold |
 | Volcano | pack (`assets/themes/volcano`) | `PictureBackdrop` | none | embers |
 
 Space and Fireworks are one class, `SpaceTheme`, in two instances. Space's options keep their old
@@ -81,6 +82,14 @@ layers bring it to life.
   twinkle.
 - `sparks`: thrown from `from` in a fan between the `angle`s (degrees, -90 straight up), cooling
   through `colors`; `rate` per second, scaled by each app's vigour. Eruptions throw a burst.
+- `portrait` frames a vertical painting on the left of a 16:9 canvas. `Portrait.frame` shades the
+  clock and dock areas and fills the logo area with a dim detail from the painting. It runs once
+  when the picture loads. Anchors and layer positions refer to the framed picture.
+- `cloth` ripples a patch of the picture around `center`, fading to zero displacement at the
+  elliptical boundary given by `radius`. Both pairs are fractions of picture width and height.
+  `amplitude` is a fraction of the patch's shorter side. Each patch has its own mesh.
+- `snow` sends `count` flakes across the screen independently of local weather. Snow and cloth
+  both loop every `period` seconds (six by default) and stop with Motion set to Still.
 - `palette` and every layer are optional; a missing colour falls back to Space's.
 
 Packs ship inside the APK for now; the next step is loading them from files, then the store.
@@ -128,5 +137,6 @@ method per part (a lit density field for the smoke, a relief for the cone, trace
 
 - `lumen/src/com/arzaroth/lumen/Theme.java`, `Option.java`, `Backdrop.java`, `Palette.java`, `Themes.java`, `SpaceTheme.java`, `Pack.java`, `PackTheme.java`, `PictureBackdrop.java`, `Precipitation.java`, `Noise.java`, `Prefs.java` (`migrate`), `Stage.java` (`setTheme`, `setOption`), `LumenSettings.java` (`themeChoice`, `backdrop`)
 - `lumen/src/com/arzaroth/lumen/VolcanoPainter.java`, `DrawnVolcano.java`
-- `lumen/assets/themes/volcano/`
+- `lumen/src/com/arzaroth/lumen/Portrait.java`, `Cloth.java`
+- `lumen/assets/themes/volcano/`, `lumen/assets/themes/napoleon/`
 - `lumen/test/com/arzaroth/lumen/ThemesTest.java`, `PackTest.java`, `PictureBackdropTest.java`, `VolcanoPainterTest.java`, `StageTest.java` (`Plain`)

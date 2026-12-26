@@ -32,5 +32,5 @@ Android 13+ gives each app its own: `adb shell cmd locale set-app-locales com.ar
 
 - `lumen/res/values/strings.xml`, `lumen/res/values-fr/strings.xml`, `lumen/AndroidManifest.xml`
 - `lumen/src/com/arzaroth/lumen/LumenSettings.java`, `LumenActivity.java`, `Inputs.java`, `Menu.java` (`widthOf`), `Ascent.java`, `Theme.java`, `SpaceTheme.java`, `Option.java`, `Pack.java` (`name(Locale)`), `PackTheme.java`, `DrawnVolcano.java`
-- `lumen/assets/themes/volcano/theme.json`
+- `lumen/assets/themes/volcano/theme.json`, `lumen/assets/themes/napoleon/theme.json`
 - `lumen/test/com/arzaroth/lumen/LanguagesTest.java`, `MenuTest.java` (`aPageWidensToFitItsLongestRow`), `PackTest.java`

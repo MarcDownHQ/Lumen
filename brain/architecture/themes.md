@@ -82,9 +82,10 @@ layers bring it to life.
   twinkle.
 - `sparks`: thrown from `from` in a fan between the `angle`s (degrees, -90 straight up), cooling
   through `colors`; `rate` per second, scaled by each app's vigour. Eruptions throw a burst.
-- `portrait` frames a vertical painting on the left of a 16:9 canvas. `Portrait.frame` shades the
-  clock and dock areas and fills the logo area with a dim detail from the painting. It runs once
-  when the picture loads. Anchors and layer positions refer to the framed picture.
+- `portrait` places the pack's vertical painting on the left of a widescreen `background` image.
+  `Portrait.frame` blends the painting's top and right edges into the landscape and shades the
+  areas behind the clock and app name. This runs once when the picture loads. Anchors and layer
+  positions refer to the combined picture.
 - `cloth` ripples a patch of the picture around `center`, fading to zero displacement at the
   elliptical boundary given by `radius`. Both pairs are fractions of picture width and height.
   `amplitude` is a fraction of the patch's shorter side. Each patch has its own mesh.

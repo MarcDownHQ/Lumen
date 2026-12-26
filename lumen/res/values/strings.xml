@@ -111,4 +111,22 @@
     <string name="sky_rotation">Sky rotation</string>
     <string name="nebula">Nebula</string>
     <string name="real_sky">Real sky</string>
+    <string name="theme_browse">Browse themes</string>
+    <string name="theme_library">My themes</string>
+    <string name="theme_preview">Preview</string>
+    <string name="theme_active">Current theme</string>
+    <string name="theme_apply">Apply</string>
+    <string name="theme_community">Community themes</string>
+    <string name="theme_url">Add from URL</string>
+    <string name="theme_folder">Import a folder</string>
+    <string name="theme_remove">Remove theme</string>
+    <string name="theme_forget">Remove %1$s from this TV?</string>
+    <string name="theme_reset">Remove %1$s and return to Space?</string>
+    <string name="theme_loading">Loading the catalog…</string>
+    <string name="theme_empty">All available themes are installed.</string>
+    <string name="theme_download">Download and preview</string>
+    <string name="theme_no_picker">No folder picker. Use Add from URL.</string>
+    <string name="theme_working">Updating your themes…</string>
+    <string name="theme_duplicate">That theme ID is already in use. Remove the existing custom theme first.</string>
+    <string name="theme_failed">Couldn’t load the theme. Check the HTTPS link or the theme files and try again.</string>
 </resources>

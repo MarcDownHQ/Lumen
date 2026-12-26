@@ -55,7 +55,7 @@ public class LanguagesTest implements LumenSettings.Host {
         assertEquals("Paramètres système", root.rows.get(0).label);
         Menu.Page lumen = root.rows.get(1).sub.get();
         assertEquals("Paramètres de Lumen", lumen.title);
-        assertEquals("Thème", lumen.rows.get(0).label);
+        assertEquals("Parcourir les thèmes", lumen.rows.get(0).label);
         assertEquals("Espace", lumen.rows.get(0).values[0]);
         Menu.Page backdrop = lumen.rows.get(1).sub.get();
         assertEquals("Arrière-plan", backdrop.title);

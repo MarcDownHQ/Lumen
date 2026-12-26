@@ -70,6 +70,7 @@ final class PictureBackdrop implements Backdrop {
     /** How long one take of the smoke leads, rising and growing from its origin, and how long the next takes to fade in over it, in seconds. */
     private static final float SMOKE_T = 14f, SMOKE_OVERLAP = 3f;
 
+    private static final java.util.concurrent.Executor BAKER = java.util.concurrent.Executors.newSingleThreadExecutor();
     private final Pack pack;
     private final float s;
     private final Pack.Layer glowLayer, starLayer, sparkLayer;
@@ -156,10 +157,13 @@ final class PictureBackdrop implements Backdrop {
         height = h;
         if (baking) return;
         baking = true;
-        new Thread(() -> {
-            scene = bake(w, h);
-            baking = false;
-        }, "lumen-picture").start();
+        BAKER.execute(() -> {
+            try {
+                scene = bake(w, h);
+            } finally {
+                baking = false;
+            }
+        });
     }
 
     private Bitmap readBitmap(String name, boolean mutable) {

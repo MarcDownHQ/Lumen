@@ -6,6 +6,12 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Press OK on Lumen settings › Browse themes to preview a theme on Home, apply it or remove a
+  downloaded pack. Import your own folder or HTTPS link, or download Northern Lights from
+  Community themes.
+
 ## [1.12.0] - 2026-12-26
 
 ### Added

@@ -4,7 +4,8 @@ The Settings pill opens a dropdown ([../architecture/menus.md](../architecture/m
 
 - **System settings**: the TV's own settings.
 - **Lumen settings**, applied at once and remembered:
-  - Theme: the whole look of Lumen ([../architecture/themes.md](../architecture/themes.md)).
+  - Browse themes. Left and Right on this row switch immediately. OK opens the [theme browser](../architecture/themes.md#theme-browser)
+    with temporary previews, Apply, Community themes, Add from URL, Import a folder and removal.
   - Backdrop: Animations, Motion, Parallax and Weather for every theme, then the current theme's
     own options (Space and Fireworks: Meteors, Sky rotation, Nebula, Real sky).
   - Home screen: Logo, Greeting, Clock, Order (Manual or Most used), Reset tile order.

@@ -91,6 +91,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
     private boolean moving, longFired, firstLayout = true;
     private SharedPreferences prefs;
     private LumenSettings settings;
+    private ThemeBrowser browser;
     private Weather weather;
     private String temperature;
     private Ascent ascent;
@@ -130,7 +131,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         super.onCreate(state);
         prefs = getSharedPreferences("lumen", MODE_PRIVATE);
         Prefs.migrate(prefs);
-        Themes.discover(getAssets());
+        Themes.load(this);
         restoreKey = prefs.getString("focus", null);
         settings = new LumenSettings(this, this, prefs);
         weather = new Weather(this, prefs, now -> {
@@ -140,6 +141,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         });
         measure();
         buildViews();
+        browser = new ThemeBrowser(this, prefs, new ThemeSources(ThemeSources::https));
         applySettings();
 
         IntentFilter pkg = new IntentFilter();
@@ -181,6 +183,7 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
             netCallback = null;
         }
         if (moving) stopMoving();
+        browser.stop();
         if (menu.isOpen()) menu.close();
         super.onStop();
     }
@@ -240,7 +243,10 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
 
     @Override
     public void applySettings() {
-        Theme theme = Themes.byId(prefs.getString(Prefs.THEME, ""));
+        wear(Themes.byId(prefs.getString(Prefs.THEME, "")));
+    }
+
+    void wear(Theme theme) {
         stage.setTheme(theme);
         clock.setPalette(theme.palette());
         ascent.setPalette(theme.palette());
@@ -946,7 +952,20 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
         menu.close();
     }
 
-    private void dropMenu(Menu.Page page) {
+    @Override
+    public void browseThemes() {
+        browser.open();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == ThemeBrowser.FOLDER) {
+            browser.folder(resultCode == RESULT_OK && data != null ? data.getData() : null);
+        }
+    }
+
+    void dropMenu(Menu.Page page) {
         placeMenu(Gravity.TOP | Gravity.END, 0, px(76 + 60 + 18), side, 0);
         menu.open(page);
     }

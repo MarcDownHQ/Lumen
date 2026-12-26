@@ -180,6 +180,25 @@ public class PictureBackdropTest {
     }
 
     @Test
+    public void portraitEdgesBlendIntoTheLandscapeWithoutADarkBand() {
+        Bitmap portrait = Bitmap.createBitmap(320, 400, Bitmap.Config.ARGB_8888);
+        portrait.eraseColor(Color.RED);
+        Bitmap landscape = Bitmap.createBitmap(560, 315, Bitmap.Config.ARGB_8888);
+        landscape.eraseColor(Color.BLUE);
+        Bitmap frame = Portrait.frame(portrait, landscape);
+
+        assertEquals(Color.RED, frame.getPixel(235, 152));
+        assertEquals(Color.BLUE, frame.getPixel(200, 57));
+        assertEquals(Color.BLUE, frame.getPixel(319, 170));
+        assertEquals(Color.BLUE, frame.getPixel(320, 170));
+        for (int x = 256; x <= 320; x++) {
+            int color = frame.getPixel(x, 170);
+            assertEquals(255, Color.red(color) + Color.blue(color), 1);
+            assertTrue(Math.abs(Color.red(color) - Color.red(frame.getPixel(x - 1, 170))) < 10);
+        }
+    }
+
+    @Test
     public void napoleonLoopsTheCloakAndSnowAndHonoursStill() throws Exception {
         Themes.discover(Robo.context().getAssets());
         Theme theme = Themes.byId("napoleon");

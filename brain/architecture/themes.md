@@ -31,7 +31,7 @@ Lumen saves its ID in the `theme` preference.
   to the old backdrop) and shows the current app again; `LumenActivity.applySettings` then sends
   every setting to it.
 
-## Themes so far
+## Themes included in the APK
 
 | Theme | Kind | Backdrop | Options | Palette |
 |---|---|---|---|---|
@@ -108,7 +108,8 @@ its image files on that host. It does not store the URL.
 `ThemeFiles` bounds the JSON, layer inputs, filenames and decoded images. `ThemeStore` stages
 the files under `files/themes/.install`, then renames the complete folder to its ID and refreshes
 the registry. Removal first renames the folder out of view. A pack cannot replace an existing ID.
-See [the author guide](../../catalog/README.md) for the file format and installation steps.
+[Northern Lights](../../catalog/aurora/theme.json) is a downloadable pack with twinkling stars
+and falling snow. See [the author guide](../../catalog/README.md) for the file format and installation steps.
 
 ### Painted packs
 
@@ -150,6 +151,8 @@ method per part (a lit density field for the smoke, a relief for the cone, trace
 
 ## Sources
 
+- `lumen/src/com/arzaroth/lumen/ThemeBrowser.java`, `ThemeSources.java`, `ThemeFiles.java`, `ThemeStore.java`, `LumenActivity.java` (`wear`, `onActivityResult`)
+- `lumen/test/com/arzaroth/lumen/ThemeBrowserTest.java`, `ThemeSourcesTest.java`, `ThemeFilesTest.java`, `ThemeStoreTest.java`
 - `lumen/src/com/arzaroth/lumen/Theme.java`, `Option.java`, `Backdrop.java`, `Palette.java`, `Themes.java`, `SpaceTheme.java`, `Pack.java`, `PackTheme.java`, `PictureBackdrop.java`, `Precipitation.java`, `Noise.java`, `Prefs.java` (`migrate`), `Stage.java` (`setTheme`, `setOption`), `LumenSettings.java` (`themeChoice`, `backdrop`)
 - `lumen/src/com/arzaroth/lumen/VolcanoPainter.java`, `DrawnVolcano.java`
 - `lumen/src/com/arzaroth/lumen/Portrait.java`, `Cloth.java`

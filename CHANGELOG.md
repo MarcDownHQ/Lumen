@@ -6,11 +6,15 @@ All notable changes to Lumen are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-26
+
 ### Added
 
-- Press OK on Lumen settings › Browse themes to preview a theme on Home, apply it or remove a
-  downloaded pack. Import your own folder or HTTPS link, or download Northern Lights from
-  Community themes.
+- Press OK on Lumen settings › Browse themes to preview a theme on Home. Choose Apply to keep it
+  or press Back to restore your previous theme.
+- Add your own theme from a direct HTTPS link or a folder on the TV. You can use it without
+  submitting it to the community catalog.
+- Download Northern Lights from Community themes. Remove a downloaded theme at any time.
 
 ## [1.12.0] - 2026-12-26
 
@@ -286,7 +290,8 @@ All notable changes to Lumen are recorded here. The format follows
 - `scripts/install.sh` builds and installs Lumen and makes it Home behind a guard; `scripts/restore.sh` undoes everything.
 - Per-TV debloat lists, backups, and measurement scripts.
 
-[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/MarcDownHQ/Lumen/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.11.1...v1.12.0
 [1.11.1]: https://github.com/MarcDownHQ/Lumen/compare/v1.11.0...v1.11.1
 [1.11.0]: https://github.com/MarcDownHQ/Lumen/compare/v1.10.0...v1.11.0

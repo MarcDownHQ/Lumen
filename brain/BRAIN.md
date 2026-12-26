@@ -70,7 +70,8 @@ docs. Don't grep the whole tree; use the indexes.
 | Why do explosion rays never brake to a stop? | [architecture/stage.md](architecture/stage.md) |
 | How is the real sky computed, and how accurate is it? | [architecture/cosmos.md](architecture/cosmos.md) |
 | Where does Lumen get its location and the weather? | [features/sky.md](features/sky.md) |
-| How do I write a theme? | [architecture/themes.md](architecture/themes.md) |
+| How do I write a theme? | [Pack author guide](../catalog/README.md), [layer reference](architecture/themes.md#packs) |
+| How do I install a theme from a URL or folder? | [Using a pack on the TV](../catalog/README.md#use-it-on-your-tv), [theme browser](architecture/themes.md#theme-browser) |
 | How do I add a setting? | [features/settings.md](features/settings.md), [architecture/menus.md](architecture/menus.md) |
 | How do I translate Lumen or add a language? | [features/languages.md](features/languages.md) |
 | Why can't Lumen just be set as Home? | [architecture/tv-scripts.md](architecture/tv-scripts.md) |

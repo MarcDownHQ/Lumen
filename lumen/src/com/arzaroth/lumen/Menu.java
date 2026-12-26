@@ -4,6 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -57,6 +58,10 @@ final class Menu extends View {
             return new Row(label, null, null, values, Math.max(0, Math.min(values.length - 1, value)), onChoice, true);
         }
 
+        Row onOk(Runnable action) {
+            return new Row(label, action, sub, values, value, onChoice, enabled);
+        }
+
         static Row note(String label) {
             return new Row(label, null, null, null, 0, null, false);
         }
@@ -70,6 +75,8 @@ final class Menu extends View {
         final String[] buttons;
         final Runnable[] answers;
         int selected;
+        Bitmap preview;
+        int[] swatches;
 
         Page(String title, float width) {
             this(title, width, null, null, null, 0);
@@ -113,6 +120,7 @@ final class Menu extends View {
     private StaticLayout messageLayout;
     private float open, slide, origin;
     private boolean shown, rising;
+    private Runnable dismiss;
     private ValueAnimator anim, pageAnim;
 
     Menu(Context c, float s) {
@@ -165,7 +173,18 @@ final class Menu extends View {
         show(root);
     }
 
+    void onDismiss(Runnable action) {
+        dismiss = action;
+    }
+
+    private void dismissed() {
+        Runnable action = dismiss;
+        dismiss = null;
+        if (action != null) action.run();
+    }
+
     private void show(Page root) {
+        dismissed();
         stack.clear();
         stack.add(root);
         pageChanged(0);
@@ -173,6 +192,7 @@ final class Menu extends View {
     }
 
     void close() {
+        dismissed();
         toggle(false);
     }
 
@@ -335,10 +355,10 @@ final class Menu extends View {
         if (!r.enabled) return;
         if (r.sub != null) {
             push(r.sub.get());
-        } else if (r.values != null) {
-            side(1);
         } else if (r.action != null) {
             r.action.run();
+        } else if (r.values != null) {
+            side(1);
         }
     }
 
@@ -359,6 +379,7 @@ final class Menu extends View {
             h = headerH + pad + messageLayout.getHeight() + 28 * s + rowH + pad;
         } else {
             h = headerH + pad + Math.max(1, p.rows.size()) * rowH + pad;
+            if (p.preview != null) h += pictureHeight(w) + pad;
         }
         setMeasuredDimension(w, Math.round(h));
         setPivotX(rising ? origin : w);
@@ -415,7 +436,24 @@ final class Menu extends View {
         canvas.restoreToCount(save);
     }
 
+    private float pictureHeight(float w) {
+        return (w - 2 * pad) * 9 / 16;
+    }
+
     private void drawRows(Canvas canvas, Page p, float w, int alpha) {
+        if (p.swatches != null) {
+            for (int i = 0; i < p.swatches.length; i++) {
+                text.setColor(withAlpha(p.swatches[i], alpha));
+                canvas.drawCircle(w - pad - inset - (10 + i * 27) * s, headerH * 0.65f, 9 * s, text);
+            }
+        }
+        if (p.preview != null) {
+            float height = pictureHeight(w);
+            rect.set(pad, headerH + pad, w - pad, headerH + pad + height);
+            button.setAlpha(alpha);
+            canvas.drawBitmap(p.preview, null, rect, button);
+            canvas.translate(0, height + pad);
+        }
         if (p.rows.isEmpty()) {
             text.setColor(withAlpha(0x80FFFFFF, alpha));
             canvas.drawText(getContext().getString(R.string.nothing_here), pad + inset, baseline(text, headerH + pad, rowH), text);

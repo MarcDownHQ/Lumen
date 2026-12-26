@@ -20,7 +20,9 @@ One `Menu` view, placed by `LumenActivity` before each opening:
   values, value, onChoice)` (cycles), `Row.note(label)` (disabled text).
 - Up/Down (`move`) skip notes and roll over from the last row to the first and back.
 - Right acts as OK (`right`), Left as Back (`left`); on a choice or a question they change the value
-  or move between the buttons.
+  or move between the buttons. A choice can set `onOk` to open the theme browser or start a download.
+- A browser page can show palette swatches in the header or preview artwork above the rows.
+  The menu calls its dismissal handler on close or when another root replaces it.
 
 ## Width
 

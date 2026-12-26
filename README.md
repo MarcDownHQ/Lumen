@@ -26,12 +26,13 @@ the open-source [CleanYourTV](https://github.com/Gathin23/cleanyourtv) project, 
 - Themes: Space (that night sky), Fireworks (the same sky, the logo dancing under rockets and
   shells), Volcano (flickering lava and rising sparks), Volcano (drawn) and Napoleon Bonaparte
   (wind catches the red cloak as snow blows across the Alps).
-  A theme can be a pack, a picture and a `theme.json` of animated layers, no code needed
-  ([brain/architecture/themes.md](brain/architecture/themes.md))
+  Press OK on **Lumen settings › Browse themes** to preview themes on Home. Download a community
+  theme, import a folder or [add your own theme by URL](catalog/README.md) without a catalog submission.
+  Choose Apply to keep the preview or Back to return to your current theme.
 - Greeting, thin Outfit clock and date; frosted pills for Inputs (glass dropdown: Live TV + HDMI
   inputs via the TV input framework), network (Wi-Fi name or Ethernet) and Settings
 - Settings dropdown: the TV's System settings, or Lumen settings (applied at once and remembered),
-  grouped into Theme, Backdrop (animations, motion, parallax, weather, then the theme's own
+  grouped into Browse themes, Backdrop (animations, motion, parallax, weather, then the theme's own
   settings such as meteors, sky rotation, nebula and the real sky), Home screen (3D or flat
   logo, greeting, clock format, tile order reset), Remote (the remote's buttons on Home, YouTube or
   SmartTube), Boot intro and Advanced (seasonal events, updates, version). Advanced settings ›

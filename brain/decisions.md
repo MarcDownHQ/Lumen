@@ -80,10 +80,10 @@ which a cross-fade hides, for half the CPU).
 ## 0009 Themes as interfaces, for code and for packs
 
 **Decision.** Lumen's look is a `Theme` with a `Backdrop`; built-in themes are code implementing
-them, community themes will be both declarative packs (JSON and images on a generic engine, safe to
-download) and code plugins (separate APKs, behind an explicit switch).
+them. Community downloads and direct imports are declarative packs of JSON and images.
+Personal URLs need no catalog approval. Code plugins remain a separate proposal requiring opt-in.
 
-**Why.** Packs make a store safe for anyone; plugins keep room for what an engine cannot express.
+**Why.** Packs let people share themes without running downloaded code inside Home.
 Moving Space onto the interfaces first, unchanged, proves the seam before anything new depends on it.
 
 ## 0010 Bitmap meshes before Android 10

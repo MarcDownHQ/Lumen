@@ -1,8 +1,8 @@
 # Themes
 
 A theme is the whole look of Lumen: what is drawn behind the logo, how the logo dances, the light
-every effect is made of, and the settings that belong to it. Lumen settings › Theme picks one; it is
-kept by id (`theme` in the preferences).
+every effect is made of, and the settings that belong to it. Choose one in Lumen settings › Browse themes.
+Lumen saves its ID in the `theme` preference.
 
 ## The interfaces
 
@@ -25,7 +25,7 @@ kept by id (`theme` in the preferences).
   mosaic builder with the backdrop; `applySettings` hands it to the clock and the update; the
   screensaver reads the theme from the preferences.
 - `Themes`: the registry. The built-in themes come first, Space being the default; `discover`
-  adds every pack found under `assets/themes/` (called once at start, and by the screensaver).
+  adds packs from `assets/themes/`. Home and the screensaver call `load` to include installed packs.
   `byId` falls back to Space, so a pack that disappears never leaves Home bare.
 - `Stage.setTheme` swaps the backdrop and the choreography, drops every cached app look (they belong
   to the old backdrop) and shows the current app again; `LumenActivity.applySettings` then sends
@@ -93,7 +93,22 @@ layers bring it to life.
   both loop every `period` seconds (six by default) and stop with Motion set to Still.
 - `palette` and every layer are optional; a missing colour falls back to Space's.
 
-Packs ship inside the APK for now; the next step is loading them from files, then the store.
+### Theme browser
+
+`ThemeBrowser` shows palette swatches and previews each choice on the actual Home stage after
+a short pause. Apply saves the ID. Closing the menu restores the saved choice. Each theme swap
+gets a separate mosaic cache so a late logo build cannot supply another backdrop’s look.
+`PictureBackdrop` builds pictures one at a time.
+
+`ThemeSources` reads a directory chosen through Android’s document picker, a direct HTTPS manifest
+URL or the [catalog](../../catalog/index.json) on master. Catalog entries have a preview JPEG and
+a folder matching the ID. A direct URL bypasses the catalog. Lumen opens only the manifest and
+its image files on that host. It does not store the URL.
+
+`ThemeFiles` bounds the JSON, layer inputs, filenames and decoded images. `ThemeStore` stages
+the files under `files/themes/.install`, then renames the complete folder to its ID and refreshes
+the registry. Removal first renames the folder out of view. A pack cannot replace an existing ID.
+See [the author guide](../../catalog/README.md) for the file format and installation steps.
 
 ### Painted packs
 
@@ -122,10 +137,9 @@ costs what the photographic one does (11.9 ms of GPU median against 11.8).
 2. Every other surface themed through `Palette`. (Done.)
 3. Each theme its own settings and choreography; nothing theme-specific left in `Backdrop` or in
    Lumen settings. (Done.)
-4. Packs: a picture and a JSON file on `PictureBackdrop`. (Done, shipped in the assets.) Next:
-   loading them from storage, more layer types (drifting mist, moving clouds).
-5. Code plugins: a theme from a separate APK, behind an explicit switch, since its code runs inside
-   Home. Then a theme store.
+4. Picture packs, local import, direct links and a downloadable community catalog. (Done.)
+5. Possible additions include mist and clouds. Code plugins would require an explicit switch
+   because their code would run inside Home.
 
 Every theme must fit the GPU budget ([gpu-budget.md](gpu-budget.md)).
 

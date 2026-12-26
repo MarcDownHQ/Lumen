@@ -240,7 +240,10 @@ public final class LumenActivity extends Activity implements LumenSettings.Host 
 
     @Override
     public void applySettings() {
-        Theme theme = Themes.byId(prefs.getString(Prefs.THEME, ""));
+        wear(Themes.byId(prefs.getString(Prefs.THEME, "")));
+    }
+
+    void wear(Theme theme) {
         stage.setTheme(theme);
         clock.setPalette(theme.palette());
         ascent.setPalette(theme.palette());

@@ -162,9 +162,11 @@ final class PictureBackdrop implements Backdrop {
         }, "lumen-picture").start();
     }
 
-    private Bitmap readBitmap(String name) {
+    private Bitmap readBitmap(String name, boolean mutable) {
         try (InputStream in = pack.files.open(name)) {
-            return BitmapFactory.decodeStream(in);
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inMutable = mutable;
+            return BitmapFactory.decodeStream(in, null, options);
         } catch (IOException e) {
             return null;
         }
@@ -179,10 +181,14 @@ final class PictureBackdrop implements Backdrop {
             painting = pack.painter.paint(Math.round(w + 2 * mx), Math.round(h + 2 * my));
             image = painting.picture;
         } else {
-            image = readBitmap(pack.image);
+            Pack.Layer portrait = layer("portrait");
+            image = readBitmap(pack.image, portrait != null);
+            if (image != null && portrait != null) {
+                Bitmap landscape = readBitmap(portrait.spec.optString("background"), true);
+                if (landscape != null) image = Portrait.frame(image, landscape);
+            }
         }
         if (image == null) return null;
-        if (layer("portrait") != null) image = Portrait.frame(image);
         int iw = image.getWidth(), ih = image.getHeight();
         float ax = pack.to[0] * w, ay = pack.to[1] * h, fx = pack.from[0], fy = pack.from[1];
         float k = (w + 2 * mx) / iw;

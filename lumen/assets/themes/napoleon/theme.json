@@ -13,7 +13,7 @@
     "calm": "#EBC581"
   },
   "layers": [
-    {"type": "portrait"},
+    {"type": "portrait", "background": "pass.jpg"},
     {"type": "cloth", "center": [0.435, 0.518], "radius": [0.075, 0.132], "amplitude": 0.065},
     {"type": "cloth", "center": [0.14, 0.31], "radius": [0.078, 0.074], "amplitude": 0.09},
     {"type": "snow", "count": 140}

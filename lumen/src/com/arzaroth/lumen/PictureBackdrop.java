@@ -15,7 +15,9 @@ import android.graphics.Shader;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -43,6 +45,7 @@ final class PictureBackdrop implements Backdrop {
         final float k, left, top, glowX, glowY;
         final float[] starX, starY, starB, starPhase;
         Pack.Painting painting;
+        final List<Cloth> cloth = new ArrayList<>();
         float[][] flowX = new float[0][], flowY = new float[0][], flowAt = new float[0][];
         float[] flowHeat = new float[0];
 
@@ -70,6 +73,8 @@ final class PictureBackdrop implements Backdrop {
     private final Pack pack;
     private final float s;
     private final Pack.Layer glowLayer, starLayer, sparkLayer;
+    private final int flakes;
+    private final float snowfallPeriod;
     private final Random rnd = new Random();
     private final float[] px = new float[SPARKS], py = new float[SPARKS], vx = new float[SPARKS], vy = new float[SPARKS];
     private final float[] age = new float[SPARKS], life = new float[SPARKS], size = new float[SPARKS];
@@ -97,6 +102,9 @@ final class PictureBackdrop implements Backdrop {
         glowLayer = layer("glow");
         starLayer = layer("stars");
         sparkLayer = layer("sparks");
+        Pack.Layer snow = layer("snow");
+        flakes = snow == null ? 0 : Math.round(snow.num("count", 120));
+        snowfallPeriod = snow == null ? 0 : Math.max(0.5f, snow.num("period", 6f));
         sparkColors = sparkLayer != null ? sparkLayer.colors("colors", 0xFFFFA040) : new int[] {0xFFFFA040};
         PorterDuffXfermode add = new PorterDuffXfermode(PorterDuff.Mode.ADD);
         glowPaint.setXfermode(add);
@@ -170,6 +178,7 @@ final class PictureBackdrop implements Backdrop {
             }
         }
         if (image == null) return null;
+        if (layer("portrait") != null) image = Portrait.frame(image);
         int iw = image.getWidth(), ih = image.getHeight();
         float ax = pack.to[0] * w, ay = pack.to[1] * h, fx = pack.from[0], fy = pack.from[1];
         float k = (w + 2 * mx) / iw;
@@ -177,8 +186,11 @@ final class PictureBackdrop implements Backdrop {
         if (fx < 1) k = Math.max(k, (w - ax + mx) / ((1 - fx) * iw));
         if (fy > 0) k = Math.max(k, (ay + my) / (fy * ih));
         float left = ax - fx * iw * k, top = ay - fy * ih * k;
-        int[] pixels = new int[iw * ih];
-        image.getPixels(pixels, 0, iw, 0, 0, iw, ih);
+        int[] pixels = null;
+        if (glowLayer != null || starLayer != null) {
+            pixels = new int[iw * ih];
+            image.getPixels(pixels, 0, iw, 0, 0, iw, ih);
+        }
 
         Bitmap glow = null;
         float glowX = 0, glowY = 0;
@@ -272,6 +284,9 @@ final class PictureBackdrop implements Backdrop {
         }
         Scene scene = new Scene(image, glow, k, left, top, glowX, glowY, sx, sy, sb, phase);
         scene.painting = painting;
+        for (Pack.Layer layer : pack.layers) {
+            if (layer.type.equals("cloth")) scene.cloth.add(new Cloth(image, layer));
+        }
         if (painting != null && !painting.flows.isEmpty()) {
             int f = painting.flows.size();
             scene.flowX = new float[f][];
@@ -432,6 +447,12 @@ final class PictureBackdrop implements Backdrop {
         picture.getShader().setLocalMatrix(matrix);
         picture.setAlpha(Math.round(255 * fade));
         c.drawRect(0, 0, width, height, picture);
+        if (!still && !sc.cloth.isEmpty()) {
+            c.save();
+            c.concat(matrix);
+            for (int i = 0; i < sc.cloth.size(); i++) sc.cloth.get(i).draw(c, clock, fade);
+            c.restore();
+        }
         if (sc.glow != null) {
             float period = Math.max(0.2f, glowLayer.num("period", 2.5f)), depth = glowLayer.num("depth", 0.4f);
             float flicker = 0.35f + 0.65f * Noise.fbm(clock / period, 3.3f, 17, 3);
@@ -467,8 +488,23 @@ final class PictureBackdrop implements Backdrop {
             quad(q, x - vx[i] * 0.05f, y - vy[i] * 0.05f, x, y, r * (1f - 0.5f * u));
             tint(q++, Apps.withAlpha(ramp(u), Math.round(255 * (1f - u * u) * fade)));
         }
+        if (!still && flakes > 0) q = drawSnow(q, fade);
         if (q > 0) dotQuads.draw(c, q, verts, texs, colors, indices, dot);
         precipitation.draw(c, shown);
+    }
+
+    private int drawSnow(int q, float fade) {
+        float phase = clock % snowfallPeriod / snowfallPeriod;
+        for (int i = 0; i < flakes && q < QUADS; i++) {
+            float depth = Noise.hash(i, 0, 17);
+            float t = (phase * (depth > 0.85f ? 2 : 1) + Noise.hash(i, 1, 17)) % 1;
+            float drift = (float) Math.sin(t * 9 + i) * 0.014f - t * (0.18f + depth * 0.12f);
+            float x = width * ((1.02f + Noise.hash(i, 2, 17) + drift) % 1.04f - 0.02f);
+            float y = height * (1.06f * t - 0.03f), r = (3 + 5 * depth) * s;
+            quad(q, x, y, x, y, r);
+            tint(q++, Apps.withAlpha(0xFFE9F2FF, Math.round((80 + depth * 125) * fade)));
+        }
+        return q;
     }
 
     /**

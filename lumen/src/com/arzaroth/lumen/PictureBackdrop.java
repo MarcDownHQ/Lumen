@@ -162,6 +162,14 @@ final class PictureBackdrop implements Backdrop {
         }, "lumen-picture").start();
     }
 
+    private Bitmap readBitmap(String name) {
+        try (InputStream in = pack.files.open(name)) {
+            return BitmapFactory.decodeStream(in);
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
     /** The pack on a `w` by `h` screen: the picture placed, what burns in it, and where its stars are. */
     private Scene bake(int w, int h) {
         float mx = w * FAR + 2, my = h * FAR_Y + 2;
@@ -171,11 +179,7 @@ final class PictureBackdrop implements Backdrop {
             painting = pack.painter.paint(Math.round(w + 2 * mx), Math.round(h + 2 * my));
             image = painting.picture;
         } else {
-            try (InputStream in = pack.files.open(pack.image)) {
-                image = BitmapFactory.decodeStream(in);
-            } catch (IOException e) {
-                image = null;
-            }
+            image = readBitmap(pack.image);
         }
         if (image == null) return null;
         if (layer("portrait") != null) image = Portrait.frame(image);

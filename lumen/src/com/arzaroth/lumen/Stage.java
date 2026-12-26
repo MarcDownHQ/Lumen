@@ -103,7 +103,7 @@ final class Stage extends View {
     }
 
     private static HandlerThread worker;
-    private static final Map<Bitmap, Mosaic> mosaics = new WeakHashMap<>();
+    private Map<Bitmap, Mosaic> mosaics = new WeakHashMap<>();
     private final Handler builder;
     private final Random rnd = new Random();
     private final float s;
@@ -331,9 +331,7 @@ final class Stage extends View {
         style = next.choreography();
         backdrop = next.backdrop(getContext(), s);
         if (laidOut) backdrop.layout(logo, screenW, screenH);
-        synchronized (mosaics) {
-            mosaics.clear();
-        }
+        mosaics = new WeakHashMap<>();
         AppEntry app = shownApp;
         shownApp = null;
         if (app != null) setScene(app, false);
@@ -423,18 +421,14 @@ final class Stage extends View {
         final int gen = ++generation;
         final int artW = Math.max(COLS, Math.round(logo.width())), artH = Math.max(ROWS, Math.round(logo.height()));
         final Backdrop into = backdrop;
+        Map<Bitmap, Mosaic> cache = mosaics;
         final Palette light = theme.palette();
         builder.removeCallbacksAndMessages(null);
         builder.post(() -> {
-            Mosaic m;
-            synchronized (mosaics) {
-                m = mosaics.get(app.banner);
-            }
+            Mosaic m = cache.get(app.banner);
             if (m == null) {
                 m = build(getContext(), app, artW, artH, into, light);
-                synchronized (mosaics) {
-                    mosaics.put(app.banner, m);
-                }
+                cache.put(app.banner, m);
             }
             final Mosaic ready = m;
             post(() -> {

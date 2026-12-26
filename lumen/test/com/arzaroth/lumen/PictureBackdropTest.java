@@ -180,6 +180,47 @@ public class PictureBackdropTest {
     }
 
     @Test
+    public void napoleonLoopsTheCloakAndSnowAndHonoursStill() throws Exception {
+        Themes.discover(Robo.context().getAssets());
+        Theme theme = Themes.byId("napoleon");
+        assertEquals("Napoleon Bonaparte", theme.name(Robo.context()));
+        assertEquals(0xFFE7B45A, theme.palette().warm);
+        PictureBackdrop b = (PictureBackdrop) theme.backdrop(Robo.context(), 0.2f);
+        b.layout(new RectF(110, 30, 300, 130), W, H);
+        for (int i = 0; i < 400 && (boolean) Robo.get(b, "baking"); i++) Thread.sleep(25);
+        assertNotNull(Robo.get(b, "scene"));
+
+        b.drawBack(canvas);
+        Bitmap first = screen.copy(Bitmap.Config.ARGB_8888, false);
+        b.update(1f);
+        b.drawBack(canvas);
+        assertTrue(changedPixels(first, 125, 78, 20, 24) > 200);
+        assertTrue(changedPixels(first, 35, 48, 20, 12) > 100);
+        assertTrue(changedPixels(first, 180, 0, 140, H) > 0);
+        b.update(5f);
+        b.drawBack(canvas);
+        assertTrue(first.sameAs(screen));
+
+        b.setStill(true);
+        assertFalse(b.moving());
+        b.drawBack(canvas);
+        Bitmap still = screen.copy(Bitmap.Config.ARGB_8888, false);
+        b.update(1f);
+        b.drawBack(canvas);
+        assertTrue(still.sameAs(screen));
+    }
+
+    private int changedPixels(Bitmap first, int left, int top, int width, int height) {
+        int changed = 0;
+        for (int y = top; y < top + height; y++) {
+            for (int x = left; x < left + width; x++) {
+                if (first.getPixel(x, y) != screen.getPixel(x, y)) changed++;
+            }
+        }
+        return changed;
+    }
+
+    @Test
     public void aPackWithoutLayersOrPictureStillDraws() throws Exception {
         PictureBackdrop bare = ready("{\"id\":\"bare\",\"image\":\"p.png\"}");
         assertNull(Robo.get(Robo.get(bare, "scene"), "glow"));

@@ -76,6 +76,7 @@ public class LanguagesTest implements LumenSettings.Host {
         assertEquals("Volcan (dessiné)", DrawnVolcano.THEME.name(c));
         Themes.discover(c.getAssets());
         assertEquals("Volcan", Themes.byId("volcano").name(c));
+        assertEquals("Napoléon Bonaparte", Themes.byId("napoleon").name(c));
     }
 
     @Test
